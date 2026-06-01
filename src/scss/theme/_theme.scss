@@ -1,0 +1,52 @@
+@use "./tokens" as *;
+
+:root {
+  --color-brand-red: #{$brand-red};
+  --color-brand-red-bright: #{$brand-red-bright};
+  --color-brand-red-dark: #{$brand-red-dark};
+  --color-bg-page: #{$bg-page};
+  --color-bg-page-deep: #{$bg-page-deep};
+  --color-surface-card: #{$surface-card};
+  --color-surface-raised: #{$surface-raised};
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-text-muted: #{$text-muted};
+  --color-text-on-red: #{$text-on-red};
+  --color-border-subtle: #{$border-subtle};
+  --shadow-dark: #{$shadow-dark};
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  background: var(--color-bg-page);
+  min-height: 100vh;
+}
+
+.content-section {
+  padding: clamp(4rem, 7vw, 6rem) 0;
+}
+
+.text-panel {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+
+  h2 {
+    color: var(--color-text-primary);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    margin-bottom: 0.75rem;
+  }
+}

@@ -1,0 +1,16 @@
+@use "bootstrap/dist/css/bootstrap.min.css";
+@use "./App";
+@use "./theme/theme";
+@use "./components/AppNavbar";
+@use "./components/Footer";
+@use "./components/InternalHeader";
+@use "./components/SectionHeading";
+@use "./components/CTASection";
+@use "./components/Reveal";
+@use "./components/Common";
+@use "./components/HeroSlider";
+@use "./components/Advantages";
+@use "./pages/Home";
+@use "./pages/Pages";
+@use "./pages/About";
+@use "./buttons/buttons";

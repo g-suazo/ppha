@@ -1,0 +1,38 @@
+.btn {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  font-weight: 800;
+  gap: 0.5rem;
+  justify-content: center;
+  letter-spacing: 0;
+  min-height: 44px;
+ // padding: 0.72rem 1.1rem;
+}
+
+.btn-primary-action {
+  --bs-btn-bg: var(--color-brand-red);
+  --bs-btn-border-color: var(--color-brand-red);
+  --bs-btn-color: var(--color-text-on-red);
+  --bs-btn-hover-bg: var(--color-brand-red-dark);
+  --bs-btn-hover-border-color: var(--color-brand-red-dark);
+  --bs-btn-hover-color: #ffffff;
+}
+
+.btn-outline-action {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.62);
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-border-color: #ffffff;
+  --bs-btn-hover-color: var(--color-bg-page-deep);
+}
+
+.btn-light-action {
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #ffffff;
+  --bs-btn-color: var(--color-bg-page-deep);
+  --bs-btn-hover-bg: var(--color-surface-raised);
+  --bs-btn-hover-border-color: var(--color-surface-raised);
+  --bs-btn-hover-color: var(--color-text-primary);
+}

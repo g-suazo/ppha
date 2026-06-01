@@ -1,0 +1,67 @@
+.resource-list {
+  display: grid;
+  gap: 1rem;
+
+  article {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  h3 {
+    color: var(--color-text-primary);
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+}
+
+.faq-list {
+  --bs-accordion-bg: var(--color-surface-card);
+  --bs-accordion-border-color: var(--color-border-subtle);
+  --bs-accordion-btn-bg: var(--color-surface-card);
+  --bs-accordion-btn-color: var(--color-text-primary);
+  --bs-accordion-active-bg: var(--color-surface-raised);
+  --bs-accordion-active-color: var(--color-text-primary);
+  --bs-accordion-color: var(--color-text-secondary);
+
+  .accordion-button {
+    font-weight: 800;
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(207, 32, 39, 0.25);
+    }
+  }
+}
+
+.not-found {
+  align-items: center;
+  background: var(--color-bg-page);
+  display: flex;
+  min-height: 100vh;
+  padding: 7rem 0 4rem;
+  text-align: center;
+
+  span {
+    color: var(--color-brand-red-bright);
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  h1 {
+    color: var(--color-text-primary);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    margin: 0.5rem 0;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+}

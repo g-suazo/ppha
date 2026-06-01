@@ -1,0 +1,38 @@
+.section-heading {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  max-width: 720px;
+
+  &--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  &--start {
+    text-align: left;
+  }
+
+  &__eyebrow {
+    color: var(--color-brand-red-bright);
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    color: var(--color-text-primary);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 0.85rem;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
