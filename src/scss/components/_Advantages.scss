@@ -4,7 +4,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(4rem, 7vw, 6rem) 0;
-  background: $bg-page;
+  background: $bg-page-deep;
 
   &::before {
  //   content: "PayPerHeadAgents";
@@ -115,7 +115,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(4rem, 7vw, 6rem) 0;
-  background: $bg-page-deep;
+  background: $bg-page;
   color: $text-primary;
 }
 
@@ -126,7 +126,7 @@
   video {
     width: min(100%, 520px);
     border-radius: 0;
-    filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.32));
+   // filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.32));
   }
 }
 
@@ -238,7 +238,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(4rem, 7vw, 6rem) 0;
-  background: $bg-page;
+  background: $bg-page-deep;
   color: $text-primary;
 
   &::before {
