@@ -7,7 +7,7 @@
   background: $bg-page-deep;
 
   &::before {
- //   content: "PayPerHeadAgents";
+    //   content: "PayPerHeadAgents";
     position: absolute;
     top: -1.5rem;
     left: 50%;
@@ -122,11 +122,19 @@
 .software-video-frame {
   display: flex;
   justify-content: center;
+  position: relative;
 
   video {
     width: min(100%, 520px);
     border-radius: 0;
-   // filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.32));
+    // filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.32));
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(33, 37, 41), transparent);
+    pointer-events: none;
   }
 }
 
@@ -249,8 +257,12 @@
     width: 116%;
     height: clamp(20rem, 34vw, 34rem);
     border-radius: 0 0 52% 48% / 0 0 18% 22%;
-    background:
-      linear-gradient(145deg, rgba($surface-raised, 0.62), rgba($bg-page-deep, 0.18) 58%, rgba($bg-page, 0));
+    background: linear-gradient(
+      145deg,
+      rgba($surface-raised, 0.62),
+      rgba($bg-page-deep, 0.18) 58%,
+      rgba($bg-page, 0)
+    );
     opacity: 0.55;
     pointer-events: none;
     transform: rotate(-1.75deg);

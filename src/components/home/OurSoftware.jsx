@@ -82,7 +82,7 @@ export default function OurSoftware() {
       />
 
       <Container>
-        <Row className="g-5 align-items-center justify-content-center mt-4">
+        <Row className="g-5 justify-content-center mt-4">
           <Col xs={12} lg={6}>
             <div className="software-video-frame">
               <video
