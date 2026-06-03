@@ -1,9 +1,15 @@
 .internal-header {
-  background:
-    linear-gradient(120deg, rgba(31, 36, 39, 0.98), rgba(51, 53, 66, 0.92)),
-    var(--color-bg-page);
+  background-color: var(--color-bg-page);
+  background-image:
+    linear-gradient(120deg, rgba(31, 36, 39, 0.29), rgba(51, 53, 66, 0.74)),
+    var(--internal-header-bg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   color: #ffffff;
   padding: clamp(7rem, 13vw, 10rem) 0 clamp(3.5rem, 7vw, 5rem);
+  display: flex;
+  justify-content: center;
 
   &__eyebrow {
     color: var(--color-brand-red-bright);
@@ -15,11 +21,12 @@
   }
 
   h1 {
-    font-size: clamp(2.35rem, 6vw, 4.6rem);
+    font-size: clamp(1.35rem, 4vw, 3.6rem);
     font-weight: 900;
     line-height: 1.02;
     margin: 0;
     max-width: 760px;
+    text-align: center;
   }
 
   p {

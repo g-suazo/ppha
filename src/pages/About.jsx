@@ -1,32 +1,34 @@
 import { Col, Container, Row } from "react-bootstrap";
+import {
+  FaCheckCircle,
+  FaCogs,
+  FaHeadset,
+  FaLightbulb,
+  FaMobileAlt,
+  FaUserTie,
+} from "react-icons/fa";
 import { Link } from "react-router-dom";
 import CTASection from "../components/common/CTASection.jsx";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
-import assistantIcon from "../assets/about/assistant-svgrepo-com.svg";
-import cellPhoneIcon from "../assets/about/cell-phone-svgrepo-com.svg";
-import creativityIcon from "../assets/about/creativity-svgrepo-com.svg";
-import okIcon from "../assets/about/ok-svgrepo-com.svg";
-import servicesIcon from "../assets/about/services-svgrepo-com.svg";
-import userIcon from "../assets/about/user-svgrepo-com.svg";
 import dataImage from "../assets/about/three_data.jpg";
 import succeedImage from "../assets/about/two_succeed.jpg";
 import trustImage from "../assets/about/one_trust.jpg";
 
 const differentiators = [
   {
-    image: userIcon,
+    icon: FaUserTie,
     title: "Real People, Real Support",
     text: "Our industry experts are always available to answer your questions, provide technical help, or share best practices. We're here to guide you every step of the way.",
   },
   {
-    image: cellPhoneIcon,
+    icon: FaMobileAlt,
     title: "User-Friendly Platform",
     text: "Our platform is built by industry veterans who understand the challenges of managing a sportsbook or casino. It provides all the tools you need in one place, with real-time data, easy-to-use settings, and top-notch security features to keep you competitive.",
   },
   {
-    image: creativityIcon,
+    icon: FaLightbulb,
     title: "Constant Innovation",
     text: "We're always looking for new ways to improve. We invest in research and development to bring you the latest advancements that benefit your business and your customers.",
   },
@@ -52,17 +54,17 @@ const coreValues = [
 
 const partnerReasons = [
   {
-    image: okIcon,
+    icon: FaCheckCircle,
     title: "Integrity",
     text: "We believe in honesty and transparency in everything we do. Trust is the foundation of our business.",
   },
   {
-    image: servicesIcon,
+    icon: FaCogs,
     title: "Innovation",
     text: "Our platform is built by industry veterans who understand the challenges of managing a sportsbook or casino. It provides all the tools you need in one place, with real-time data, easy-to-use settings, and top-notch security features to keep you competitive.",
   },
   {
-    image: assistantIcon,
+    icon: FaHeadset,
     title: "Customer Satisfaction",
     text: "Your happiness is our ultimate goal. We're dedicated to providing exceptional service and support to ensure you win.",
   },
@@ -88,39 +90,52 @@ export default function About() {
 
       <main className="py-5">
         <Container>
-          <section className="about-intro text-center mx-auto p-4 p-lg-5 mb-5">
-            <p className="mx-auto mb-0">
-              We're{" "}
-              <a href="https://payperheadagents.com/">PayPerHeadAgents.com</a>, a
-              team of passionate professionals in the online sportsbook and casino
-              management business since 2008. We know bookmakers face tough
-              competition, so we offer the tools and support you need to thrive.
-            </p>
-            <h2 className="mx-auto my-4">
-              <span>Our Mission:</span>
-              Empowering Bookies with Powerful Solutions
-            </h2>
-            <p className="mx-auto mb-0">
-              We created a user-friendly platform to streamline your daily tasks,
-              improve your customer experience, and ultimately help your business
-              grow. We understand your challenges and design solutions that address
-              them head-on.
-            </p>
-          </section>
+          <Row className="g-4">
+            <Col lg={6} className="about-intro">
+              <div className="about-intro-card h-100 p-4 p-lg-5">
+                <h2 className="about-mission-title">
+                  <span>We're{" "}</span>
+                  <a href="https://payperheadagents.com/">
+                    PayPerHeadAgents.com,
+                  </a>
+                </h2>
+                <p>
+                  a team of passionate professionals in the online sportsbook
+                  and casino management business since 2008. We know bookmakers
+                  face tough competition, so we offer the tools and support you
+                  need to thrive.
+                </p>
+              </div>
+            </Col>
+            <Col lg={6} className="about-intro">
+              <div className="about-intro-card d-flex flex-column justify-content-center h-100 p-4 p-lg-5">
+                <h2 className="about-mission-title">
+                  <span>Our Mission:</span>
+                  Empowering Bookies with Powerful Solutions
+                </h2>
+                <p>
+                  We created a user-friendly platform to streamline your daily
+                  tasks, improve your customer experience, and ultimately help
+                  your business grow. We understand your challenges and design
+                  solutions that address them head-on.
+                </p>
+              </div>
+            </Col>
+          </Row>
 
-          <section className="about-section border-top py-5">
+          <section className="about-section py-5">
             <div className="text-center mx-auto mb-5 about-section-heading">
               <span className="about-eyebrow">What Makes Us Different</span>
-              <h2 className="mb-0">Built for operators who need more than software</h2>
+              <h2 className="mb-0">
+                Built for operators who need more than software
+              </h2>
             </div>
             <Row className="g-4">
-              {differentiators.map((item) => (
+              {differentiators.map(({ icon: Icon, ...item }) => (
                 <Col lg={4} md={6} key={item.title}>
                   <article className="card about-card h-100 p-4">
-                    <img
+                    <Icon
                       className="about-icon about-icon--lg mb-4"
-                      src={item.image}
-                      alt=""
                       aria-hidden="true"
                     />
                     <h3 className="h5 fw-bold mb-3">{item.title}</h3>
@@ -157,18 +172,15 @@ export default function About() {
           <section className="about-section border-top py-5">
             <div className="text-center mx-auto mb-5 about-section-heading">
               <span className="about-eyebrow">Why Partner With Us?</span>
-              <h2 className="mb-0">Support, security, and product thinking in one place</h2>
+              <h2 className="mb-0">
+                Support, security, and product thinking in one place
+              </h2>
             </div>
             <Row className="g-4">
-              {partnerReasons.map((item) => (
+              {partnerReasons.map(({ icon: Icon, ...item }) => (
                 <Col lg={4} md={6} key={item.title}>
                   <article className="card about-card h-100 p-4">
-                    <img
-                      className="about-icon mb-4"
-                      src={item.image}
-                      alt=""
-                      aria-hidden="true"
-                    />
+                    <Icon className="about-icon mb-4" aria-hidden="true" />
                     <h3 className="h5 fw-bold mb-3">{item.title}</h3>
                     <p className="mb-0">{item.text}</p>
                   </article>
@@ -180,9 +192,9 @@ export default function About() {
           <section className="about-ready text-center p-4 p-lg-5 mt-4">
             <h2 className="mb-3">Ready to See How We Can Help?</h2>
             <p className="mx-auto mb-0">
-              Explore our platform and see how PayPerHeadAgents.com can transform
-              your sportsbook and casino operations. Have questions? Don't hesitate
-              to contact us.
+              Explore our platform and see how PayPerHeadAgents.com can
+              transform your sportsbook and casino operations. Have questions?
+              Don't hesitate to contact us.
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
               <Link className="btn btn-primary-action" to="/demo">
