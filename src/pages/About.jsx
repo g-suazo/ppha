@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import {
   FaCheckCircle,
@@ -7,10 +8,10 @@ import {
   FaMobileAlt,
   FaUserTie,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
 import CTASection from "../components/common/CTASection.jsx";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
+import ReadyCTA from "../components/common/ReadyCTA.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 import dataImage from "../assets/about/three_data.jpg";
 import succeedImage from "../assets/about/two_succeed.jpg";
@@ -93,7 +94,7 @@ export default function About() {
           <Row className="g-4">
             <Col lg={6} className="about-intro">
               <div className="about-intro-card h-100 p-4 p-lg-5">
-                <h2 className="about-mission-title">
+                <h2 className="accent-title">
                   <span>We're{" "}</span>
                   <a href="https://payperheadagents.com/">
                     PayPerHeadAgents.com,
@@ -109,7 +110,7 @@ export default function About() {
             </Col>
             <Col lg={6} className="about-intro">
               <div className="about-intro-card d-flex flex-column justify-content-center h-100 p-4 p-lg-5">
-                <h2 className="about-mission-title">
+                <h2 className="accent-title">
                   <span>Our Mission:</span>
                   Empowering Bookies with Powerful Solutions
                 </h2>
@@ -131,13 +132,13 @@ export default function About() {
               </h2>
             </div>
             <Row className="g-4">
-              {differentiators.map(({ icon: Icon, ...item }) => (
+              {differentiators.map((item) => (
                 <Col lg={4} md={6} key={item.title}>
                   <article className="card about-card h-100 p-4">
-                    <Icon
-                      className="about-icon about-icon--lg mb-4"
-                      aria-hidden="true"
-                    />
+                    {createElement(item.icon, {
+                      className: "about-icon about-icon--lg mb-4",
+                      "aria-hidden": "true",
+                    })}
                     <h3 className="h5 fw-bold mb-3">{item.title}</h3>
                     <p className="mb-0">{item.text}</p>
                   </article>
@@ -177,10 +178,13 @@ export default function About() {
               </h2>
             </div>
             <Row className="g-4">
-              {partnerReasons.map(({ icon: Icon, ...item }) => (
+              {partnerReasons.map((item) => (
                 <Col lg={4} md={6} key={item.title}>
                   <article className="card about-card h-100 p-4">
-                    <Icon className="about-icon mb-4" aria-hidden="true" />
+                    {createElement(item.icon, {
+                      className: "about-icon mb-4",
+                      "aria-hidden": "true",
+                    })}
                     <h3 className="h5 fw-bold mb-3">{item.title}</h3>
                     <p className="mb-0">{item.text}</p>
                   </article>
@@ -189,22 +193,7 @@ export default function About() {
             </Row>
           </section>
 
-          <section className="about-ready text-center p-4 p-lg-5 mt-4">
-            <h2 className="mb-3">Ready to See How We Can Help?</h2>
-            <p className="mx-auto mb-0">
-              Explore our platform and see how PayPerHeadAgents.com can
-              transform your sportsbook and casino operations. Have questions?
-              Don't hesitate to contact us.
-            </p>
-            <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
-              <Link className="btn btn-primary-action" to="/demo">
-                Request A Demo
-              </Link>
-              <Link className="btn btn-outline-action" to="/contact-us">
-                Contact Us
-              </Link>
-            </div>
-          </section>
+          <ReadyCTA className="mt-4" />
         </Container>
       </main>
 

@@ -52,6 +52,69 @@
   }
 }
 
+.accent-title {
+  color: var(--color-text-primary);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+  max-width: 760px;
+  overflow-wrap: anywhere;
+
+  span {
+    color: var(--color-brand-red-bright);
+    display: block;
+    font-size: 1.0em;
+    font-weight: 800;
+  }
+
+  a {
+    color: var(--color-text-primary);
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+    font-weight: 900;
+    text-decoration-color: var(--color-brand-red);
+    text-underline-offset: 4px;
+  }
+}
+
+.text-panel .accent-title {
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+
+.accent-copy {
+  padding-top: 1rem;
+  position: relative;
+
+  &::before {
+    background: var(--color-brand-red-bright);
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 4rem;
+  }
+}
+
+.ready-cta {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+
+  h2 {
+    color: var(--color-text-primary);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 860px;
+  }
+}
+
 .contact-form {
   background: var(--color-surface-card);
   border: 1px solid var(--color-border-subtle);

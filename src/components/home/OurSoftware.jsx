@@ -1,18 +1,23 @@
-import { useState } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import {
   FaBug,
   FaGem,
   FaListUl,
   FaUser,
+  FaPlay,
 } from "react-icons/fa";
 import { SiAdguard } from "react-icons/si";
-import softwareVideo from "../../assets/ppha_video_home-Update.mp4";
+import detectionImage from "../../assets/software/detection.png";
+import liveBetImage from "../../assets/software/live-bet.png";
+import reportImage from "../../assets/software/report.png";
+import securityImage from "../../assets/software/security.png";
+import userImage from "../../assets/software/user.png";
 import SectionHeading from "../common/SectionHeading.jsx";
 
 const softwareFeatures = [
   {
     icon: SiAdguard,
+    image: securityImage,
     title: "Security",
     text: (
       <>
@@ -24,6 +29,7 @@ const softwareFeatures = [
   },
   {
     icon: FaUser,
+    image: userImage,
     title: "User-Friendly interface",
     text: (
       <>
@@ -35,7 +41,8 @@ const softwareFeatures = [
     ),
   },
   {
-    icon: FaGem,
+    icon: FaPlay,
+    image: liveBetImage,
     title: "Live Betting",
     text: (
       <>
@@ -47,6 +54,7 @@ const softwareFeatures = [
   },
   {
     icon: FaListUl,
+    image: reportImage,
     title: "Real-Time Reporting",
     text: (
       <>
@@ -59,6 +67,7 @@ const softwareFeatures = [
   },
   {
     icon: FaBug,
+    image: detectionImage,
     title: "Threat Detection",
     text: (
       <>
@@ -71,8 +80,6 @@ const softwareFeatures = [
 ];
 
 export default function OurSoftware() {
-  const [activeFeature, setActiveFeature] = useState(softwareFeatures[0]);
-
   return (
     <section className="our-software-section">
       <SectionHeading
@@ -82,60 +89,60 @@ export default function OurSoftware() {
       />
 
       <Container>
-        <Row className="g-5 justify-content-center mt-4">
-          <Col xs={12} lg={6}>
-            <div className="software-video-frame">
-              <video
-                className="img-fluid"
-                autoPlay
-                loop
-                muted
-                playsInline
-                disableRemotePlayback
-                src={softwareVideo}
-                aria-label="PPHA software preview"
-              />
-            </div>
-          </Col>
+        <div className="software-journey">
+          <svg
+            className="software-journey__path"
+            viewBox="0 0 100 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="software-path-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ff414f" stopOpacity="0" />
+                <stop offset="7%" stopColor="#ff414f" stopOpacity="1" />
+                <stop offset="93%" stopColor="#ff414f" stopOpacity="1" />
+                <stop offset="100%" stopColor="#ff414f" stopOpacity="0" />
+              </linearGradient>
+              <filter id="software-path-glow" x="-100%" y="-10%" width="300%" height="120%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              className="software-journey__path-glow"
+              d="M50 0 C44 100 56 150 50 250 S44 400 50 500 S56 650 50 750 S44 900 50 1000"
+            />
+          </svg>
 
-          <Col xs={12} lg={6}>
-            <div className="software-feature-list">
-              {softwareFeatures.map((feature) => {
-                const Icon = feature.icon;
-                const isActive = activeFeature.title === feature.title;
+          {softwareFeatures.map((feature, index) => {
+            const Icon = feature.icon;
+            const side = index % 2 === 0 ? "left" : "right";
 
-                return (
-                  <button
-                    className={[
-                      "software-feature-button",
-                      isActive ? "active" : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                    type="button"
-                    key={feature.title}
-                    onMouseEnter={() => setActiveFeature(feature)}
-                    onFocus={() => setActiveFeature(feature)}
-                    onClick={() => setActiveFeature(feature)}
-                    aria-pressed={isActive}
-                  >
-                    <span className="software-feature-icon">
-                      <Icon aria-hidden="true" />
-                    </span>
-                    <span className="software-feature-copy">
-                      <span className="software-feature-title">
-                        {feature.title}
-                      </span>
-                      <span className="software-feature-description">
-                        {feature.text}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </Col>
-        </Row>
+            return (
+              <article
+                className={`software-journey__step software-journey__step--${side}`}
+                key={feature.title}
+              >
+                <div className="software-journey__node" aria-hidden="true">
+                  <Icon />
+                </div>
+
+                <div className="software-journey__feature">
+                  <div className="software-journey__visual">
+                    <img src={feature.image} alt={`${feature.title} software interface`} />
+                  </div>
+                  <div className="software-journey__copy">
+                    <h3>{feature.title}</h3>
+                    <p>{feature.text}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );

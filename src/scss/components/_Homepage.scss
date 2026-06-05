@@ -1,0 +1,610 @@
+@use "../theme/tokens" as *;
+
+.main-advantages-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  background: $bg-page-deep;
+
+  &::before {
+    //   content: "PayPerHeadAgents";
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(6rem, 14vw, 13rem);
+    font-weight: 500;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.035);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+.main-advantages-heading {
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+
+  &.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h2 {
+    color: var(--color-text-primary);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 0.85rem;
+  }
+
+  .heading-line {
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      $brand-red-bright,
+      transparent
+    );
+    margin-bottom: 0.85rem;
+  }
+
+  h4 {
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+}
+
+.advantage-card {
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: $text-primary;
+  transition: 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba($brand-red-bright, 0.55);
+    box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.38);
+
+    .advantage-icon {
+      background: $brand-red;
+      color: $text-on-red;
+      transform: translateY(-4px) scale(1.05);
+    }
+  }
+
+  .card-body {
+    padding: 1rem 1.6rem;
+  }
+
+  .advantage-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba($brand-red, 0.14);
+    color: $brand-red-bright;
+    font-size: 1.85rem;
+    transition: 0.3s ease;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    color: $text-secondary;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.our-software-section {
+  background:
+    linear-gradient(180deg, $bg-page 0%, $bg-page-deep 52%, $bg-page 100%);
+  color: $text-primary;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 7rem) 0;
+  position: relative;
+
+  &::before {
+    background:
+      linear-gradient(rgba($brand-red-bright, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($brand-red-bright, 0.055) 1px, transparent 1px),
+      linear-gradient(rgba($brand-red-bright, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($brand-red-bright, 0.022) 1px, transparent 1px),
+      radial-gradient(circle, rgba($brand-red-bright, 0.16) 1px, transparent 1.5px);
+    background-position:
+      center top,
+      center top,
+      center top,
+      center top,
+      0 0;
+    background-size:
+      8rem 8rem,
+      8rem 8rem,
+      2rem 2rem,
+      2rem 2rem,
+      4rem 4rem;
+    content: "";
+    inset: 0;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.12) 36%,
+      rgba(0, 0, 0, 0.04) 50%,
+      rgba(0, 0, 0, 0.12) 64%,
+      rgba(0, 0, 0, 0.75)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.12) 36%,
+      rgba(0, 0, 0, 0.04) 50%,
+      rgba(0, 0, 0, 0.12) 64%,
+      rgba(0, 0, 0, 0.75)
+    );
+    opacity: 0.48;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  &::after {
+    background:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0 4.6rem,
+        rgba($brand-red-bright, 0.055) 4.6rem 4.68rem,
+        transparent 4.68rem 9.2rem
+      ),
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 7rem,
+        rgba($brand-red-bright, 0.035) 7rem 7.08rem,
+        transparent 7.08rem 14rem
+      );
+    content: "";
+    inset: 0;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      transparent 27%,
+      transparent 73%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      transparent 27%,
+      transparent 73%,
+      #000 100%
+    );
+    opacity: 0.5;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  > .section-heading,
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.software-journey {
+  margin: clamp(4rem, 8vw, 7rem) auto 0;
+  max-width: 1240px;
+  padding: 2rem 0;
+  position: relative;
+
+  &__path {
+    height: calc(100% - 4rem);
+    left: 50%;
+    overflow: visible;
+    position: absolute;
+    top: 2rem;
+    transform: translateX(-50%);
+    width: 5rem;
+    z-index: 0;
+  }
+
+  &__path-glow,
+  &__path-line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__path-glow {
+    filter: url("#software-path-glow");
+    opacity: 0.42;
+    stroke: url("#software-path-gradient");
+    stroke-width: 7;
+  }
+
+  &__path-line {
+    stroke: url("#software-path-gradient");
+    stroke-linecap: round;
+    stroke-width: 2.2;
+  }
+
+  &__step {
+    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+    min-height: clamp(25rem, 38vw, 33rem);
+    position: relative;
+    z-index: 1;
+
+    &--left {
+      .software-journey__feature {
+        grid-column: 1;
+        max-width: 480px;
+      }
+
+    }
+
+    &--right {
+      .software-journey__feature {
+        grid-column: 3;
+      }
+
+    }
+  }
+
+  @media (min-width: 992px) {
+    &__step + &__step {
+      margin-top: clamp(-10rem, -10vw, -7rem);
+    }
+  }
+
+  &__node {
+    align-items: center;
+    background: $bg-page-deep;
+    border: 2px solid $brand-red-bright;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.55rem rgba($brand-red-bright, 0.1),
+      0 0 2.2rem rgba($brand-red-bright, 0.42);
+    color: $text-primary;
+    display: flex;
+    font-size: 1rem;
+    grid-column: 2;
+    grid-row: 1;
+    height: 3.25rem;
+    justify-content: center;
+    justify-self: center;
+    position: relative;
+    transition:
+      background 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+    width: 3.25rem;
+    z-index: 3;
+
+    &::after {
+      border: 1px solid rgba($brand-red-bright, 0.28);
+      border-radius: inherit;
+      content: "";
+      inset: -1rem;
+      position: absolute;
+    }
+  }
+
+  &__feature {
+    align-self: center;
+    display: grid;
+    gap: 1.6rem;
+    grid-row: 1;
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+    width: min(100%, 520px);
+  }
+
+  &__visual {
+    position: relative;
+    width: 250px;
+
+    &::after {
+      background: radial-gradient(
+        ellipse at center,
+        rgba($brand-red-bright, 0.18),
+        transparent 68%
+      );
+      content: "";
+      filter: blur(1.5rem);
+      inset: 12% 4% 2%;
+      opacity: 0.45;
+      position: absolute;
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+      z-index: -1;
+    }
+
+    img {
+      display: block;
+      filter: drop-shadow(0 1.7rem 2.2rem rgba(0, 0, 0, 0.42));
+      height: auto;
+      object-fit: contain;
+      transition:
+        filter 0.4s ease,
+        transform 0.4s ease;
+      width: 100%;
+    }
+  }
+
+  &__copy {
+    position: relative;
+
+    h3 {
+      color: $text-primary;
+      font-size: clamp(1.65rem, 3vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin: 0 0 0.8rem;
+    }
+
+    p {
+      color: $text-secondary;
+      font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+      line-height: 1.75;
+      margin: 0;
+
+      strong {
+        color: $brand-red-bright;
+      }
+    }
+  }
+
+  &__step:hover {
+    .software-journey__feature {
+      filter: drop-shadow(0 1rem 2rem rgba($brand-red-bright, 0.08));
+      transform: translateY(-0.4rem);
+    }
+
+    .software-journey__node {
+      background: $brand-red-bright;
+      box-shadow:
+        0 0 0 0.7rem rgba($brand-red-bright, 0.14),
+        0 0 2.8rem rgba($brand-red-bright, 0.65);
+      transform: scale(1.08);
+    }
+
+    .software-journey__visual::after {
+      opacity: 0.8;
+      transform: scale(1.08);
+    }
+
+    .software-journey__visual img {
+      filter:
+        drop-shadow(0 1.8rem 2.4rem rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 1.2rem rgba($brand-red-bright, 0.12));
+      transform: translateY(-0.25rem);
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .software-journey {
+    margin-top: 3.5rem;
+    padding-left: 3.75rem;
+
+    &__path {
+      left: 0.1rem;
+      transform: none;
+      width: 3rem;
+    }
+
+    &__step,
+    &__step--left,
+    &__step--right {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding: 2.25rem 0 3.5rem;
+
+      .software-journey__feature {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        width: min(100%, 680px);
+      }
+
+    }
+
+    &__node {
+      grid-column: 1;
+      grid-row: 1;
+      left: -3.75rem;
+      position: absolute;
+      top: 4.5rem;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .software-journey {
+    padding-left: 2.75rem;
+
+    &__path {
+      left: 0.1rem;
+      width: 2.5rem;
+    }
+
+    &__step,
+    &__step--left,
+    &__step--right {
+      padding: 2rem 0 3.75rem;
+    }
+
+    &__node {
+      height: 2.65rem;
+      left: -2.75rem;
+      top: 3.3rem;
+      width: 2.65rem;
+    }
+
+    &__visual {
+      width: 150px;
+    }
+
+    &__copy h3 {
+      font-size: 1.55rem;
+    }
+  }
+}
+
+.our-products-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  background: $bg-page-deep;
+  color: $text-primary;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -12rem;
+    left: -8%;
+    width: 116%;
+    height: clamp(20rem, 34vw, 34rem);
+    border-radius: 0 0 52% 48% / 0 0 18% 22%;
+    background: linear-gradient(
+      145deg,
+      rgba($surface-raised, 0.62),
+      rgba($bg-page-deep, 0.18) 58%,
+      rgba($bg-page, 0)
+    );
+    opacity: 0.55;
+    pointer-events: none;
+    transform: rotate(-1.75deg);
+    transform-origin: center bottom;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-heading {
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+
+    p strong {
+      color: $brand-red-bright;
+    }
+  }
+}
+
+.product-card {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.4rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent),
+    $surface-card;
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.18);
+  text-align: left;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    border-color: rgba($brand-red-bright, 0.35);
+    box-shadow: 0 1.6rem 3rem rgba(0, 0, 0, 0.32);
+    transform: translateY(-0.35rem);
+
+    img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__media {
+    position: relative;
+    flex: 0 0 auto;
+    height: clamp(9rem, 9vw, 12rem);
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: 0;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent);
+    }
+
+    &::after {
+      bottom: 0;
+      height: 55%;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.72), transparent);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(1.35rem, 2.5vw, 1.8rem);
+    text-align: center;
+  }
+
+  h3 {
+    color: $text-primary;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.85rem;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    margin: 0;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s ease;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .product-card {
+    min-height: auto;
+
+    &__media {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+}

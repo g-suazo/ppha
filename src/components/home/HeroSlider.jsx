@@ -88,10 +88,12 @@ const slides = [
 export default function HeroSlider() {
   const renderText = (slide, isSplitLeft) => (
     <Col
+      md={7}
       lg={7}
       className={[
         "hero-slider__text-col d-flex flex-column justify-content-center",
         "align-items-center text-center",
+        isSplitLeft ? "align-items-md-start text-md-start" : "align-items-md-end text-md-end",
         isSplitLeft ? "align-items-lg-start text-lg-start" : "align-items-lg-end text-lg-end",
       ].join(" ")}
     >
@@ -119,6 +121,7 @@ export default function HeroSlider() {
           <div
             className={[
               "hero-slider__features",
+              isSplitLeft ? "justify-content-md-start" : "justify-content-md-end",
               isSplitLeft ? "justify-content-lg-start" : "justify-content-lg-end",
             ].join(" ")}
           >
@@ -140,6 +143,7 @@ export default function HeroSlider() {
           "hero-slider__copy d-flex flex-column align-items-center",
           "hero-slider__copy--split",
           "mt-2 mt-lg-0",
+          isSplitLeft ? "align-items-md-start" : "align-items-md-end",
           isSplitLeft ? "align-items-lg-start" : "align-items-lg-end",
         ].filter(Boolean).join(" ")}
       >
@@ -151,7 +155,7 @@ export default function HeroSlider() {
   );
 
   const renderMedia = (slide) => (
-    <Col lg={5} className="hero-slider__media-col d-flex align-items-end justify-content-center">
+    <Col md={5} lg={5} className="hero-slider__media-col d-flex align-items-end justify-content-center">
       <picture>
         <source media="(max-width: 575.98px)" srcSet={slide.mobileForeground} />
         <img

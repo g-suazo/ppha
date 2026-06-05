@@ -15,7 +15,6 @@ import ScrollToTop from "./components/common/ScrollToTop.jsx";
 
 const Home = lazy(() => import("./pages/Home.jsx"));
 const About = lazy(() => import("./pages/About.jsx"));
-const Services = lazy(() => import("./pages/Services.jsx"));
 const Resources = lazy(() => import("./pages/Resources.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
 const Faq = lazy(() => import("./pages/Faq.jsx"));
@@ -43,7 +42,6 @@ createRoot(document.getElementById("root")).render(
               <Route path="home" element={<Home />} />
               <Route path="about" element={<About />} />
               <Route path="about-us" element={<About />} />
-              <Route path="services" element={<Services />} />
               <Route path="pay-head" element={<PayPerHead />} />
               <Route path="sportsbook-solutions" element={<SportsbookSolutions />} />
               <Route path="casino-solutions" element={<CasinoSolutions />} />

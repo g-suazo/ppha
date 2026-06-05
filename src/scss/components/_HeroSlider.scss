@@ -234,7 +234,79 @@
 @media (max-width: 991.98px) {
   .hero-slider {
     &__bg {
-      height: 50vh;
+      height: clamp(520px, 62vh, 640px);
+    }
+
+    &__content {
+      padding: clamp(4.75rem, 8vw, 5.75rem) clamp(2.25rem, 5vw, 4rem) 2.25rem;
+    }
+
+    &__headline {
+      max-width: 92vw;
+    }
+
+    &__item--split {
+      .hero-slider__media {
+        max-height: min(36vh, 360px);
+        opacity: 1;
+        width: min(100%, 390px);
+      }
+    }
+
+    &__headline--split {
+      span {
+        font-size: clamp(1.35rem, 3.4vw, 2.4rem);
+      }
+
+      strong {
+        font-size: clamp(2.4rem, 5vw, 3.7rem);
+      }
+    }
+
+    &__features {
+      gap: clamp(1.15rem, 3vw, 2.5rem);
+      justify-content: center;
+      margin-top: 0.95rem;
+
+      span {
+        font-size: clamp(0.78rem, 1.5vw, 0.95rem);
+        justify-items: center;
+        text-align: center;
+      }
+
+      svg {
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+      }
+    }
+
+    &__details {
+      max-width: 34rem;
+
+      h2 {
+        font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      }
+
+      p {
+        font-size: clamp(0.78rem, 1.45vw, 0.92rem);
+      }
+    }
+
+    &__copy--split {
+      margin-top: 1.25rem;
+
+      .btn {
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        min-height: 3rem;
+        min-width: min(100%, 280px);
+      }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-slider {
+    &__bg {
+      height: 75vh;
     }
 
     &__content {
@@ -244,15 +316,12 @@
 
     &__headline {
       justify-self: center;
-      max-width: 92vw;
     }
 
     &__item--split {
       .hero-slider__media {
         max-height: 24vh;
-        opacity: 1;
         width: 64vw;
-        
       }
     }
 

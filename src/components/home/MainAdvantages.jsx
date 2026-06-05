@@ -6,6 +6,7 @@ import {
   FaUserTie,
   FaShieldAlt,
   FaGlobeAmericas,
+  FaChartLine,
 } from "react-icons/fa";
 import SectionHeading from "../common/SectionHeading.jsx";
 
@@ -31,7 +32,7 @@ const advantages = [
     text: "Upgrade to a dedicated Account Manager who provides expert advice on player profiles and betting trends. Contact them for personalized support via email, phone, or chat.",
   },
   {
-    icon: <FaShieldAlt />,
+    icon: <FaChartLine />,
     title: "Risk Management",
     text: "Minimize risk and maximize profits with our line management expertise. Our professional guidance helps you set and adjust betting lines with confidence.",
   },

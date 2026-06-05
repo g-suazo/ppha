@@ -28,21 +28,24 @@ export default function Footer() {
   return (
     <footer className="footer">
       <Container>
-        <div className="footer__top">
+        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 border-bottom pb-4 pb-lg-5 mb-4 mb-lg-5">
           <Link to="/" className="footer__brand">
             <img src={logo} alt="PayPerHead Agents Logo" width="210" />
           </Link>
-          <Link to="/sign" className="btn btn-primary-action footer__cta">
+          <Link
+            to="/sign"
+            className="btn btn-primary-action d-inline-flex align-items-center justify-content-center gap-2 flex-shrink-0 align-self-stretch align-self-md-center"
+          >
             <span>Get Started</span>
             <FaArrowRight aria-hidden="true" />
           </Link>
         </div>
 
-        <Row className="footer__grid g-4">
-          <Col lg={3} md={6}>
-            <div className="footer__column">
+        <Row className="g-4 align-items-stretch text-center text-md-start">
+          <Col xs={6} lg={3}>
+            <div className="h-100 pe-lg-4">
               <h5>Explore</h5>
-              <Nav className="flex-column">
+              <Nav className="flex-column align-items-center align-items-md-start">
                 {exploreLinks.map((item) => (
                   <Nav.Link key={item.to} as={Link} to={item.to}>
                     {item.label}
@@ -52,10 +55,10 @@ export default function Footer() {
             </div>
           </Col>
 
-          <Col lg={3} md={6}>
-            <div className="footer__column">
+          <Col xs={6} lg={3}>
+            <div className="h-100 pe-lg-4">
               <h5>Services</h5>
-              <Nav className="flex-column">
+              <Nav className="flex-column align-items-center align-items-md-start">
                 {serviceLinks.map((item) => (
                   <Nav.Link key={item.to} as={Link} to={item.to}>
                     {item.label}
@@ -65,10 +68,10 @@ export default function Footer() {
             </div>
           </Col>
 
-          <Col lg={3} md={6}>
-            <div className="footer__column">
+          <Col xs={12} md={6} lg={3}>
+            <div className="footer__mobile-border h-100 pe-lg-4 border-top pt-4 pt-md-0">
               <h5>Resources</h5>
-              <Nav className="flex-column">
+              <Nav className="flex-column align-items-center align-items-md-start">
                 {resourceLinks.map((item) => (
                   <Nav.Link key={item.to} as={Link} to={item.to}>
                     {item.label}
@@ -78,35 +81,40 @@ export default function Footer() {
             </div>
           </Col>
 
-          <Col lg={3} md={6}>
-            <div className="footer__column">
-              <h5>Contact</h5>
-              <a className="footer__contact-item" href="tel:18887742238">
-                <span className="footer__contact-icon">
+          <Col xs={12} md={6} lg={3}>
+            <div className="footer__mobile-border h-100 pe-lg-4 border-top pt-4 pt-md-0">
+              <h5 className="text-center text-lg-start">Contact</h5>
+              <Col xs={9} md={12} className="mx-auto">
+              <a
+                className=" footer__contact-item d-flex align-items-start  gap-3 py-3 text-decoration-none text-start"
+                href="tel:18887742238"
+              >
+                <span className="footer__contact-icon d-inline-flex align-items-center justify-content-center flex-shrink-0">
                   <FaPhoneAlt aria-hidden="true" />
                 </span>
-                <span>
-                  <strong>Toll-Free Number</strong>
+                <span className="footer__contact-item d-grid gap-1 small text-break">
+                  <strong className="d-block">Toll-Free Number</strong>
                   1-888-774-2238
                 </span>
               </a>
               <a
-                className="footer__contact-item"
+                className=" footer__contact-item d-flex align-items-start gap-3 py-3 text-decoration-none text-start"
                 href="mailto:support@payperheadagents.com"
               >
-                <span className="footer__contact-icon">
+                <span className="footer__contact-icon d-inline-flex align-items-center justify-content-center flex-shrink-0">
                   <FaEnvelope aria-hidden="true" />
                 </span>
-                <span>
-                  <strong>Email</strong>
+                <span className="d-grid gap-1 small text-break">
+                  <strong className="d-block">Email</strong>
                   support@payperheadagents.com
                 </span>
               </a>
+              </Col>
             </div>
           </Col>
         </Row>
 
-        <div className="footer__bottom">
+        <div className="footer__bottom d-flex justify-content-center text-center border-top mt-4 mt-lg-5 pt-3">
           <span>
             Copyright {new Date().getFullYear()}{" "}
             <strong>PayPerHeadAgents.com</strong> All rights reserved.

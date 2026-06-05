@@ -91,7 +91,7 @@
 
 @media (max-width: 575.98px) {
   .navbar-logo img {
-    width: 145px;
+    width: 120px;
   }
 }
 
@@ -100,6 +100,50 @@
 
   .navbar-toggler-icon {
     filter: invert(1);
+  }
+}
+
+.navbar-mobile-cta {
+  font-size: 0.94rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-custom {
+    background: rgba(31, 36, 39, 0.96);
+    padding: 1rem 0;
+
+    &.scrolled {
+      padding: 0.85rem 0;
+    }
+
+    &__inner {
+      align-items: center;
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .navbar-logo {
+      grid-column: 2;
+      justify-self: center;
+      margin: 0;
+    }
+  }
+
+  .navbar-mobile-toggle {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+    min-height: 2.75rem;
+    min-width: 3.4rem;
+  }
+
+  .navbar-mobile-cta {
+    grid-column: 3;
+    justify-self: end;
   }
 }
 

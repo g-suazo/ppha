@@ -39,6 +39,123 @@
   }
 }
 
+.demo-intro {
+  max-width: 920px;
+
+  p {
+    color: var(--color-text-primary);
+    font-size: clamp(1rem, 2vw, 1.16rem);
+    line-height: 1.75;
+    margin: 0;
+  }
+}
+
+.demo-feature-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .accent-title {
+    margin-bottom: 1.75rem;
+  }
+}
+
+.demo-feature-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.demo-feature-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+    var(--color-bg-page-deep);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  min-height: 100%;
+  padding: 1.1rem;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    border-color: rgba(207, 32, 39, 0.42);
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    align-items: flex-start;
+    color: var(--color-text-primary);
+    display: flex;
+    font-size: 1.02rem;
+    font-weight: 900;
+    gap: 0.6rem;
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+
+    svg {
+      color: var(--color-brand-red-bright);
+      flex: 0 0 auto;
+      font-size: 1rem;
+      margin-top: 0.15rem;
+    }
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+
+  &__heading {
+    margin-bottom: 1.75rem;
+
+    h2 {
+      color: var(--color-text-primary);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+    }
+
+    p {
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+    }
+  }
+
+  .form-label {
+    color: var(--color-text-primary);
+    display: block;
+    font-weight: 800;
+    text-indent: 0.9rem;
+  }
+
+  .form-control {
+    background: var(--color-bg-page-deep);
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-primary);
+    min-height: 2.8rem;
+
+    &:focus {
+      background: var(--color-bg-page-deep);
+      border-color: var(--color-brand-red-bright);
+      box-shadow: 0 0 0 0.2rem rgba(207, 32, 39, 0.25);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__button {
+    display: block;
+    margin: 1.25rem auto 0;
+    width: min(100%, 12rem);
+  }
+}
+
 .faq-layout {
   align-items: start;
   display: grid;
@@ -249,6 +366,10 @@
 }
 
 @media (max-width: 575.98px) {
+  .demo-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
   .faq-tabs {
     grid-template-columns: 1fr;
   }

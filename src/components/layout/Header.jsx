@@ -10,15 +10,7 @@ import Logo from "../../assets/Logo_payperheadagents.png";
 const navItems = [
   { label: "Home", to: "/", icon: FaHome },
   {
-    label: "About",
-    icon: FaInfoCircle,
-    items: [
-      { label: "About Us", to: "/about-us", icon: FaInfoCircle },
-      { label: "FAQs", to: "/frequently-asked-questions", icon: FaQuestionCircle },
-    ],
-  },
-  {
-    label: "Services",
+    label: "Features",
     icon: GiReceiveMoney,
     items: [
       { label: "Pay Per Head", to: "/pay-head", icon: GiReceiveMoney },
@@ -27,7 +19,8 @@ const navItems = [
       { label: "Horse Racing", to: "/horse-racing", icon: GiHorseHead },
     ],
   },
-  { label: "Demo", to: "/demo", icon: MdPlayCircle },
+  { label: "About Us", to: "/about-us", icon: FaInfoCircle },
+  { label: "FAQs", to: "/frequently-asked-questions", icon: FaQuestionCircle },
   { label: "Contact Us", to: "/contact-us", icon: MdContactMail },
 ];
 
@@ -60,16 +53,20 @@ export default function Header() {
         fixed="top"
         className={`navbar-custom ${scrolled ? "scrolled" : ""}`}
       >
-        <Container>
-          <Navbar.Brand as={Link} to="/" className="navbar-logo">
-            <img src={Logo} alt="PayPerHead Agents" />
-          </Navbar.Brand>
-
+        <Container className="navbar-custom__inner">
           <Navbar.Toggle
             aria-controls="main-menu"
             className="navbar-mobile-toggle d-lg-none"
             onClick={() => setShowMenu(true)}
           />
+
+          <Navbar.Brand as={Link} to="/" className="navbar-logo">
+            <img src={Logo} alt="PayPerHead Agents" />
+          </Navbar.Brand>
+
+          <Button as={Link} to="/sign" className="btn-primary-action navbar-mobile-cta d-lg-none">
+            Get Started
+          </Button>
 
           <Nav className="navbar-menu d-none d-lg-flex ms-auto">
             {links.map(({ label, to, items }) =>
@@ -93,6 +90,10 @@ export default function Header() {
               ),
             )}
           </Nav>
+
+          <Button as={Link} to="/demo" className="btn-outline-action navbar-cta d-none d-lg-inline-flex">
+            Demo
+          </Button>
 
           <Button as={Link} to="/sign" className="btn-primary-action navbar-cta d-none d-lg-inline-flex">
             Get Started
@@ -155,6 +156,9 @@ export default function Header() {
                 </Nav.Link>
               ),
             )}
+            <Button as={Link} to="/demo" className="btn-outline-action mt-3" onClick={closeMenu}>
+              Demo
+            </Button>
             <Button as={Link} to="/sign" className="btn-primary-action mt-3" onClick={closeMenu}>
               Get Started
             </Button>

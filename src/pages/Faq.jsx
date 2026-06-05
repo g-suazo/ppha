@@ -13,6 +13,8 @@ import {
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
+import CTASection from "../components/common/CTASection.jsx";
+import ReadyCTA from "../components/common/ReadyCTA.jsx";
 
 const faqSections = [
   {
@@ -279,8 +281,15 @@ export default function Faq() {
               )}
             </div>
           </div>
+          <ReadyCTA className="mt-4" />
         </Container>
       </section>
+      <CTASection
+        title="Build with a team that understands bookmaking."
+        text="Start with the platform, service, and operational support your business needs."
+        buttonText="Get Started"
+        buttonTo="/sign"
+      />
     </>
   );
 }
