@@ -46,6 +46,184 @@
   }
 }
 
+.how-it-works {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(207, 32, 39, 0.08), transparent 32rem),
+    var(--color-bg-page-deep);
+  color: var(--color-text-primary);
+
+  header {
+    max-width: 48rem;
+  }
+
+  &__navigation {
+    scrollbar-color: rgba(207, 32, 39, 0.55) transparent;
+    scrollbar-width: thin;
+  }
+
+  &__step {
+    color: var(--color-text-muted);
+    min-width: 20%;
+    position: relative;
+
+    &::before {
+      background: var(--color-surface-raised);
+      content: "";
+      height: 2px;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 1.5rem;
+    }
+
+    &:first-child::before {
+      left: 50%;
+    }
+
+    &:last-child::before {
+      right: 50%;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-brand-red-bright);
+      outline-offset: 0.5rem;
+    }
+
+    &.is-active,
+    &.is-completed {
+      .how-it-works__marker {
+        background: var(--color-brand-red);
+        border-color: var(--color-brand-red-bright);
+        color: var(--color-text-on-red);
+      }
+    }
+
+    &.is-completed::before {
+      background: var(--color-brand-red);
+    }
+
+    &.is-active::before {
+      background: linear-gradient(
+        90deg,
+        var(--color-brand-red) 0%,
+        var(--color-brand-red) 52%,
+        rgba(207, 32, 39, 0.42) 76%,
+        var(--color-surface-raised) 100%
+      );
+    }
+
+    &:last-child.is-active::before {
+      background: var(--color-brand-red);
+    }
+
+    &.is-active .how-it-works__marker {
+      box-shadow:
+        0 0 0 0.45rem rgba(207, 32, 39, 0.14),
+        0 0 1.8rem rgba(207, 32, 39, 0.45);
+      transform: scale(1.08);
+    }
+  }
+
+  &__marker {
+    background: var(--color-surface-card);
+    border: 2px solid var(--color-surface-raised);
+    color: var(--color-text-secondary);
+    height: 3rem;
+    position: relative;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+    width: 3rem;
+    z-index: 1;
+  }
+
+  &__panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__content {
+    animation: how-it-works-reveal 300ms ease both;
+  }
+
+  &__visual {
+    min-height: 24rem;
+
+    img {
+      filter:
+        drop-shadow(0 1.75rem 2.5rem rgba(0, 0, 0, 0.38))
+        drop-shadow(0 0 1.5rem rgba(207, 32, 39, 0.12));
+      max-height: 30rem;
+      object-fit: contain;
+    }
+  }
+
+  &__preview-trigger {
+    border-radius: 0.5rem;
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-brand-red-bright);
+      outline-offset: 0.5rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      .how-it-works__expand {
+        background: var(--color-brand-red);
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__expand {
+    background: rgba(20, 24, 27, 0.88);
+    bottom: 1rem;
+    color: var(--color-text-primary);
+    height: 2.75rem;
+    opacity: 0.72;
+    right: 1rem;
+    transform: translateY(0.25rem);
+    transition:
+      background-color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms ease;
+    width: 2.75rem;
+  }
+
+  &__modal {
+    max-width: min(92vw, 90rem);
+
+    .modal-content {
+      background: rgba(20, 24, 27, 0.96) !important;
+      box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  &__preview-image {
+    max-height: 82vh;
+    object-fit: contain;
+  }
+
+  &__copy {
+    max-width: 34rem;
+  }
+}
+
+@keyframes how-it-works-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 991.98px) {
   .pay-per-head-hero {
     min-height: min(82vh, 740px);
@@ -56,6 +234,25 @@
 
     &__image {
       max-height: 48vh;
+    }
+  }
+
+  .how-it-works {
+    &__step {
+      min-width: 11rem;
+    }
+
+    &__visual {
+      min-height: 18rem;
+
+      img {
+        max-height: 24rem;
+      }
+    }
+
+    &__copy {
+      margin-inline: auto;
+      text-align: center;
     }
   }
 }
@@ -79,6 +276,32 @@
 
     &__cta {
       width: min(100%, 20rem);
+    }
+  }
+
+  .how-it-works {
+    &__step {
+      min-width: 9.5rem;
+    }
+
+    &__visual {
+      min-height: 14rem;
+
+      img {
+        max-height: 18rem;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-it-works {
+    &__content {
+      animation: none;
+    }
+
+    &__marker {
+      transition: none;
     }
   }
 }

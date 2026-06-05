@@ -1,19 +1,13 @@
-import { createElement } from "react";
-import { Button, Col, Container, Row } from "react-bootstrap";
-import { FaArrowRight, FaClipboardList, FaComments, FaSeedling } from "react-icons/fa";
+import { Button, Container } from "react-bootstrap";
+import { FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import CTASection from "../components/common/CTASection.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
+import HowItWorksSteps from "../components/pay-per-head/HowItWorksSteps.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
 import featurebgHero from "../assets/features-hero/ppha-background.jpg";
 import featurepphaHero from "../assets/features-hero/ppha-services.png";
-
-const services = [
-  { icon: FaClipboardList, title: "Programs", text: "Describe core programs or service lines." },
-  { icon: FaComments, title: "Support", text: "Add guidance for visitors who need help." },
-  { icon: FaSeedling, title: "Growth", text: "Show upcoming initiatives or strategic goals." },
-];
 
 export default function PayPerHead() {
   const { helmet } = useCmsPage("pay-head", {
@@ -51,21 +45,7 @@ export default function PayPerHead() {
         </Container>
       </section>
 
-      <section className="content-section">
-        <Container>
-          <Row className="g-4">
-            {services.map(({ icon: Icon, title, text }) => (
-              <Col md={4} key={title}>
-                <article className="feature-card">
-                  {createElement(Icon, { "aria-hidden": true })}
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
+      <HowItWorksSteps />
 
       <CTASection
         title="Ready to grow your sportsbook?"
