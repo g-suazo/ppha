@@ -3,7 +3,7 @@ import OurSoftware from "../components/home/OurSoftware.jsx";
 import MainAdvantages from "../components/home/MainAdvantages.jsx";
 import OurProducts from "../components/home/OurProducts.jsx";
 import CTACasino from "../components/common/CTACasino.jsx";
-import ContactInfoSection from "../components/common/ContactInfoSection.jsx";
+import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 import useReveal from "../hooks/useReveal.js";
@@ -32,7 +32,7 @@ export default function Home() {
 
       <CTACasino />
 
-      <ContactInfoSection />
+      <ContactInfo />
     </>
   );
 }

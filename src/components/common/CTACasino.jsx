@@ -1,13 +1,13 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import ctaCasinoImage from "../../assets/services/cta-casino.png";
+import ctaCasinoImage from "../../assets/cta-img/cta-casino.png";
 
 export default function CTACasino({
   title = "Get Started Today",
   text = "Enhance your sportsbook with our comprehensive casino solutions. Whether you choose our virtual casino or live casino, we provide the tools and support needed to offer an exceptional gaming experience to your clients. Sign up now and take your business to the next level with PayPerHeadAgents.com.",
   buttonText = "Get Started",
   buttonTo = "/sign",
-  imageAlt = "Casino sportsbook solutions",
+  imageAlt = "Casino  solutions",
 }) {
   return (
     <section className="cta-casino">

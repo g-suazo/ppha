@@ -40,7 +40,6 @@
 .service-card {
   position: relative;
   overflow: hidden;
-  border-radius: 1.35rem;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
     $surface-card;
@@ -84,14 +83,14 @@
 
 
 .service-card__icon {
-  width: 4.6rem;
-  height: 4.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: 1.2rem;
   display: grid;
   place-items: center;
   background: rgba($brand-red, 0.14);
   color: $brand-red-bright;
-  font-size: 2rem;
+  font-size: 1.5rem;
   transition:
     transform 0.28s ease,
     background 0.28s ease,
@@ -113,9 +112,9 @@
   }
 
   .service-card__icon {
-    width: 4rem;
-    height: 4rem;
-    font-size: 1.7rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -133,6 +132,7 @@
   color: $text-primary;
   font-size: clamp(2rem, 4vw, 3rem);
   letter-spacing: 0.04em;
+  font-weight: 800;
 }
 
 .tips-line {
@@ -186,6 +186,7 @@
   padding: 0.75rem;
   box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
   border: 3px solid rgba(255, 255, 255, 0.12);
+  animation: tips-badge-float 4.5s ease-in-out infinite;
 
   span {
     font-size: 0.7rem;
@@ -207,11 +208,30 @@
 .tips-badge-2 {
   top: 4rem;
   right: 2rem;
+  animation-delay: -1.5s;
 }
 
 .tips-badge-3 {
   left: 4rem;
   bottom: 2.5rem;
+  animation-delay: -3s;
+}
+
+@keyframes tips-badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tips-badge {
+    animation: none;
+  }
 }
 
 .tips-card-title {

@@ -83,9 +83,9 @@ export default function OurSoftware() {
   return (
     <section className="our-software-section">
       <SectionHeading
-        eyebrow="Our Software"
-        title="Reliable Technology"
-        text=" for Smooth Management"
+        eyebrow="Reliable Technology"
+        title="Our Software"
+        text="Manage your sportsbook confidently with secure, intuitive tools and real-time operational insights."
       />
 
       <Container>

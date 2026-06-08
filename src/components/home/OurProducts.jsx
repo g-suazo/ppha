@@ -45,9 +45,9 @@ export default function OurProducts() {
     <section className="our-products-section">
       <Container>
         <SectionHeading
-          eyebrow="OUR PRODUCTS"
-          title="Maximize Results:"
-          text="Explore Our Feature Set"
+          eyebrow="Built to Maximize Results"
+          title="Our Products"
+          text="Explore a complete range of betting solutions designed to engage players and grow your business."
         />
 
         <Row className="g-3 g-lg-4 justify-content-center">

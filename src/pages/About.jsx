@@ -85,7 +85,7 @@ export default function About() {
       <PageHelmet helmet={helmet} />
       <InternalHeader
         eyebrow="About"
-        title="About PayPerHeadAgents.com"
+        title="PayPerHeadAgents.com"
         text="Powerful sportsbook and casino management solutions backed by real industry experience."
       />
 

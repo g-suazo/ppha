@@ -23,7 +23,7 @@ const defaultContactItems = [
   },
 ];
 
-export default function ContactInfoSection({
+export default function ContactInfo({
   items = defaultContactItems,
   title = "Contact Information",
   text = "If you have any questions or need further information, don't hesitate to contact us. Our team is here to help you make the most of our casino solutions.",

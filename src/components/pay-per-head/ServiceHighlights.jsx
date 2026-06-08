@@ -5,6 +5,7 @@ import {
   FaCog,
   FaLock,
   FaHeadset,
+  FaLayerGroup,
 } from "react-icons/fa";
 import { GiCardAceHearts, GiHorseHead } from "react-icons/gi";
 import SectionHeading from "../common/SectionHeading.jsx";
@@ -15,6 +16,11 @@ const highlights = [
     title: "Comprehensive Sportsbook Platform",
     text: "Our platform offers a robust sportsbook with live betting, props, and sharp lines across all major league sports and international events. Players can enjoy a seamless betting experience on desktop and mobile devices.",
     featured: true,
+  },
+  {
+    icon: <FaLayerGroup />,
+    title: "Prop Builder",
+    text: "Give players more control over every wager with an intuitive Prop Builder. They can combine eligible player and game props into personalized bets, creating more engaging experiences and increasing the value of each betting opportunity.",
   },
   {
     icon: <GiCardAceHearts />,
@@ -67,10 +73,10 @@ export default function ServiceHighlights() {
                   item.featured ? "service-card" : ""
                 }`}
               >
-                <Card.Body className="p-4 p-lg-5">
-                  <div className="service-card__icon mb-4">{item.icon}</div>
+                <Card.Body className="p-4 p-lg-3">
+                  <div className="service-card__icon mb-2">{item.icon}</div>
 
-                  <Card.Title as="h3" className="fw-bold mb-3">
+                  <Card.Title as="h3" className="fw-bold mb-2">
                     {item.title}
                   </Card.Title>
 

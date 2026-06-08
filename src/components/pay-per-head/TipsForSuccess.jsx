@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Container, Row, Col, Card, Button, Collapse } from "react-bootstrap";
 import {
   MdPersonAddAlt1,
@@ -12,6 +13,7 @@ import {
 
 import mobileImg from "../../assets/perhead/mobile.png";
 import businessImg from "../../assets/perhead/business.png";
+import SectionHeading from "../common/SectionHeading.jsx";
 
 const pointDescriptions = {
   "Focus on Player Acquisition":
@@ -31,10 +33,13 @@ const groups = [
     image: businessImg,
     title: (
       <>
-        Bookie <span>Growth</span> Features
+        Player <span>Growth</span> Strategies
       </>
     ),
-    intro: "Build stronger player acquisition and retention strategies.",
+    intro:
+      "Attract new players and build lasting engagement with focused growth strategies.",
+    buttonText: "Request a Demo",
+    buttonTo: "/demo",
     badges: [
       { icon: <MdPersonAddAlt1 />, label: "Player Acquisition" },
       { icon: <MdPaid />, label: "Player Incentives" },
@@ -45,10 +50,13 @@ const groups = [
     image: mobileImg,
     title: (
       <>
-        Smart <span>Operation</span> Tips
+        Smarter <span>Sportsbook</span> Operations
       </>
     ),
-    intro: "Track performance, monitor players, and stay ahead of the market.",
+    intro:
+      "Use player insights and market awareness to make confident operational decisions.",
+    buttonText: "Get Started",
+    buttonTo: "/sign",
     badges: [
       { icon: <MdTimeline />, label: "Player Activity" },
       { icon: <MdUpdate />, label: "Stay Informed" },
@@ -68,12 +76,11 @@ export default function TipsForSuccess() {
   return (
     <section className="tips-success-section py-5">
       <Container className="py-lg-5">
-        <div className="text-center mb-5">
-          <h2 className="tips-title text-uppercase fw-bold">
-            Tips for Success
-          </h2>
-          <div className="tips-line mx-auto" />
-        </div>
+        <SectionHeading
+          eyebrow="Practical Strategies"
+          title="Tips for Success"
+          text="Explore proven ways to attract players, strengthen retention, and manage your sportsbook with confidence."
+        />
 
         <Row className="g-4 justify-content-center">
           {groups.map((group) => (
@@ -93,14 +100,14 @@ export default function TipsForSuccess() {
                   ))}
                 </div>
 
-                <Card.Body className="p-4 p-lg-5">
+                <Card.Body className="p-4 p-lg-5 d-flex flex-column">
                   <Card.Title as="h3" className="tips-card-title">
                     {group.title}
                   </Card.Title>
 
                   <Card.Text className="tips-intro">{group.intro}</Card.Text>
 
-                  <ul className="tips-list list-unstyled mb-4">
+                  <ul className="tips-list list-unstyled mb-4 flex-grow-1">
                     {group.points.map((point) => (
                       <li key={point}>
                         <button
@@ -131,8 +138,12 @@ export default function TipsForSuccess() {
                     ))}
                   </ul>
 
-                  <Button className="btn-red rounded-pill px-4 fw-bold">
-                    Learn More
+                  <Button
+                    as={Link}
+                    to={group.buttonTo}
+                    className="btn btn-red px-4 fw-bold align-self-start"
+                  >
+                    {group.buttonText}
                   </Button>
                 </Card.Body>
               </Card>
