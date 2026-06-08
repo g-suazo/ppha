@@ -2,7 +2,7 @@ import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { FaCheckCircle } from "react-icons/fa";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import CTACasino from "../components/common/CTACasino.jsx";
-import ContactInfoSection from "../components/common/ContactInfoSection.jsx";
+import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
@@ -29,7 +29,7 @@ export default function Demo() {
   const { helmet } = useCmsPage("demo", {
     defaultHelmet: {
       title: "Demo | PPHA",
-      description: "Request a PPHA demo.",
+      description: "Request a PPHA demo."
     },
   });
 
@@ -115,7 +115,7 @@ export default function Demo() {
         </Container>
       </section>
       <CTACasino />
-      <ContactInfoSection />
+      <ContactInfo />
     </>
   );
 }
