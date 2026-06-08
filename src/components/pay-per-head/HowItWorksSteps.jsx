@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Col, Container, Modal, Row } from "react-bootstrap";
 import { FaExpand } from "react-icons/fa";
 
+import SectionHeading from "../common/SectionHeading.jsx";
+
 const stepImages = import.meta.glob("../../assets/features-steps/*", {
   eager: true,
   import: "default",
@@ -43,7 +45,8 @@ const steps = [
   },
 ].map((step) => ({
   ...step,
-  imageSrc: stepImages[`../../assets/features-steps/${step.image}`] || fallbackImage,
+  imageSrc:
+    stepImages[`../../assets/features-steps/${step.image}`] || fallbackImage,
 }));
 
 export default function HowItWorksSteps() {
@@ -63,19 +66,27 @@ export default function HowItWorksSteps() {
 
       const bounds = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-      const isVisible = bounds.top < viewportHeight * 0.8 && bounds.bottom > viewportHeight * 0.2;
+      const isVisible =
+        bounds.top < viewportHeight * 0.8 &&
+        bounds.bottom > viewportHeight * 0.2;
 
       if (!isVisible) return;
 
       const progress = Math.max(
         0,
-        Math.min(1, (viewportHeight * 0.65 - bounds.top) / Math.max(bounds.height, 1)),
+        Math.min(
+          1,
+          (viewportHeight * 0.65 - bounds.top) / Math.max(bounds.height, 1),
+        ),
       );
-      setActiveStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+      setActiveStep(
+        Math.min(steps.length - 1, Math.floor(progress * steps.length)),
+      );
     };
 
     const handleScroll = () => {
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateActiveStep);
+      if (!animationFrame)
+        animationFrame = window.requestAnimationFrame(updateActiveStep);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -94,7 +105,11 @@ export default function HowItWorksSteps() {
     if (navigation && navigation.scrollWidth > navigation.clientWidth) {
       navigation
         .querySelector(`[data-step="${index}"]`)
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center",
+        });
     }
   };
 
@@ -103,13 +118,11 @@ export default function HowItWorksSteps() {
   return (
     <section ref={sectionRef} className="how-it-works py-5">
       <Container>
-        <header className="text-center mx-auto mb-4 mb-lg-5">
-          <p className="text-danger fw-bold text-uppercase mb-2">Simple Setup</p>
-          <h2 className="display-5 fw-bold mb-3">How It Works</h2>
-          <p className="text-secondary mb-0">
-            Follow a straightforward path from account creation to managing your sportsbook.
-          </p>
-        </header>
+        <SectionHeading
+          eyebrow="Simple Setup"
+          title="How It Works"
+          text="Follow a straightforward path from account creation to managing your sportsbook"
+        />
 
         <div
           ref={navigationRef}
@@ -148,7 +161,10 @@ export default function HowItWorksSteps() {
           className="how-it-works__panel py-4 py-lg-5"
           role="tabpanel"
         >
-          <Row key={currentStep.title} className="how-it-works__content align-items-center g-4 g-lg-5">
+          <Row
+            key={currentStep.title}
+            className="how-it-works__content align-items-center g-4 g-lg-5"
+          >
             <Col lg={6}>
               <div className="how-it-works__visual d-flex align-items-center justify-content-center">
                 <button
@@ -179,7 +195,9 @@ export default function HowItWorksSteps() {
                   Step {activeStep + 1}
                 </p>
                 <h3 className="display-6 fw-bold mb-3">{currentStep.title}</h3>
-                <p className="text-secondary fs-5 mb-0">{currentStep.description}</p>
+                <p className="text-secondary fs-5 mb-0">
+                  {currentStep.description}
+                </p>
               </div>
             </Col>
           </Row>
@@ -195,7 +213,11 @@ export default function HowItWorksSteps() {
         contentClassName="bg-transparent border-0"
         aria-labelledby="how-it-works-preview-title"
       >
-        <Modal.Header closeButton closeVariant="white" className="border-0 pb-0">
+        <Modal.Header
+          closeButton
+          closeVariant="white"
+          className="border-0 pb-0"
+        >
           <Modal.Title id="how-it-works-preview-title" className="text-light">
             {currentStep.title}
           </Modal.Title>

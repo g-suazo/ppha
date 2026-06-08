@@ -1,0 +1,286 @@
+@use "../theme/tokens" as *;
+
+.service-highlights {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, rgba($brand-red, 0.16), transparent 34%),
+    linear-gradient(180deg, $bg-page 0%, $bg-page-deep 100%);
+  color: $text-primary;
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.service-highlights__heading {
+  max-width: 850px;
+  margin-inline: auto;
+
+  h2 {
+    color: $text-primary;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    letter-spacing: 0.03em;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+}
+
+.section-line {
+  width: 130px;
+  height: 3px;
+  background: $brand-red;
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
+    $surface-card;
+  box-shadow: 0 1.25rem 2.5rem $shadow-dark;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid $border-subtle;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1.75rem 3.25rem rgba(0, 0, 0, 0.38);
+
+    .service-card__icon {
+      background: $brand-red;
+      color: $text-on-red;
+      transform: scale(1.05);
+    }
+  }
+
+  .card-title {
+    color: $text-primary;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+  }
+
+  .card-text {
+    color: $text-secondary;
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 0;
+  }
+}
+
+
+.service-card__icon {
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 1.2rem;
+  display: grid;
+  place-items: center;
+  background: rgba($brand-red, 0.14);
+  color: $brand-red-bright;
+  font-size: 2rem;
+  transition:
+    transform 0.28s ease,
+    background 0.28s ease,
+    color 0.28s ease;
+}
+
+@media (max-width: 767.98px) {
+  .service-highlights {
+    &::before {
+      top: 2rem;
+      font-size: 4.5rem;
+    }
+  }
+
+  .service-card {
+    .card-body {
+      padding: 1.6rem !important;
+    }
+  }
+
+  .service-card__icon {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.7rem;
+  }
+}
+
+
+//Tips for success section
+
+.tips-success-section {
+  background:
+    linear-gradient(180deg, $bg-page-deep 0%, $bg-page 100%);
+  color: $text-primary;
+  overflow: hidden;
+}
+
+.tips-title {
+  color: $text-primary;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+}
+
+.tips-line {
+  width: 130px;
+  height: 3px;
+  margin-top: 1rem;
+  background: $brand-red;
+}
+
+.tips-feature-card {
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, $surface-raised 0%, $surface-card 100%);
+  color: $text-primary;
+  box-shadow: 0 1.5rem 3rem $shadow-dark;
+}
+
+.tips-img-area {
+  position: relative;
+  min-height: 360px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba($bg-page-deep, 0.95)),
+    radial-gradient(circle at center top, rgba($brand-red-bright, 0.28), transparent 40%),
+    $bg-page-deep;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 2rem;
+}
+
+.tips-person-img {
+  position: relative;
+  z-index: 2;
+  max-height: 350px;
+  max-width: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.45));
+}
+
+.tips-badge {
+  position: absolute;
+  z-index: 3;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: $brand-red;
+  color: $text-on-red;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.75rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+  border: 3px solid rgba(255, 255, 255, 0.12);
+
+  span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+}
+
+.tips-badge-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.tips-badge-1 {
+  top: 1.5rem;
+  left: 2rem;
+}
+
+.tips-badge-2 {
+  top: 4rem;
+  right: 2rem;
+}
+
+.tips-badge-3 {
+  left: 4rem;
+  bottom: 2.5rem;
+}
+
+.tips-card-title {
+  color: $text-primary;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+
+  span {
+    color: $brand-red-bright;
+  }
+}
+
+.tips-intro {
+  color: $text-secondary;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.tips-list {
+  li {
+    color: $text-primary;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid $border-subtle;
+    font-size: 1rem;
+  }
+}
+
+.btn-red {
+  border: 1px solid $brand-red;
+  background: transparent;
+  color: $brand-red-bright;
+
+  &:hover,
+  &:focus {
+    background: $brand-red;
+    color: $text-on-red;
+    border-color: $brand-red;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tips-img-area {
+    min-height: 300px;
+  }
+
+  .tips-badge {
+    width: 5.2rem;
+    height: 5.2rem;
+
+    span {
+      font-size: 0.6rem;
+    }
+  }
+
+  .tips-badge-icon {
+    font-size: 1.4rem;
+  }
+
+  .tips-badge-1 {
+    left: 1rem;
+  }
+
+  .tips-badge-2 {
+    right: 1rem;
+  }
+
+  .tips-badge-3 {
+    left: 1.5rem;
+    bottom: 1rem;
+  }
+}
