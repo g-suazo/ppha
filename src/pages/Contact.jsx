@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import {
   MdChatBubbleOutline,
@@ -46,12 +47,12 @@ export default function Contact() {
       <InternalHeader
         eyebrow="Contact"
         title="Get in Touch with Our Support Team"
-        text=""
+        text="Reach the people behind the platform for support, sales questions, and setup guidance."
       />
 
       <section className="content-section">
         <Container>
-          <div className="contact-intro-block mb-5">
+          <div className="contact-intro-block">
             <div className="contact-accent-line"></div>
             <p className="contact-intro-text">
               At{" "}
@@ -62,21 +63,25 @@ export default function Contact() {
             </p>
           </div>
 
-          <Row className="g-5">
+          <Row className="g-5 align-items-stretch">
             <Col lg={6}>
-              <div className="contact-info-panel">
-                <p className="mb-4 text-muted-light">
+              <div className="contact-info-panel h-100">
+                <span className="contact-kicker">Support Channels</span>
+                <h2 className="contact-section-title">
+                  <span>Contact</span> our support team.
+                </h2>
+                <p className="contact-panel-copy">
                   We offer multiple ways for you to reach us, ensuring you get the
                   help you need, when you need it.
                 </p>
-                <h2 className="contact-section-title mb-4">
-                  <span className="text-red">Contact</span> our support team:
-                </h2>
                 <div className="contact-grid">
-                  {contactOptions.map(({ title, icon: Icon, text }) => (
+                  {contactOptions.map(({ title, icon, text }) => (
                     <article className="contact-card" key={title}>
                       <div className="contact-card__header">
-                        <Icon className="contact-card__icon" aria-hidden="true" />
+                        {createElement(icon, {
+                          className: "contact-card__icon",
+                          "aria-hidden": true,
+                        })}
                         <h3>{title}</h3>
                       </div>
                       <p>{text}</p>
@@ -87,13 +92,17 @@ export default function Contact() {
             </Col>
 
             <Col lg={6}>
-              <Form className="contact-form-premium">
-                <div className="contact-form__header mb-4">
-                  <h2 className="contact-section-title">Contact Form:</h2>
+              <Form className="contact-form-premium h-100">
+                <div className="contact-form__header">
+                  <span className="contact-kicker">Send a Message</span>
+                  <h2 className="contact-section-title">
+                    <span>Tell</span> us what you need.
+                  </h2>
                   <div className="contact-accent-line sm"></div>
-                  <p className="small text-muted-light">
-                    We may collect the following types of personal information
-                    when you use our Website or Services:
+                  <p>
+                    Share your question and our team will respond with the right
+                    next step, whether you need platform support, pricing details,
+                    or help getting started.
                   </p>
                 </div>
                 <Row className="g-3">
