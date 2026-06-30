@@ -1,0 +1,45 @@
+@use "../theme/tokens" as *;
+
+.casino-panel-wrap {
+  background:
+    linear-gradient(360deg, rgba($bg-page-deep, .99) 0%, rgba($bg-page-deep, .67) 42%, rgba($bg-page, .99) 100%),
+    var(--casino-panel-bg) center / cover no-repeat;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+  position: relative;
+
+  &::before {
+    background:
+      radial-gradient(circle, rgba($brand-red-bright, .12) 1px, transparent 1.5px),
+      linear-gradient(120deg, transparent 30%, rgba($brand-red-bright, .05), transparent 67%);
+    background-size: 30px 30px, auto;
+    content: "";
+    inset: 0;
+    opacity: .72;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  &::after {
+    background:
+      linear-gradient(
+        180deg,
+        $bg-page-deep 0%,
+        rgba($bg-page-deep, .72) 5%,
+        transparent 22%,
+        transparent 78%,
+        rgba($bg-page-deep, .72) 95%,
+        $bg-page-deep 100%
+      ),
+      radial-gradient(circle at 65% 45%, transparent 12%, rgba($bg-page-deep, .3) 92%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}

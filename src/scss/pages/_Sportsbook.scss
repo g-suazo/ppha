@@ -1,0 +1,575 @@
+@use "../theme/tokens" as *;
+
+.sportsbook-tools {
+  background: linear-gradient(145deg, rgba($bg-page-deep, .95), rgba($bg-page-deep, .95));
+  color: $text-primary;
+}
+
+.sportsbook-features {
+  background:
+    radial-gradient(circle at 5% 12%, rgba(207, 32, 39, 0.12), transparent 24rem),
+    radial-gradient(circle at 96% 55%, rgba(255, 65, 79, 0.07), transparent 28rem),
+    var(--color-bg-page);
+  overflow: hidden;
+
+  .section-heading {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  &__subtitle {
+    color: var(--color-text-primary);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    position: relative;
+
+    &::after {
+      background: var(--color-brand-red-bright);
+      bottom: -0.8rem;
+      content: "";
+      height: 3px;
+      left: 50%;
+      position: absolute;
+      transform: translateX(-50%);
+      width: 4rem;
+    }
+  }
+}
+
+.sportsbook-card {
+  background: var(--color-surface-card);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+
+  &:hover {
+    border-color: rgba(255, 65, 79, 0.55);
+    box-shadow: 0 24px 58px rgba(0, 0, 0, 0.34);
+    transform: translateY(-5px);
+  }
+
+  &__visual {
+    align-items: center;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    height: clamp(13rem, 20vw, 16rem);
+    justify-content: space-between;
+    overflow: hidden;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    position: relative;
+
+    &::before {
+      background: linear-gradient(145deg, rgba(110, 0, 5, 0.12), rgba(58, 0, 3, 0.28));
+      content: "";
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    &::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      bottom: 0;
+      content: "";
+      height: 1px;
+      left: 8%;
+      position: absolute;
+      width: 84%;
+    }
+
+    &--stadium {
+      background-image: url("../../assets/bg-sports/bg-sports-1.jpg");
+    }
+
+    &--network {
+      background-image: url("../../assets/bg-sports/bg-sports-2.jpg");
+    }
+  }
+
+  &__visual-title {
+    color: var(--color-text-primary);
+    flex: 0 1 43%;
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+    position: relative;
+    text-shadow: 0 3px 12px rgba(40, 0, 2, 0.45);
+    z-index: 2;
+
+    &::after {
+      background: rgba(255, 255, 255, 0.9);
+      content: "";
+      display: block;
+      height: 3px;
+      margin-top: 0.75rem;
+      width: 2.75rem;
+    }
+  }
+
+  &__artwork {
+    align-items: center;
+    display: flex;
+    flex: 1 1 57%;
+    height: 100%;
+    justify-content: flex-end;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__image {
+    display: block;
+    position: relative;
+    transition:
+      filter 260ms ease,
+      transform 260ms ease;
+    z-index: 1;
+
+    &--interface {
+      filter: drop-shadow(0 16px 18px rgba(40, 0, 2, 0.42));
+      height: auto;
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      width: auto;
+    }
+
+    &--photo {
+      border: none;
+      border-radius: 8px;
+      filter: drop-shadow(0 16px 18px rgba(40, 0, 2, 0.42));
+      height: 88%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  &:hover &__image {
+    filter: brightness(1.04) drop-shadow(0 18px 22px rgba(40, 0, 2, 0.48));
+    transform: scale(1.035);
+  }
+
+  .card-title {
+    color: var(--color-text-primary);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  &__preview {
+    color: var(--color-text-secondary);
+  }
+
+  &__details {
+    border-top: 1px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    padding-top: 1rem;
+  }
+
+  &__toggle {
+    color: var(--color-brand-red-bright);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    width: fit-content;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text-primary);
+    }
+
+    &--inline {
+      display: inline;
+      font-size: inherit;
+      font-weight: 700;
+      line-height: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 65, 79, 0.45);
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__logos {
+    display: grid;
+    gap: 0.45rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    position: relative;
+    width: 100%;
+    z-index: 1;
+  }
+
+  &__logo {
+    align-items: center;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(55, 0, 3, 0.22);
+    display: flex;
+    justify-content: center;
+    padding: 0.35rem;
+
+    img {
+      height: 100%;
+      max-height: 45px;
+      max-width: 100%;
+      object-fit: contain;
+      width: 100%;
+    }
+  }
+}
+
+.section-kicker {
+  color: $brand-red-bright;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+
+.tools-panel h3,
+.support-strip h3,
+.risk-intro h3 {
+  font-weight: 900;
+  margin-top: .5rem;
+}
+
+.tools-panel-wrap {
+  background:
+    linear-gradient(360deg, rgba($bg-page-deep, .99) 0%, rgba($bg-page-deep, .99) 42%, rgba($bg-page, .48) 100%),
+    var(--tools-panel-bg) center top 100% / cover no-repeat;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+  position: relative;
+
+  &::before {
+    background:
+      radial-gradient(circle, rgba($brand-red-bright, .12) 1px, transparent 1.5px),
+      linear-gradient(120deg, transparent 30%, rgba($brand-red-bright, .05), transparent 67%);
+    background-size: 30px 30px, auto;
+    content: "";
+    inset: 0;
+    opacity: .72;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  &::after {
+    background:
+      linear-gradient(
+        180deg,
+        $bg-page-deep 0%,
+        rgba($bg-page-deep, .72) 5%,
+        transparent 22%,
+        transparent 78%,
+        rgba($bg-page-deep, .72) 95%,
+        $bg-page-deep 100%
+      ),
+      radial-gradient(circle at 65% 45%, transparent 12%, rgba($bg-page-deep, .3) 92%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: rgba($surface-card, .50);
+  border: 1px solid $border-subtle;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, $brand-red, $brand-red-bright);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($brand-red-bright, .55);
+    background: rgba($surface-raised, .95);
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: .65rem;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 0;
+    font-size: .95rem;
+  }
+}
+
+.tool-card__icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba($brand-red, .14);
+  color: $brand-red-bright;
+  font-size: 1.35rem;
+  margin-bottom: .75rem;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.tool-card:hover .tool-card__icon {
+  background: linear-gradient(135deg, $brand-red, $brand-red-bright);
+  color: $text-on-red;
+  transform: scale(1.06);
+}
+
+
+.support-strip {
+  background:
+    linear-gradient(145deg, rgba($bg-page-deep, .9), rgba($bg-page, .94)),
+    var(--support-strip-bg) center / cover no-repeat;
+  border-block: 1px solid rgba($brand-red-bright, .08);
+  overflow: hidden;
+  padding: 5.5rem 0 15rem 0;
+  position: relative;
+
+  &::before {
+    background:
+      radial-gradient(circle at 18% 28%, rgba($brand-red-bright, .12), transparent 22rem),
+      linear-gradient(90deg, rgba($brand-red-dark, .08), transparent 60%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+.support-card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 2rem;
+  border-radius: 24px;
+  background: rgba($surface-card, .75);
+  border: 1px solid rgba($brand-red, .55);
+  transition: transform .25s ease, box-shadow .25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba($brand-red-dark, .18);
+  }
+
+  h4 {
+    font-weight: 800;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 0;
+  }
+}
+
+.support-card__icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: $text-on-red;
+  background: linear-gradient(135deg, $brand-red, $brand-red-bright);
+  font-size: 1.6rem;
+}
+
+.risk-timeline {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.risk-section-wrap {
+  background:
+    radial-gradient(circle at 18% 24%, rgba($brand-red-bright, .12), transparent 18rem),
+    radial-gradient(circle at 84% 72%, rgba($brand-red, .1), transparent 22rem),
+    radial-gradient(circle, rgba($brand-red-bright, .18) 1px, transparent 1.5px),
+    linear-gradient(rgba($brand-red-bright, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($brand-red-bright, .035) 1px, transparent 1px),
+    $bg-page-deep;
+  background-size:
+    auto,
+    auto,
+    24px 24px,
+    96px 96px,
+    96px 96px,
+    auto;
+  border-block: 1px solid rgba($brand-red-bright, .1);
+  overflow: hidden;
+  position: relative;
+
+  &::before,
+  &::after {
+    border: 1px solid rgba($brand-red-bright, .12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+  }
+
+  &::before {
+    height: 24rem;
+    left: -12rem;
+    top: 8%;
+    width: 24rem;
+  }
+
+  &::after {
+    bottom: 5%;
+    height: 32rem;
+    right: -18rem;
+    width: 32rem;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.risk-row {
+  position: relative;
+}
+
+.risk-visual {
+  width: clamp(9rem, 18vw, 13rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border: 1px solid rgba($brand-red-bright, .32);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 35% 25%, rgba($brand-red-bright, .32), transparent 38%),
+    linear-gradient(145deg, rgba($surface-raised, .98), rgba($bg-page-deep, .96));
+  box-shadow:
+    18px 22px 0 rgba($bg-page-deep, .12),
+    0 28px 60px rgba(0, 0, 0, .32),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: $brand-red-bright;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+ // transform: perspective(700px) rotateX(7deg) rotateY(-10deg);
+  transition: transform .3s ease, box-shadow .3s ease, color .3s ease;
+
+  svg {
+    filter:
+      drop-shadow(5px 7px 0 rgba($brand-red-dark, .42))
+      drop-shadow(0 14px 18px rgba(0, 0, 0, .34));
+  }
+
+  &:hover {
+    color: $text-on-red;
+    box-shadow:
+      10px 14px 0 rgba($brand-red-dark, .18),
+      0 32px 70px rgba(0, 0, 0, .4),
+      inset 0 1px 0 rgba(255, 255, 255, .12);
+    transform: perspective(700px) rotateX(0) rotateY(0) translateY(-6px);
+  }
+}
+
+.risk-step {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.4rem;
+  border-radius: 22px;
+  background: rgba($surface-card, .82);
+  border: 1px solid $border-subtle;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .18);
+  transition: border-color .25s ease, transform .25s ease;
+
+  &:hover {
+    border-color: rgba($brand-red-bright, .42);
+    transform: translateY(-4px);
+  }
+
+  span {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba($brand-red, .14);
+    color: $brand-red-bright;
+    font-weight: 900;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .support-card,
+  .risk-step {
+    flex-direction: column;
+  }
+
+  .risk-visual {
+    width: 8.5rem;
+    border-radius: 26px;
+    font-size: 4rem;
+    transform: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sportsbook-card {
+    &__visual {
+      height: 13rem;
+      padding: 1rem;
+    }
+
+    &__visual-title {
+      flex-basis: 46%;
+      font-size: clamp(1.05rem, 5vw, 1.35rem);
+    }
+
+    &__artwork {
+      flex-basis: 54%;
+    }
+
+    &__logos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 100%;
+    }
+  }
+}

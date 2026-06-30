@@ -1,15 +1,7 @@
-import { useMemo, useState } from "react";
-import { Accordion, Container, Form } from "react-bootstrap";
-import {
-  FaChevronDown,
-  FaHeadphones,
-  FaInfoCircle,
-  FaRocket,
-  FaSearch,
-  FaShieldAlt,
-  FaTags,
-  FaTrophy,
-} from "react-icons/fa";
+import { useMemo, useState, useEffect, useRef } from "react";
+import { Container, Form } from "react-bootstrap";
+import { FaInfoCircle, FaRocket, FaShieldAlt, FaTags, FaTrophy, FaHeadphones, FaSearch, FaPlus } from "react-icons/fa";
+import gsap from "gsap";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
@@ -20,6 +12,7 @@ const faqSections = [
   {
     id: "general",
     title: "General Information",
+    navTitle: "General Info",
     icon: FaInfoCircle,
     questions: [
       {
@@ -37,6 +30,7 @@ const faqSections = [
   {
     id: "services",
     title: "Services Offered",
+    navTitle: "Services",
     icon: FaTrophy,
     questions: [
       {
@@ -54,6 +48,7 @@ const faqSections = [
   {
     id: "pricing",
     title: "Pricing and Plans",
+    navTitle: "Pricing",
     icon: FaTags,
     questions: [
       {
@@ -71,6 +66,7 @@ const faqSections = [
   {
     id: "support",
     title: "Technical and Customer Support",
+    navTitle: "Support",
     icon: FaHeadphones,
     questions: [
       {
@@ -95,6 +91,7 @@ const faqSections = [
   {
     id: "security",
     title: "Security and Reliability",
+    navTitle: "Security",
     icon: FaShieldAlt,
     questions: [
       {
@@ -112,6 +109,7 @@ const faqSections = [
   {
     id: "getting-started",
     title: "Getting Started",
+    navTitle: "Get Started",
     icon: FaRocket,
     questions: [
       {
@@ -146,10 +144,69 @@ const faqSections = [
   },
 ];
 
+function FaqItem({ item }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const contentRef = useRef(null);
+  const animationRef = useRef(null);
+
+  useEffect(() => {
+    if (animationRef.current) animationRef.current.kill();
+
+    if (isOpen) {
+      animationRef.current = gsap.fromTo(
+        contentRef.current,
+        { height: 0, opacity: 0 },
+        { 
+          height: "auto", 
+          opacity: 1, 
+          duration: 0.5, 
+          ease: "expo.out",
+          clearProps: "height" 
+        }
+      );
+    } else {
+      animationRef.current = gsap.to(contentRef.current, {
+        height: 0,
+        opacity: 0,
+        duration: 0.4,
+        ease: "expo.in",
+      });
+    }
+    
+    return () => {
+      if (animationRef.current) animationRef.current.kill();
+    };
+  }, [isOpen]);
+
+  return (
+    <div className={`accordion-item ${isOpen ? "is-active" : ""}`}>
+      <button
+        className="accordion-trigger"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+      >
+        <span>{item.question}</span>
+        <div className="plus-icon">
+          <FaPlus aria-hidden="true" />
+        </div>
+      </button>
+      <div className="accordion-content" ref={contentRef} style={{ height: 0, opacity: 0 }}>
+        <div className="content-inner">
+          <strong>A:</strong> {item.answer}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Faq() {
   const [activeSection, setActiveSection] = useState("all");
-  const [isMobileSectionsOpen, setIsMobileSectionsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const sidebarRef = useRef(null);
+  const pointerRef = useRef(null);
+  const tabsRef = useRef(null);
+  const pointerAnimRef = useRef(null);
+
   const { helmet } = useCmsPage("faq", {
     defaultHelmet: {
       title: "FAQs | PPHA",
@@ -182,18 +239,45 @@ export default function Faq() {
   }, [activeSection, searchTerm]);
 
   const hasResults = visibleSections.some((section) => section.questions.length > 0);
-  const activeSectionLabel =
-    activeSection === "all"
-      ? "All Sections"
-      : faqSections.find((section) => section.id === activeSection)?.title || "All Sections";
 
-  const handleSectionChange = (sectionId) => {
-    setActiveSection(sectionId);
-    setIsMobileSectionsOpen(false);
-  };
+  useEffect(() => {
+    const updatePointer = (immediate = false) => {
+      if (!tabsRef.current || !pointerRef.current || !sidebarRef.current) {
+        gsap.to(pointerRef.current, { opacity: 0, duration: 0.3 });
+        return;
+      }
+
+      const activeButton = tabsRef.current.querySelector(`button.active`);
+      if (activeButton) {
+        const rect = activeButton.getBoundingClientRect();
+        const sidebarRect = sidebarRef.current.getBoundingClientRect();
+        const relativeTop = rect.top - sidebarRect.top + rect.height / 2;
+
+        if (pointerAnimRef.current) pointerAnimRef.current.kill();
+
+        pointerAnimRef.current = gsap.to(pointerRef.current, {
+          top: relativeTop,
+          opacity: 1,
+          duration: immediate ? 0 : 0.6,
+          ease: "expo.out",
+        });
+      }
+    };
+
+    const timeout = setTimeout(() => updatePointer(true), 150);
+    
+    const handleResize = () => updatePointer(true);
+    window.addEventListener("resize", handleResize);
+    
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener("resize", handleResize);
+      if (pointerAnimRef.current) pointerAnimRef.current.kill();
+    };
+  }, [activeSection]);
 
   return (
-    <>
+    <div className="faq-page-wrapper">
       <PageHelmet helmet={helmet} />
       <InternalHeader
         eyebrow="FAQs"
@@ -203,76 +287,58 @@ export default function Faq() {
       <section className="content-section">
         <Container>
           <div className="faq-layout">
-            <aside className="faq-sidebar" aria-label="FAQ sections">
-              <div className="faq-search">
-                <FaSearch aria-hidden="true" />
-                <Form.Control
-                  aria-label="Search frequently asked questions"
-                  onChange={(event) => setSearchTerm(event.target.value)}
-                  placeholder="Search FAQs"
-                  type="search"
-                  value={searchTerm}
-                />
-              </div>
-              <button
-                aria-expanded={isMobileSectionsOpen}
-                className="faq-mobile-toggle"
-                onClick={() => setIsMobileSectionsOpen((isOpen) => !isOpen)}
-                type="button"
-              >
-                <span>{activeSectionLabel}</span>
-                <FaChevronDown aria-hidden="true" />
-              </button>
-              <nav className={`faq-tabs ${isMobileSectionsOpen ? "is-open" : ""}`}>
+            <aside className="faq-sidebar" ref={sidebarRef}>
+              <div className="vertical-divider" aria-hidden="true"></div>
+              <div className="active-pointer" ref={pointerRef} style={{ opacity: 0 }} aria-hidden="true"></div>
+              <nav className="faq-tabs" ref={tabsRef}>
                 <button
-                  className={`${activeSection === "all" ? "active" : ""} d-none d-lg-block`}
-                  onClick={() => handleSectionChange("all")}
+                  className={activeSection === "all" ? "active" : ""}
+                  onClick={() => setActiveSection("all")}
                   type="button"
                 >
-                  All Sections
+                  <span>All Sections</span>
                 </button>
-                {faqSections.map((section) => {
-                  const Icon = section.icon;
-
-                  return (
-                    <button
-                      className={activeSection === section.id ? "active" : ""}
-                      key={section.id}
-                      onClick={() => handleSectionChange(section.id)}
-                      type="button"
-                    >
-                      <Icon aria-hidden="true" />
-                      <span>{section.title}</span>
-                    </button>
-                  );
-                })}
+                {faqSections.map((section) => (
+                  <button
+                    className={activeSection === section.id ? "active" : ""}
+                    key={section.id}
+                    onClick={() => setActiveSection(section.id)}
+                    type="button"
+                  >
+                    <span>{section.navTitle}</span>
+                  </button>
+                ))}
               </nav>
             </aside>
 
             <div className="faq-content">
-              {hasResults ? (
-                visibleSections.map((section) => {
-                  const Icon = section.icon;
+              <div className="editorial-search">
+                <Form.Control
+                  aria-label="Search FAQs"
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="What are you looking for?"
+                  type="search"
+                  value={searchTerm}
+                />
+                <FaSearch className="search-icon" />
+              </div>
 
-                  return (
-                    <div className="faq-section" key={section.id}>
-                      <div className="faq-section-heading">
-                        <Icon aria-hidden="true" />
-                        <h2>{section.title}</h2>
-                      </div>
-                      <Accordion className="faq-list">
-                        {section.questions.map((item, index) => (
-                          <Accordion.Item eventKey={`${section.id}-${index}`} key={item.question}>
-                            <Accordion.Header>Q: {item.question}</Accordion.Header>
-                            <Accordion.Body>
-                              <strong>A:</strong> {item.answer}
-                            </Accordion.Body>
-                          </Accordion.Item>
-                        ))}
-                      </Accordion>
+              {hasResults ? (
+                visibleSections.map((section) => (
+                  <div className="faq-section" key={section.id}>
+                    <div className="section-heading-row">
+                      <span className="section-label">{section.title}</span>
                     </div>
-                  );
-                })
+                    <div className="editorial-accordion">
+                      {section.questions.map((item, index) => (
+                        <FaqItem 
+                          key={`${section.id}-${index}`} 
+                          item={item} 
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))
               ) : (
                 <div className="faq-empty">
                   <h2>No FAQs found</h2>
@@ -281,7 +347,7 @@ export default function Faq() {
               )}
             </div>
           </div>
-          <ReadyCTA className="mt-4" />
+          <ReadyCTA className="ready-cta-modern reveal-animate" />
         </Container>
       </section>
       <CTASection
@@ -290,6 +356,6 @@ export default function Faq() {
         buttonText="Get Started"
         buttonTo="/sign"
       />
-    </>
+    </div>
   );
 }

@@ -17,7 +17,7 @@ export default function CTAHorse({
             <div className="cta-casino__content">
               <h2>{title}</h2>
               <p>{text}</p>
-              <Link className="btn btn-light btn-lg cta-casino__button" to={buttonTo}>
+              <Link className="btn btn-outline-action cta-casino__button" to={buttonTo}>
                 {buttonText}
               </Link>
             </div>

@@ -50,8 +50,10 @@
   }
 }
 
-.navbar-cta {
+.navbar-custom .navbar-cta {
   margin-left: clamp(0.85rem, 2vw, 1.5rem);
+  min-height: 2.75rem;
+  padding: 0.72rem 1rem;
 }
 
 .navbar-logo {
@@ -103,10 +105,10 @@
   }
 }
 
-.navbar-mobile-cta {
+.navbar-custom .navbar-mobile-cta {
   font-size: 0.94rem;
   min-height: 2.75rem;
-  padding-inline: 0.75rem;
+  padding: 0.65rem 0.75rem;
   white-space: nowrap;
 }
 

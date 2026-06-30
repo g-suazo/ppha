@@ -35,7 +35,6 @@
 
   &__image-stage {
     position: relative;
-    width: min(68vw, 1100px);
   }
 
   &__image {
@@ -232,11 +231,7 @@
 
 @media (max-width: 991.98px) {
   .feature-hero {
-    min-height: min(92vh, 860px);
-
-    &__image-stage {
-      width: min(115vw, 920px);
-    }
+    min-height: min(92vh, 420px);
 
     &__image {
       max-height: 56vh;
@@ -265,15 +260,10 @@
 
 @media (max-width: 575.98px) {
   .feature-hero {
-    min-height: 535px;
+    min-height: 235px;
 
     h1 {
       font-size: clamp(2rem, 10vw, 2.8rem);
-    }
-
-    &__image-stage {
-      max-height: none;
-      width: 100%;
     }
 
     &__image {

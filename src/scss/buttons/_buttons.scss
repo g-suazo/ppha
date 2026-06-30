@@ -1,13 +1,14 @@
 .btn {
   align-items: center;
-  border-radius: 8px;
+  border-radius: 2px;
   display: inline-flex;
   font-weight: 800;
   gap: 0.5rem;
   justify-content: center;
-  letter-spacing: 0;
+  letter-spacing: 0.12em;
   min-height: 44px;
- // padding: 0.72rem 1.1rem;
+  padding: 1rem 2.4rem;
+  text-transform: uppercase;
 }
 
 .btn-primary-action {
@@ -17,15 +18,32 @@
   --bs-btn-hover-bg: var(--color-brand-red-dark);
   --bs-btn-hover-border-color: var(--color-brand-red-dark);
   --bs-btn-hover-color: #ffffff;
+  box-shadow: none;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 10px 20px rgba(207, 32, 39, 0.28);
+    transform: translateY(-2px);
+  }
 }
 
 .btn-outline-action {
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: rgba(255, 255, 255, 0.62);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.24);
   --bs-btn-color: #ffffff;
-  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
   --bs-btn-hover-border-color: #ffffff;
-  --bs-btn-hover-color: var(--color-bg-page-deep);
+  --bs-btn-hover-color: #ffffff;
+  box-shadow: none;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+  }
 }
 
 .btn-light-action {

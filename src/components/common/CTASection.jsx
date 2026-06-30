@@ -15,7 +15,7 @@ export default function CTASection({
           <h2>{title}</h2>
           <p>{text}</p>
         </div>
-        <Link className="btn btn-light-action" to={buttonTo}>
+        <Link className="btn btn-outline-action" to={buttonTo}>
           <span>{buttonText}</span>
           <FaArrowRight aria-hidden="true" />
         </Link>

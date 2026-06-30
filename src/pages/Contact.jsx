@@ -41,7 +41,7 @@ export default function Contact() {
   });
 
   return (
-    <>
+    <div className="contact-page">
       <PageHelmet helmet={helmet} />
       <InternalHeader
         eyebrow="Contact"
@@ -51,87 +51,89 @@ export default function Contact() {
 
       <section className="content-section">
         <Container>
-          <div className="demo-intro accent-copy mx-auto mb-4 mb-lg-5">
-            <p>
+          <div className="contact-intro-block mb-5">
+            <div className="contact-accent-line"></div>
+            <p className="contact-intro-text">
               At{" "}
-              <a
-                className="text-reset fw-bold"
-                href="https://payperheadagents.com/"
-              >
-                PayPerHeadAgents.com
-              </a>
-              , we're here to support you every step of the way. Whether you
+              <strong>PayPerHeadAgents.com</strong>, we're here to support you every step of the way. Whether you
               have questions about our services, need technical assistance, or
               simply want to learn more about how we can help you succeed, our
               dedicated support team is ready to assist you.
             </p>
-            
           </div>
 
-          <Row className="g-4 align-items-stretch">
-            <Col lg={6} className="order-1 order-lg-0">
-              <div className="text-panel demo-feature-panel h-100">
-                <p className="">
-              We offer multiple ways for you to reach us, ensuring you get the
-              help you need, when you need it.
-            </p>
-                <h2 className="accent-title">
-                  <span>Contact</span>
-                  our support team:
+          <Row className="g-5">
+            <Col lg={6}>
+              <div className="contact-info-panel">
+                <p className="mb-4 text-muted-light">
+                  We offer multiple ways for you to reach us, ensuring you get the
+                  help you need, when you need it.
+                </p>
+                <h2 className="contact-section-title mb-4">
+                  <span className="text-red">Contact</span> our support team:
                 </h2>
-                <div className="demo-feature-grid">
+                <div className="contact-grid">
                   {contactOptions.map(({ title, icon: Icon, text }) => (
-                    <article className="demo-feature-card" key={title}>
-                      <h3>
-                        <Icon aria-hidden="true" />
-                        <span>{title}</span>
-                      </h3>
-                      <p className="small">{text}</p>
+                    <article className="contact-card" key={title}>
+                      <div className="contact-card__header">
+                        <Icon className="contact-card__icon" aria-hidden="true" />
+                        <h3>{title}</h3>
+                      </div>
+                      <p>{text}</p>
                     </article>
                   ))}
                 </div>
               </div>
             </Col>
 
-            <Col lg={6} className="order-0 order-lg-1">
-              <Form className="contact-form demo-form h-100">
-                <div className="demo-form__heading text-start">
-                  <h2 className="accent-title">
-                  Contact Form:
-                </h2>
-                  <p className="accent-copy">
+            <Col lg={6}>
+              <Form className="contact-form-premium">
+                <div className="contact-form__header mb-4">
+                  <h2 className="contact-section-title">Contact Form:</h2>
+                  <div className="contact-accent-line sm"></div>
+                  <p className="small text-muted-light">
                     We may collect the following types of personal information
                     when you use our Website or Services:
                   </p>
                 </div>
                 <Row className="g-3">
-                  <Col xs={12}>
-                    <Form.Label>Name</Form.Label>
-                    <Form.Control type="text" placeholder="Your name" />
+                  <Col md={12}>
+                    <Form.Group>
+                      <Form.Label>Name</Form.Label>
+                      <Form.Control type="text" placeholder="Your name" />
+                    </Form.Group>
                   </Col>
-                  <Col xs={12}>
-                    <Form.Label>Email</Form.Label>
-                    <Form.Control type="email" placeholder="you@example.com" />
+                  <Col md={12}>
+                    <Form.Group>
+                      <Form.Label>Email</Form.Label>
+                      <Form.Control type="email" placeholder="you@example.com" />
+                    </Form.Group>
                   </Col>
-                  <Col xs={12}>
-                    <Form.Label>Phone</Form.Label>
-                    <Form.Control type="tel" placeholder="Your phone number" />
+                  <Col md={12}>
+                    <Form.Group>
+                      <Form.Label>Phone</Form.Label>
+                      <Form.Control type="tel" placeholder="Your phone number" />
+                    </Form.Group>
                   </Col>
-                  <Col xs={12}>
-                    <Form.Label>Subject</Form.Label>
-                    <Form.Control type="text" placeholder="Subject" />
+                  <Col md={12}>
+                    <Form.Group>
+                      <Form.Label>Subject</Form.Label>
+                      <Form.Control type="text" placeholder="Subject" />
+                    </Form.Group>
                   </Col>
-                  <Col xs={12}>
-                    <Form.Label>Message</Form.Label>
-                    <Form.Control
-                      as="textarea"
-                      placeholder="How can we help?"
-                      rows={5}
-                    />
+                  <Col md={12}>
+                    <Form.Group>
+                      <Form.Label>Message</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        placeholder="How can we help?"
+                        rows={5}
+                      />
+                    </Form.Group>
                   </Col>
                   <Col xs={12}>
                     <Button
-                      className="btn-primary-action demo-form__button"
+                      className="btn-primary-action contact-submit-btn"
                       type="button"
                     >
                       Send Message
@@ -143,6 +145,6 @@ export default function Contact() {
           </Row>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

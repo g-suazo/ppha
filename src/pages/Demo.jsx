@@ -34,33 +34,37 @@ export default function Demo() {
   });
 
   return (
-    <>
+    <div className="demo-page">
       <PageHelmet helmet={helmet} />
       <InternalHeader
         eyebrow="See How PayPerHeadAgents Can Work for You:"
         title="Request a Free Demo"
-        text=""
+        text="Preview the platform, workflows, and support model built for sportsbook operators."
       />
       <section className="content-section">
         <Container>
-          <div className="demo-intro accent-copy mx-auto mb-4 mb-lg-5 order-1 order-lg-0">
-            <p>
+          <div className="demo-intro-block">
+            <div className="demo-accent-line"></div>
+            <p className="demo-intro-text">
               Take control of your sportsbook with a free,{" "}
-              <strong>
-                self-guided demo of the PayPerHeadAgents platform.
-              </strong>{" "}
-              We've designed this demo specifically for bookmakers, letting you
-              explore the features and functionality at your own pace to see if
-              it's a good fit for your business.
+              <strong>self-guided demo of the PayPerHeadAgents platform.</strong>{" "}
+              Explore the features and functionality at your own pace, then decide
+              whether it fits the way you manage players, lines, limits, and reports.
             </p>
           </div>
-          <Row className="g-4 align-items-stretch order-0 order-lg-1">
-            <Col lg={6} className="order-1 order-lg-0">
-              <div className="text-panel demo-feature-panel h-100">
-                <h2 className="accent-title">
-                  <span>Explore the ins and outs</span>
-                  of our software:
+
+          <Row className="g-5 align-items-stretch">
+            <Col lg={6}>
+              <div className="demo-feature-panel h-100">
+                <span className="demo-kicker">Platform Preview</span>
+                <h2 className="demo-section-title">
+                  <span>Explore</span> the software before you commit.
                 </h2>
+                <p className="demo-panel-copy">
+                  See the operator experience from the inside: account controls,
+                  sportsbook tools, reporting, and the support workflows that keep
+                  day-to-day operations moving.
+                </p>
                 <div className="demo-feature-grid">
                   {demoFeatures.map((feature) => (
                     <article className="demo-feature-card" key={feature.title}>
@@ -74,17 +78,19 @@ export default function Demo() {
                 </div>
               </div>
             </Col>
-            <Col lg={6} className="order-0 order-lg-1">
-              <Form className="contact-form demo-form h-100">
-                <div className="demo-form__heading text-start">
-                  <h2 className="accent-title">
-                    <span>Ready</span>to Take a Look?
+
+            <Col lg={6}>
+              <Form className="demo-form-panel h-100">
+                <div className="demo-form__heading">
+                  <span className="demo-kicker">Demo Access</span>
+                  <h2 className="demo-section-title">
+                    <span>Ready</span> to take a look?
                   </h2>
-                  <p className="accent-copy">
-                    Requesting a demo is quick and easy. Simply fill out the
-                    form below, and you'll receive immediate access to explore
-                    the platform firsthand. Our team is also available to answer
-                    any questions you may have.
+                  <div className="demo-accent-line sm"></div>
+                  <p>
+                    Fill out the form and our team will help you get access to the
+                    demo environment. We can also answer questions about setup,
+                    pricing, migration, and player management.
                   </p>
                 </div>
                 <Row className="g-3">
@@ -102,7 +108,7 @@ export default function Demo() {
                   </Col>
                   <Col xs={12}>
                     <Button
-                      className="btn-primary-action demo-form__button"
+                      className="btn-primary-action demo-submit-btn"
                       type="button"
                     >
                       Request Demo
@@ -116,6 +122,6 @@ export default function Demo() {
       </section>
       <CTACasino />
       <ContactInfo />
-    </>
+    </div>
   );
 }
