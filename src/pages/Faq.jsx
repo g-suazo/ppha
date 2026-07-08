@@ -290,7 +290,7 @@ export default function Faq() {
             <aside className="faq-sidebar" ref={sidebarRef}>
               <div className="vertical-divider" aria-hidden="true"></div>
               <div className="active-pointer" ref={pointerRef} style={{ opacity: 0 }} aria-hidden="true"></div>
-              <nav className="faq-tabs" ref={tabsRef}>
+              <nav className="faq-tabs d-none d-lg-block" ref={tabsRef}>
                 <button
                   className={activeSection === "all" ? "active" : ""}
                   onClick={() => setActiveSection("all")}

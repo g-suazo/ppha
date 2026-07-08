@@ -12,7 +12,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
-import CTASection from "../components/common/CTASection.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import ReadyCTA from "../components/common/ReadyCTA.jsx";
 import InternalHeader from "../components/common/InternalHeader.jsx";
@@ -286,13 +285,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* Red Banner CTA */}
-      <CTASection
-        title="Build with a team that understands bookmaking."
-        text="Start with the platform, service, and operational support your business needs."
-        buttonText="Get Started"
-        buttonTo="/sign"
-      />
     </div>
   );
 }

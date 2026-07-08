@@ -2,6 +2,7 @@ import HeroSlider from "../components/home/HeroSlider.jsx";
 import OurSoftware from "../components/home/OurSoftware.jsx";
 import MainAdvantages from "../components/home/MainAdvantages.jsx";
 import OurProducts from "../components/home/OurProducts.jsx";
+import Sites from "../components/home/Sites.jsx";
 import CTACasino from "../components/common/CTACasino.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
@@ -29,6 +30,8 @@ export default function Home() {
       <OurSoftware />
 
       <OurProducts />
+
+       <Sites />
 
       <CTACasino />
 

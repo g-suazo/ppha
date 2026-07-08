@@ -30,7 +30,6 @@
       "type": "variant",
       "label": "Sophisticated Minimal - About Page",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 0,
         "y": 0,
@@ -52,7 +51,6 @@
       "type": "variant",
       "label": "Modern Clean - About Page",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 3080,
         "y": 0,
@@ -74,7 +72,6 @@
       "type": "variant",
       "label": "Bold Dynamic - About Page",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 4620,
         "y": 0,
@@ -96,7 +93,6 @@
       "type": "variant",
       "label": "Refined Hybrid - About Page",
       "parentId": "var_01ecd33b1d2a",
-      "themeId": null,
       "rect": {
         "x": 1540,
         "y": 0,
@@ -114,10 +110,9 @@
       "id": "var_cc170cb36030"
     },
     "block_8018583ebec6": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Header - Sophisticated Gradient",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 6160,
         "y": 0,
@@ -131,10 +126,9 @@
       "id": "block_8018583ebec6"
     },
     "block_37edcaea2d04": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Header - Diagonal Split",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 7540,
         "y": 0,
@@ -148,10 +142,9 @@
       "id": "block_37edcaea2d04"
     },
     "block_be4d5eb585b1": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Header - Glassmorphism Card",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 8920,
         "y": 0,
@@ -168,7 +161,6 @@
       "type": "variant",
       "label": "Demo Page - Glassmorphism Header",
       "parentId": "block_be4d5eb585b1",
-      "themeId": null,
       "rect": {
         "x": 10300,
         "y": 0,
@@ -189,7 +181,6 @@
       "type": "variant",
       "label": "Demo Page - Diagonal Header",
       "parentId": "block_37edcaea2d04",
-      "themeId": null,
       "rect": {
         "x": 8920,
         "y": 0,
@@ -211,7 +202,6 @@
       "type": "variant",
       "label": "Demo Page - Sophisticated Header",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 11680,
         "y": 0,
@@ -229,10 +219,9 @@
       "id": "var_38a1f79d9376"
     },
     "block_651d0d2a3f6c": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Center - Mesh Gradient",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 13060,
         "y": 0,
@@ -246,10 +235,9 @@
       "id": "block_651d0d2a3f6c"
     },
     "block_f1e2a35dbdfb": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Center - Radial Glow",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 14440,
         "y": 0,
@@ -263,10 +251,9 @@
       "id": "block_f1e2a35dbdfb"
     },
     "block_986bc80143ba": {
-      "type": "block",
+      "type": "variant",
       "label": "Premium Center - Sophisticated Gradient",
       "parentId": null,
-      "themeId": null,
       "rect": {
         "x": 15820,
         "y": 0,
@@ -280,7 +267,6 @@
       "id": "block_986bc80143ba"
     }
   },
-  "themes": {},
   "comments": [],
   "nextCommentNumber": 1
 }

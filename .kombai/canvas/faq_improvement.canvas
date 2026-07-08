@@ -68,7 +68,7 @@
       "created": "2026-06-30T18:11:35.442983+00:00",
       "modified": "2026-06-30T18:11:52.083042+00:00",
       "id": "var_f22026ef621f",
-      "viewportScrollY": 54
+      "viewportScrollY": 0
     },
     "var_cb9abca5ff0e": {
       "type": "variant",
@@ -90,7 +90,7 @@
       "created": "2026-06-30T18:11:36.165831+00:00",
       "modified": "2026-06-30T18:11:56.731040+00:00",
       "id": "var_cb9abca5ff0e",
-      "viewportScrollY": 114
+      "viewportScrollY": 0
     }
   },
   "themes": {},

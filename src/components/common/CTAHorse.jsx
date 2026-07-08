@@ -10,7 +10,7 @@ export default function CTAHorse({
   imageAlt = "Horse racing sportsbook solutions",
 }) {
   return (
-    <section className="cta-horse">
+    <section className="cta-casino">
       <Container>
         <Row className="align-items-center justify-content-center g-4">
           <Col xs={12} lg={5}>

@@ -6,8 +6,8 @@
 
     &::after {
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.78)),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 48%);
+        linear-gradient(180deg, rgba(19, 18, 18, 0.801), rgba(53, 52, 52, 0.336)),
+        linear-gradient(90deg, rgba(56, 55, 55, 0.699), transparent 48%);
       content: "";
       inset: 0;
       pointer-events: none;
@@ -233,6 +233,7 @@
 
 @media (max-width: 991.98px) {
   .hero-slider {
+
     &__bg {
       height: clamp(520px, 62vh, 640px);
     }
@@ -360,8 +361,10 @@
 
 @media (max-width: 575.98px) {
   .hero-slider {
+    margin-top: 3.5rem;
+
     &__bg {
-      height: 75vh;
+      height: 80vh;
     }
 
     &__content {
@@ -456,9 +459,7 @@
     }
 
     &__item--split .hero-slider__media {
-      max-height: 26vh;
-      opacity: 1;
-      width: min(100%, 18rem);
+      min-height: 250px;
     }
   }
 }

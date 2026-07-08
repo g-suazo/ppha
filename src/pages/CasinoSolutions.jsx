@@ -1,5 +1,4 @@
 import { Container, Row, Col } from "react-bootstrap";
-import ServiceDetail from "./ServiceDetail.jsx";
 import FeatureHero from "../components/common/FeatureHero.jsx";
 import featurepphaHero from "../assets/features-hero/ppha-casino-solutions.png";
 import SectionHeading from "../components/common/SectionHeading.jsx";
@@ -10,6 +9,36 @@ import ContactInfo from "../components/common/ContactInfo.jsx";
 import CasinoCatalog from "../components/casino-catalog/CasinoCatalog.jsx";
 
 export default function CasinoSolutions() {
+  const virtualCasinoCards = [
+    {
+      title: "Popular Games Selection",
+      text: "Access essential casino games that cater to general preferences and are easy to play. High-retention titles that drive volume.",
+    },
+    {
+      title: "Straightforward Experience",
+      text: "Our user-friendly interface ensures a seamless gaming experience for your clients. No learning curve, just pure action.",
+    },
+    {
+      title: "Reliable Software",
+      text: "Powered by trusted software that guarantees smooth gameplay and reliable performance across all browser environments.",
+    },
+  ];
+
+  const liveCasinoFeatures = [
+    {
+      title: "Immersive Interaction",
+      text: "Real-time video streaming with multi-angle camera support.",
+    },
+    {
+      title: "Professional Dealers",
+      text: "Highly trained, professional staff handling every game round.",
+    },
+    {
+      title: "VIP Game Variety",
+      text: "Live Blackjack, Baccarat, and Roulette with various table limits.",
+    },
+  ];
+
   return (
     <>
       <FeatureHero
@@ -42,113 +71,69 @@ export default function CasinoSolutions() {
 
       <section>
         <div
-          className="casino-panel-wrap"
+          className="casino-panel-wrap casino-panel-wrap--virtual"
           style={{ "--casino-panel-bg": `url(${virtualCasino})` }}
         >
           <Container>
-            <h3 className="sportsbook-features__subtitle mb-4 my-lg-5 text-center">
-              Virtual Casino
-            </h3>
-            <div className="demo-intro mx-auto my-5 mb-lg-5 order-1 order-lg-0">
+            <div className="casino-virtual__intro mx-auto text-center">
+              <h3 className="sportsbook-features__subtitle mb-4 my-lg-5 text-center">
+                Virtual Casino
+              </h3>
               <p>
-                Virtual Casino Our virtual casino provides a convenient and
-                enjoyable gaming experience for your clients, offering a
-                selection of popular games. Our game library includes key
-                favorites such as slots, blackjack, roulette, and video poker.
-                This straightforward selection ensures that players can enjoy
-                classic casino games with ease.
+                Our virtual casino provides a convenient and enjoyable gaming
+                experience, offering a library of classics including slots,
+                blackjack, roulette, and video poker.
               </p>
             </div>
-            <Row className="g-4 justify-content-center">
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Popular Games Selection
-                  </h4>
-                  <p>
-                    Access essential casino games that cater to general
-                    preferences and are easy to play.
-                  </p>
-                </div>
-              </Col>
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Straightforward Experience
-                  </h4>
-                  <p>
-                    Our user-friendly interface ensures a seamless gaming
-                    experience for your clients.
-                  </p>
-                </div>
-              </Col>
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Reliable Software
-                  </h4>
-                  <p>
-                    Our virtual casino is powered by trusted software that
-                    guarantees smooth gameplay and reliable performance.
-                  </p>
-                </div>
-              </Col>
-            </Row>
+
+            <div className="casino-virtual__cards">
+              <Row className="g-0">
+                {virtualCasinoCards.map((item) => (
+                  <Col xs={12} lg={4} key={item.title}>
+                    <article className="casino-virtual-card h-100">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </article>
+                  </Col>
+                ))}
+              </Row>
+            </div>
           </Container>
         </div>
 
         <div
-          className="casino-panel-wrap"
+          className="casino-panel-wrap casino-panel-wrap--live"
           style={{ "--casino-panel-bg": `url(${liveCasino})` }}
         >
-          <Container>
-            <h3 className="sportsbook-features__subtitle mb-4 my-lg-5 text-center">
-              Live Casino
-            </h3>
-            <div className="demo-intro mx-auto my-5 mb-lg-5 order-1 order-lg-0">
-              <p>
-                Are your customers craving real-time casino interaction? Our
-                live casino solutions provide an immersive experience. Players
-                can join live dealer games and interact with professional
-                dealers in real time. This immersive experience replicates the
-                atmosphere of a real-life casino, complete with the social
-                interaction that players crave. Our live casino offers popular
-                games such as Live Blackjack, Live Baccarat, and Live Roulette.
-              </p>
-            </div>
-            <Row className="g-4 justify-content-center">
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Popular Games Selection
-                  </h4>
-                  <p>
-                    Access essential casino games that cater to general
-                    preferences and are easy to play.
+          <Container fluid className="px-0">
+            <Row className="g-0 align-items-stretch casino-live__layout">
+              <Col xs={12} lg={6}>
+                <div className="casino-live__content">
+                  <h3 className="sportsbook-features__subtitle mb-4 my-lg-5">
+                    Live Casino
+                  </h3>
+                  <p className="casino-live__lead">
+                    Are your customers craving real-time casino interaction? Our
+                    live dealer solutions replicate the atmosphere of a real-life
+                    casino with professional dealers and social features.
                   </p>
+
+                  <div className="casino-live__features">
+                    {liveCasinoFeatures.map((item) => (
+                      <div className="casino-live-feature" key={item.title}>
+                        <span className="casino-live-feature__icon" />
+                        <div>
+                          <h4>{item.title}</h4>
+                          <p>{item.text}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </Col>
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Straightforward Experience
-                  </h4>
-                  <p>
-                    Our user-friendly interface ensures a seamless gaming
-                    experience for your clients.
-                  </p>
-                </div>
-              </Col>
-              <Col xs={12} md={4}>
-                <div className="p-4 bg-body text-dark rounded-3 h-100">
-                  <h4 className="border-top border-danger pt-2">
-                    Reliable Software
-                  </h4>
-                  <p>
-                    Our virtual casino is powered by trusted software that
-                    guarantees smooth gameplay and reliable performance.
-                  </p>
-                </div>
+
+              <Col xs={12} lg={6}>
+                <div className="casino-live__visual" aria-hidden="true" />
               </Col>
             </Row>
           </Container>

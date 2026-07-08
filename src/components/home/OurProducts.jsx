@@ -30,7 +30,7 @@ const products = [
   },
   {
     title: "Mobile Betting",
-    text: "Capture the on-the-go betting market by ensuring your platform is optimized for mobile devices, allowing players to place bets conveniently anytime, anywhere.",
+    text: "Capture the on-the-go betting market by ensuring your platform is optimized for mobile dvevices, allowing players to place bets conveniently anytime, anywhere.",
     image: mobileBettingImage,
   },
   {
@@ -45,9 +45,9 @@ export default function OurProducts() {
     <section className="our-products-section">
       <Container>
         <SectionHeading
-          eyebrow="Built to Maximize Results"
+          eyebrow=""
           title="Our Products"
-          text="Explore a complete range of betting solutions designed to engage players and grow your business."
+          text="Maximize Results: Explore Our Feature Set"
         />
 
         <Row className="g-3 g-lg-4 justify-content-center">

@@ -1,36 +1,81 @@
 .feature-hero {
   background-color: var(--color-bg-page-deep);
   background-image:
-    linear-gradient(180deg, rgba(26, 31, 34, 0.12), rgba(26, 31, 34, 0.72)),
-    var(--feature-hero-bg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+    radial-gradient(circle at 18% 24%, rgba(207, 32, 39, 0.1), transparent 24rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 38%);
   min-height: min(88vh, 820px);
 
   &::after {
-    background: radial-gradient(
-      ellipse at center,
-      rgba(207, 32, 39, 0.16),
-      transparent 62%
-    );
+    background:
+      linear-gradient(90deg, rgba(248, 249, 250, 0.12), transparent 38%);
+    bottom: 21%;
     content: "";
-    inset: 12% 10% 4%;
+    height: 1px;
+    left: 13%;
     pointer-events: none;
     position: absolute;
+    width: min(30rem, 36vw);
   }
 
-  h1 {
-    color: var(--color-text-primary);
-    font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  &__kicker {
+    color: var(--color-brand-red-bright);
+    display: block;
+    font-size: clamp(0.72rem, 1.1vw, 0.88rem);
     font-weight: 900;
-    line-height: 1.02;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.65rem;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  &__title {
+    color: var(--color-text-primary);
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 0.86;
+    position: relative;
     text-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    text-transform: uppercase;
+
+    &::before {
+      color: rgba(248, 249, 250, 0.035);
+      content: attr(data-ghost);
+      font-size: clamp(7rem, 20vw, 17rem);
+      font-weight: 900;
+      left: 50%;
+      line-height: 0.75;
+      pointer-events: none;
+      position: absolute;
+      top: -0.72em;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      z-index: -1;
+    }
   }
 
   &__copy {
+    max-width: 42rem;
     position: relative;
     z-index: 2;
+  }
+
+  &__title-solid,
+  &__title-outline {
+    display: block;
+    white-space: nowrap;
+  }
+
+  &__title-solid {
+    font-size: clamp(3.4rem, 6.4vw, 6.6rem);
+  }
+
+  &__title-outline {
+    color: transparent;
+    font-size: clamp(3rem, 5.6vw, 5.8rem);
+    margin-top: 0.02em;
+    -webkit-text-stroke: 1px rgba(248, 249, 250, 0.38);
+    text-shadow: none;
   }
 
   &__image-stage {
@@ -231,7 +276,34 @@
 
 @media (max-width: 991.98px) {
   .feature-hero {
-    min-height: min(92vh, 420px);
+    min-height: auto;
+    padding-top: 6rem !important;
+
+    &::after {
+      display: none;
+    }
+
+    &__copy {
+      margin-inline: auto !important;
+      max-width: 38rem;
+    }
+
+    &__title {
+      &::before {
+        font-size: clamp(5rem, 26vw, 10rem);
+        top: -0.58em;
+      }
+    }
+
+    &__title-solid {
+      font-size: clamp(3rem, 13vw, 5.6rem);
+      white-space: normal;
+    }
+
+    &__title-outline {
+      font-size: clamp(2.6rem, 12vw, 5rem);
+      white-space: normal;
+    }
 
     &__image {
       max-height: 56vh;
@@ -260,10 +332,24 @@
 
 @media (max-width: 575.98px) {
   .feature-hero {
-    min-height: 235px;
+    min-height: auto;
 
-    h1 {
-      font-size: clamp(2rem, 10vw, 2.8rem);
+    &__kicker {
+      font-size: 0.68rem;
+    }
+
+    &__title {
+      &::before {
+        font-size: clamp(4.5rem, 34vw, 7rem);
+      }
+    }
+
+    &__title-solid {
+      font-size: clamp(2.7rem, 15vw, 4.25rem);
+    }
+
+    &__title-outline {
+      font-size: clamp(2.35rem, 13vw, 3.6rem);
     }
 
     &__image {

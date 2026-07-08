@@ -4,9 +4,9 @@ import Carousel from "react-bootstrap/Carousel";
 import { FaCheckCircle, FaCog } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-import slide1 from "../../assets/hero/PPHA_main-banner_sportsbook.png";
+import slide1 from "../../assets/hero/PPHA_hero_prop-builder-image.png";
 import slidebg1 from "../../assets/hero/PPHA_main-banner_prop-builder-BG.jpg";
-import slide1Mobile from "../../assets/hero/PPHA_main-banner_prop-builder-mobile-image.png";
+import slide1Mobile from "../../assets/hero/PPHA_hero_prop-builder-image.png";
 import slidebg1Mobile from "../../assets/hero/PPHA_main-banner_prop-builder-mobile-BG.jpg";
 import slide2 from "../../assets/hero/Payperheadagents_Casino-image.png";
 import slidebg2 from "../../assets/hero/Payperheadagents_BG.jpg";

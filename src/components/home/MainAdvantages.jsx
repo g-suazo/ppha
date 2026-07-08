@@ -1,14 +1,15 @@
+import { useState } from "react";
 import { Container, Row, Col, Card, CardHeader } from "react-bootstrap";
 import {
   FaDollarSign,
   FaRocket,
   FaHeadset,
   FaUserTie,
-  FaShieldAlt,
   FaGlobeAmericas,
   FaChartLine,
 } from "react-icons/fa";
 import SectionHeading from "../common/SectionHeading.jsx";
+import HomeVid from "../../assets/ppha_video_home-Update.mp4";
 
 const advantages = [
   {
@@ -44,6 +45,11 @@ const advantages = [
 ];
 
 export default function MainAdvantages() {
+  const [openAdvantage, setOpenAdvantage] = useState(null);
+  const [selectedAdvantage, setSelectedAdvantage] = useState(advantages[0].title);
+  const activeAdvantage =
+    advantages.find((item) => item.title === selectedAdvantage) ?? advantages[0];
+
   return (
     <section className="main-advantages-section">
       <SectionHeading
@@ -54,19 +60,58 @@ export default function MainAdvantages() {
 
       <Container fluid className="position-relative">
         <Row className="g-4 justify-content-center mt-5 mx-lg-5">
-          {advantages.map((item) => (
-            <Col xs={12} md={6} lg={4} key={item.title}>
-              <Card className="advantage-card h-100">
-                <CardHeader className="d-inline-flex align-items-center">
-                  <div className="advantage-icon me-3">{item.icon}</div>
-                  <Card.Title>{item.title}</Card.Title>
-                </CardHeader>
-                <Card.Body>
-                  <Card.Text>{item.text}</Card.Text>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
+          <Col xs={12} md={6} lg={4}>
+            <div className="main-advantages-video">
+              <video autoPlay loop muted className="img-fluid">
+                <source src={HomeVid} type="video/mp4" />
+              </video>
+            </div>
+          </Col>
+
+          <Col xs={12} md={12} lg={8} className="main-advantages-content">
+            <Row className="g-3 g-xl-4">
+              {advantages.map((item) => (
+                <Col xs={12} md={6} lg={6} key={item.title}>
+                  <Card
+                    aria-expanded={openAdvantage === item.title}
+                    className={`advantage-card h-100${openAdvantage === item.title ? " is-open" : ""}${selectedAdvantage === item.title ? " is-selected" : ""}`}
+                    onClick={() => {
+                      setSelectedAdvantage(item.title);
+                      setOpenAdvantage((currentAdvantage) =>
+                        currentAdvantage === item.title ? null : item.title,
+                      );
+                    }}
+                    onFocus={() => setSelectedAdvantage(item.title)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setSelectedAdvantage(item.title);
+                        setOpenAdvantage((currentAdvantage) =>
+                          currentAdvantage === item.title ? null : item.title,
+                        );
+                      }
+                    }}
+                    onMouseEnter={() => setSelectedAdvantage(item.title)}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <CardHeader className="d-inline-flex align-items-center">
+                      <div className="advantage-icon me-3">{item.icon}</div>
+                      <Card.Title>{item.title}</Card.Title>
+                    </CardHeader>
+                    <Card.Body>
+                      <Card.Text>{item.text}</Card.Text>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+
+            <div className="main-advantages-detail" aria-live="polite">
+              <span>{activeAdvantage.title}</span>
+              <p>{activeAdvantage.text}</p>
+            </div>
+          </Col>
         </Row>
       </Container>
     </section>

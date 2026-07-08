@@ -1,0 +1,140 @@
+---
+name: PayPerHead Agents
+modes: [dark]
+color:
+  palette:
+    brand-red: "#cf2027"
+    brand-red-bright: "#ff414f"
+    brand-red-dark: "#a71921"
+    bg-page: "#212529"
+    bg-page-deep: "#1a1f22"
+    bg-page-light: "#6c757d"
+    surface-card: "#252a2e"
+    surface-raised: "#333542"
+    text-primary: "#f8f9fa"
+    text-secondary: "#b8bcc2"
+    text-muted: "#8e959d"
+    text-on-red: "#ffffff"
+    border-subtle: "rgba(255, 255, 255, 0.08)"
+    shadow-dark: "rgba(0, 0, 0, 0.28)"
+  semantic:
+    background.canvas: "{color.palette.bg-page}"
+    surface.default: "{color.palette.surface-card}"
+    surface.raised: "{color.palette.surface-raised}"
+    text.primary: "{color.palette.text-primary}"
+    text.secondary: "{color.palette.text-secondary}"
+    text.tertiary: "{color.palette.text-muted}"
+    text.link: "{color.palette.brand-red-bright}"
+    border.default: "{color.palette.border-subtle}"
+    border.focus: "{color.palette.brand-red-bright}"
+    primary.bg: "{color.palette.brand-red}"
+    primary.fg: "{color.palette.text-on-red}"
+typography:
+  family: { primary: "Open Sans", alt1: "sans-serif" }
+  textStyle:
+    display: { fontFamily: "Open Sans", fontSize: "48px", fontWeight: 900, lineHeight: 1.1, letterSpacing: "-0.02em" }
+    h2: { fontFamily: "Open Sans", fontSize: "36px", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.01em" }
+    h3: { fontFamily: "Open Sans", fontSize: "24px", fontWeight: 700, lineHeight: 1.3, letterSpacing: "0" }
+    body: { fontFamily: "Open Sans", fontSize: "16px", fontWeight: 400, lineHeight: 1.6, letterSpacing: "0" }
+    button: { fontFamily: "Open Sans", fontSize: "14px", fontWeight: 700, lineHeight: 1, letterSpacing: "0.05em" }
+spacing: { xs: "4px", sm: "8px", md: "16px", lg: "24px", xl: "48px", xxl: "80px" }
+radius: { sm: "4px", md: "8px", lg: "16px", pill: "9999px" }
+shadow:
+  sm: { dark: "0 2px 4px rgba(0,0,0,0.2)" }
+  md: { dark: "0 4px 12px rgba(0,0,0,0.3)" }
+  lg: { dark: "0 8px 24px rgba(0,0,0,0.4)" }
+elevation:
+  - { level: 0, name: "flat", treatment: "no shadow" }
+  - { level: 1, name: "card", shadow: "{shadow.sm}", border: "{color.palette.border-subtle}" }
+  - { level: 2, name: "raised", shadow: "{shadow.md}" }
+border:
+  width: { hairline: "1px", thin: "2px" }
+  style: { solid: "solid" }
+opacity: { disabled: 0.4, muted: 0.64, full: 1 }
+motion:
+  duration: { fast: "150ms", normal: "300ms", slow: "500ms" }
+  easing: { standard: "cubic-bezier(0.4, 0, 0.2, 1)" }
+breakpoint:
+  sm: { px: 576, change: "Stacked layout for cards" }
+  md: { px: 768, change: "Grid starts to form" }
+  lg: { px: 992, change: "Full desktop sidebar/layout" }
+  xl: { px: 1200, change: "Max container width reached" }
+components:
+  btn-primary: { type: button, label: "GET STARTED", backgroundColor: "{color.semantic.primary.bg}", textColor: "{color.semantic.primary.fg}", typography: "{typography.button}", rounded: "{radius.sm}", padding: "12px 24px" }
+  card-feature: { type: card, label: "Feature", backgroundColor: "{color.semantic.surface.default}", textColor: "{color.semantic.text.primary}", typography: "{typography.body}", rounded: "{radius.md}", padding: "24px" }
+  tab-pill: { type: tab, label: "Security", backgroundColor: "{color.semantic.surface.raised}", textColor: "{color.semantic.text.primary}", typography: "{typography.button}", rounded: "{radius.pill}", padding: "8px 20px" }
+assetPalette:
+  overallRelationship: brand-led
+  temperature: cool
+  saturation: vivid
+  contrast: high
+  psychologicalRole: "premium technical confidence"
+  usage: "Renders extend the brand red palette with high-contrast deep backgrounds."
+assetPatterns:
+  hero-render:
+    type: primary-media
+    media: 3d
+    role: primary
+    visualWeight: dominant
+    purpose: brand-emotion
+    colorIntent: brand-applied
+    palette:
+      source: brand-applied
+      dominant: ["{color.palette.brand-red}", "{color.palette.bg-page-deep}"]
+      accent: ["{color.palette.brand-red-bright}"]
+      temperature: mixed
+      saturation: vivid
+      contrast: high
+      relationship: complementary
+      harmonyWithSystem: integrated
+      psychologicalEffect: "high-stakes excitement"
+    shape: cutout
+    treatment: [glow, soft-shadow]
+    placement: hero
+    backgroundRelationship: underlay
+    motion: ambient
+    replication: { library: css, note: "Video loop or high-res PNG with CSS glow" }
+motionPatterns:
+  tab-transition:
+    type: transition
+    trigger: on-press
+    target: section
+    property: [opacity, scale]
+    from: "opacity 0, scale 0.98"
+    to: "opacity 1, scale 1"
+    duration: "{motion.duration.normal}"
+    easing: "{motion.easing.standard}"
+    importance: signature
+    replication: { library: framer-motion, note: "AnimatePresence for content switching" }
+---
+
+# PayPerHead Agents — ppha.ds
+
+> A bold, high-contrast dark theme for a premium sportsbook platform. Deep charcoal backgrounds (#212529) paired with vibrant brand red (#cf2027) and high-fidelity glows.
+
+## Instructions
+- Use `{color.palette.brand-red}` for all primary actions and key accents.
+- Maintain a high-contrast ratio by keeping text at `{color.palette.text-primary}` on dark surfaces.
+- Software features should be presented in an interactive tabbed interface to manage detail without clutter.
+- Apply a subtle red glow (`{color.palette.brand-red-bright}`) to active states and primary media anchors.
+
+## Brand & Accent
+- Brand Red (`{color.palette.brand-red}`): The core identity. Used for buttons, icons, and significant section markers.
+- Bright Red Glow (`{color.palette.brand-red-bright}`): Used for active tab indicators and hover highlights.
+
+## Surface
+- Canvas: `{color.palette.bg-page}` for standard sections.
+- Surface Card: `{color.palette.surface-card}` for distinct feature tiles and advantages.
+- Surface Raised: `{color.palette.surface-raised}` for active navigation and high-priority overlays.
+
+## Imagery & Asset Usage
+- High-fidelity 3D renders with red lighting/accents are the primary visual anchor.
+- **Generation Prompt (Hero)**: "Hyper-realistic 3D casino slot machine and roulette wheel, glowing red accents, floating gold coins, dark moody background #1a1f22, cinematic lighting, 8k resolution, transparent background --ar 16:9"
+
+## Animation & Motion
+- Focus on smooth transitions between content states in the interactive software section.
+- Use `framer-motion` for tab content reveals to give a "high-tech" operational feel.
+
+## Notes
+- No light theme supported; the system is built for a dark, high-stakes aesthetic.
+- Fonts are Open Sans; prioritize heavy weights (800-900) for headlines.
