@@ -39,7 +39,7 @@ export default function Demo() {
       <InternalHeader
         eyebrow="See How PayPerHeadAgents Can Work for You:"
         title="Request a Free Demo"
-        text="Preview the platform, workflows, and support model built for sportsbook operators."
+        text=""
       />
       <section className="content-section">
         <Container>

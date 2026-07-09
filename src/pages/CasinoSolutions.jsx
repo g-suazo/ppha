@@ -1,14 +1,19 @@
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import FeatureHero from "../components/common/FeatureHero.jsx";
 import featurepphaHero from "../assets/features-hero/ppha-casino-solutions.png";
 import SectionHeading from "../components/common/SectionHeading.jsx";
 import virtualCasino from "../assets/casino/casino7.jpg";
 import liveCasino from "../assets/casino/pph-vc-background.jpg";
+import casinoPeek from "../assets/casino/casino-peek.jpg";
 import CTACasino from "../components/common/CTACasino.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
 import CasinoCatalog from "../components/casino-catalog/CasinoCatalog.jsx";
+import useReveal from "../hooks/useReveal.js";
 
 export default function CasinoSolutions() {
+  useReveal();
+
   const virtualCasinoCards = [
     {
       title: "Popular Games Selection",
@@ -138,6 +143,45 @@ export default function CasinoSolutions() {
             </Row>
           </Container>
         </div>
+      </section>
+
+      <section className="casino-peek-cta" aria-labelledby="casino-peek-cta-title">
+        <Container fluid className="px-0">
+          <Row className="align-items-stretch g-0">
+            <Col xs={12} lg={7}>
+              <div className="casino-peek-cta__media" data-reveal>
+                <img
+                  src={casinoPeek}
+                  alt="Casino games preview inside the PayPerHeadAgents platform"
+                  width="760"
+                  height="520"
+                />
+              </div>
+            </Col>
+
+            <Col xs={12} lg={5}>
+              <div className="casino-peek-cta__content">
+                <span className="casino-peek-cta__eyebrow">Elite Bookmaker Solutions</span>
+                <h2 id="casino-peek-cta-title">
+                  1000+ Casino <span>Titles Now Available</span>
+                </h2>
+                <p>
+                  Offer a complete casino experience. Give your players access
+                  to a deep catalog of high-stakes games built for maximum
+                  engagement.
+                </p>
+                <div className="casino-peek-cta__actions">
+                  <Link className="btn btn-primary-action" to="/demo">
+                    Request Demo
+                  </Link>
+                  <Link className="btn btn-outline-action" to="/contact-us">
+                    Contact Us
+                  </Link>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       <CTACasino />

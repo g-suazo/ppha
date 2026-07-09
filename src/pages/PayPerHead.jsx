@@ -39,16 +39,16 @@ export default function PayPerHead() {
             bookmakers with the tools and software needed to manage their
             sportsbook operations efficiently."
         />
-    <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
+        <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
           <p>
-            With PPH, bookmakers pay a fixed
-            fee per active player each week, granting them access to a
-            comprehensive suite of services and features to streamline their
-            business. This model allows bookies to focus on growing their
-            clientele and maximizing profits without the hassle of managing the
-            technical and administrative aspects of their operations.
+            With PPH, bookmakers pay a fixed fee per active player each week,
+            granting them access to a comprehensive suite of services and
+            features to streamline their business. This model allows bookies to
+            focus on growing their clientele and maximizing profits without the
+            hassle of managing the technical and administrative aspects of their
+            operations.
           </p>
-        </div> 
+        </div>
       </Container>
 
       <HowItWorksSteps />
@@ -60,7 +60,6 @@ export default function PayPerHead() {
       <CTASports />
 
       <ContactInfo />
-
     </>
   );
 }
