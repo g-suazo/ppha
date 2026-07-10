@@ -11,7 +11,7 @@ const Footer = lazy(() => import("./components/layout/Footer.jsx"));
 function App() {
   const { pathname } = useLocation();
 
-  useSmoothScroll();
+  useSmoothScroll(pathname);
   useRouteReveal(pathname);
 
   return (
