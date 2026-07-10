@@ -29,6 +29,11 @@
     width: min(100%, 760px);
   }
 
+  &__media-picture {
+    display: block;
+    width: 100%;
+  }
+
   &__content {
     display: grid;
     gap: clamp(5rem, 13vw, 10rem);
@@ -306,13 +311,22 @@
 
 @media (max-width: 767.98px) {
   .hero-slider {
+    .carousel-item {
+      min-height: 0;
+    }
+
     &__bg {
-      height: 75vh;
+      height: 100%;
+      inset: 0;
+      min-height: 100%;
+      position: absolute;
     }
 
     &__content {
       gap: clamp(3rem, 10vw, 6rem);
+      inset: auto;
       padding-top: 7rem;
+      position: relative;
     }
 
     &__headline {
@@ -332,6 +346,11 @@
 
     &__media-col {
       order: 1;
+    }
+
+    &__media-picture {
+      display: flex;
+      justify-content: center;
     }
 
     &__text-col {
@@ -361,10 +380,10 @@
 
 @media (max-width: 575.98px) {
   .hero-slider {
-    margin-top: 1.8rem;
+    margin-top: 4.5rem;
 
     &__bg {
-      height: 84vh;
+      height: 100%;
     }
 
     &__content {
@@ -383,7 +402,6 @@
 
     &__text-col {
       order: 2;
-      min-height: 20rem;
     }
 
     &__media-col {
@@ -437,12 +455,15 @@
     }
 
     &__copy--split {
-      margin-top: auto;
+      margin-top: 1rem;
+      width: 100%;
 
       .btn {
         font-size: clamp(1rem, 5vw, 1.35rem);
-        max-width: 16.25rem;
+        max-width: 22rem;
         min-height: 3.45rem;
+        white-space: normal;
+        width: 100%;
       }
     }
 
@@ -458,8 +479,14 @@
       }
     }
 
-    &__item--split .hero-slider__media {
-      min-height: 250px;
+    &__item--casino-catalog {
+      .hero-slider__media-picture {
+        margin-top: -27%;
+      }
+
+      .hero-slider__media {
+        width: min(100%, 24rem);
+      }
     }
   }
 }

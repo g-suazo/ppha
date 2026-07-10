@@ -156,7 +156,7 @@ export default function HeroSlider() {
 
   const renderMedia = (slide) => (
     <Col md={5} lg={5} className="hero-slider__media-col d-flex align-items-end justify-content-center">
-      <picture>
+      <picture className="hero-slider__media-picture">
         <source media="(max-width: 575.98px)" srcSet={slide.mobileForeground} />
         <img
           src={slide.foreground}
@@ -178,6 +178,7 @@ export default function HeroSlider() {
             key={slide.id}
             className={[
               "hero-slider__item--split",
+              `hero-slider__item--${slide.id}`,
               isSplitLeft ? "hero-slider__item--split-left" : "",
             ].filter(Boolean).join(" ")}
           >
