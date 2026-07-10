@@ -187,7 +187,7 @@ export default function HeroSlider() {
               <img src={slide.background} className="hero-slider__bg d-block w-100" alt={slide.alt} />
             </picture>
             <Container fluid className="hero-slider__content hero-slider__content--split">
-              <Row className="align-items-center h-100 g-4 justify-content-between">
+              <Row className="align-items-center h-100 g-0 g-md-4 justify-content-between">
                 {isSplitLeft ? (
                   <>
                     {renderText(slide, isSplitLeft)}
