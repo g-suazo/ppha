@@ -8,6 +8,7 @@ import {
 } from "react-icons/md";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
+import SectionHeading from "../components/common/SectionHeading.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
 const contactOptions = [
@@ -59,14 +60,11 @@ export default function Contact() {
           </div>
 
           <div className="contact-info-panel">
-            <span className="contact-kicker mt-lg-5 ">Support Channels</span>
-            <h2 className="contact-section-title">
-              <span>Contact</span> our support team.
-            </h2>
-            <p className="contact-panel-copy">
-              We offer multiple ways for you to reach us, ensuring you get the
-              help you need, when you need it.
-            </p>
+            <SectionHeading
+              eyebrow="Support Channels"
+              title="Contact our support team."
+              text="We offer multiple ways for you to reach us, ensuring you get the help you need, when you need it."
+            />
             <div className="contact-grid">
               {contactOptions.map(({ title, icon, text }) => (
                 <article className="contact-card" key={title}>
@@ -85,16 +83,11 @@ export default function Contact() {
 
           <Form className="contact-form-premium">
             <div className="contact-form__header">
-              <span className="contact-kicker">Send a Message</span>
-              <h2 className="contact-section-title">
-                <span>Tell</span> us what you need.
-              </h2>
-              <div className="contact-accent-line sm"></div>
-              <p>
-                Share your question and our team will respond with the right
-                next step, whether you need platform support, pricing details,
-                or help getting started.
-              </p>
+              <SectionHeading
+                eyebrow="Send a Message"
+                title="Tell us what you need."
+                text="Share your question and our team will respond with the right next step, whether you need platform support, pricing details, or help getting started."
+              />
             </div>
             <Row className="g-3 justify-content-center">
               <Col md={12} lg={9}>

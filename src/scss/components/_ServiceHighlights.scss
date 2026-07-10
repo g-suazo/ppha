@@ -14,29 +14,6 @@
   }
 }
 
-.service-highlights__heading {
-  max-width: 850px;
-  margin-inline: auto;
-
-  h2 {
-    color: $text-primary;
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    letter-spacing: 0.03em;
-  }
-
-  p {
-    color: $text-secondary;
-    font-size: 1.08rem;
-    line-height: 1.7;
-  }
-}
-
-.section-line {
-  width: 130px;
-  height: 3px;
-  background: $brand-red;
-}
-
 .service-card {
   position: relative;
   overflow: hidden;
@@ -126,20 +103,6 @@
     linear-gradient(180deg, $bg-page-deep 0%, $bg-page 100%);
   color: $text-primary;
   overflow: hidden;
-}
-
-.tips-title {
-  color: $text-primary;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: 0.04em;
-  font-weight: 800;
-}
-
-.tips-line {
-  width: 130px;
-  height: 3px;
-  margin-top: 1rem;
-  background: $brand-red;
 }
 
 .tips-feature-card {

@@ -45,7 +45,7 @@ const CasinoCatalog = () => {
   };
 
   return (
-    <Container fluid className="p-0">
+    <Container fluid className="p-0 reveal-animate">
       <div
         ref={frameRef}
         className={`casino-catalog-wrap ${
@@ -61,7 +61,7 @@ const CasinoCatalog = () => {
             <FaLock />
             <span>secure casino preview</span>
           </div>
-          <div className="casino-catalog-toolbar__actions">
+          <div className="casino-catalog-toolbar__actions d-none d-lg-block">
             <button
               className="casino-catalog-toolbar__button"
               type="button"

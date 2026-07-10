@@ -263,13 +263,11 @@ export default function HorseRacing() {
           </Tabs>
 
           <section className="betting-options-section">
-            <div className="text-center my-5">
-                <h2>Advanced Betting Options</h2>
-              <p className="text-secondary mx-auto" style={{ maxWidth: 720 }}>
-                Discover a comprehensive range of betting options designed to
-                maximize your customers’ enjoyment.
-              </p>
-              </div>
+            <SectionHeading
+              eyebrow="More Ways to Play"
+              title="Advanced Betting Options"
+              text="Discover a comprehensive range of betting options designed to maximize your customers’ enjoyment."
+            />
               <div className="betting-options-section__controls">
                 <button
                   type="button"
@@ -296,7 +294,7 @@ export default function HorseRacing() {
                 </div>
               </div>
 
-              <div className="betting-options-carousel" aria-live="polite">
+              <div className="betting-options-carousel d-none d-md-block" aria-live="polite">
                 <div className="betting-options-carousel__track">
                   {orderedBettingOptions.map((option, index) => (
                     <article

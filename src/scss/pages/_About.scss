@@ -1,7 +1,9 @@
 @use "../theme/tokens" as *;
 
 .about-page-modern {
-  background-color: var(--color-bg-page);
+  --internal-header-end: var(--color-bg-page);
+
+  background-color: rgba(255, 255, 255, 0.01);;
   color: var(--color-text-primary);
   overflow-x: hidden;
 
@@ -17,23 +19,6 @@
   .text-muted-light {
     color: var(--color-text-secondary);
     line-height: 1.7;
-  }
-
-  .section-eyebrow {
-    color: var(--color-brand-red);
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.25em;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-  }
-
-  .section-title {
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
   }
 
   // Asymmetric Story Section
@@ -53,8 +38,8 @@
 
   // Story Asymmetric
   .story-asymmetric {
-    background-color: rgba(255, 255, 255, 0.01);
     margin-bottom: clamp(3rem, 6vw, 5rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
 
     .asymmetric-grid {
       display: flex;
@@ -95,10 +80,6 @@
       }
     }
 
-    .title-italic {
-      font-family: serif;
-      font-style: italic;
-    }
   }
 
   // Standards Grid
@@ -233,16 +214,6 @@
 
 }
 
-@keyframes pulse-red {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba($brand-red, 0.5); }
-  70% { transform: scale(1); box-shadow: 0 0 0 12px rgba($brand-red, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba($brand-red, 0); }
-}
-
 .bg-surface-alt {
   background-color: rgba(255, 255, 255, 0.015);
-}
-
-.max-w-700 {
-  max-width: 700px;
 }

@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, useEffect, useRef } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { FaMobileAlt, FaRegCommentDots, FaRegEnvelope } from "react-icons/fa";
 import SectionHeading from "./SectionHeading";
@@ -28,6 +28,30 @@ export default function ContactInfo({
   title = "Contact Information",
   text = "If you have any questions or need further information, don't hesitate to contact us. Our team is here to help you make the most of our casino solutions.",
 }) {
+  const cardsRef = useRef(null);
+
+  useEffect(() => {
+    const cards = cardsRef.current;
+
+    if (!cards) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          cards.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      {
+        rootMargin: "0px 0px -12% 0px",
+        threshold: 0.25,
+      },
+    );
+
+    observer.observe(cards);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="contact-info-section">
       <SectionHeading
@@ -36,7 +60,7 @@ export default function ContactInfo({
         text={text}
       />
 
-      <Container>
+      <Container ref={cardsRef}>
         <Row className="g-4 justify-content-center">
           {items.map(
             ({ icon: Icon, title: itemTitle, text: itemText, href }) => {

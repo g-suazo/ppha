@@ -4,6 +4,7 @@ import InternalHeader from "../components/common/InternalHeader.jsx";
 import CTACasino from "../components/common/CTACasino.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
+import SectionHeading from "../components/common/SectionHeading.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
 const demoFeatures = [
@@ -56,15 +57,12 @@ export default function Demo() {
           <Row className="g-5 align-items-stretch">
             <Col lg={6}>
               <div className="demo-feature-panel h-100">
-                <span className="demo-kicker">Platform Preview</span>
-                <h2 className="demo-section-title">
-                  <span>Explore</span> the software before you commit.
-                </h2>
-                <p className="demo-panel-copy">
-                  See the operator experience from the inside: account controls,
-                  sportsbook tools, reporting, and the support workflows that keep
-                  day-to-day operations moving.
-                </p>
+                <SectionHeading
+                  align="start"
+                  eyebrow="Platform Preview"
+                  title="Explore the software before you commit."
+                  text="See the operator experience from the inside: account controls, sportsbook tools, reporting, and the support workflows that keep day-to-day operations moving."
+                />
                 <div className="demo-feature-grid">
                   {demoFeatures.map((feature) => (
                     <article className="demo-feature-card" key={feature.title}>
@@ -82,16 +80,12 @@ export default function Demo() {
             <Col lg={6}>
               <Form className="demo-form-panel h-100">
                 <div className="demo-form__heading">
-                  <span className="demo-kicker">Demo Access</span>
-                  <h2 className="demo-section-title">
-                    <span>Ready</span> to take a look?
-                  </h2>
-                  <div className="demo-accent-line sm"></div>
-                  <p>
-                    Fill out the form and our team will help you get access to the
-                    demo environment. We can also answer questions about setup,
-                    pricing, migration, and player management.
-                  </p>
+                  <SectionHeading
+                    align="start"
+                    eyebrow="Demo Access"
+                    title="Ready to take a look?"
+                    text="Fill out the form and our team will help you get access to the demo environment. We can also answer questions about setup, pricing, migration, and player management."
+                  />
                 </div>
                 <Row className="g-3">
                   <Col xs={12}>

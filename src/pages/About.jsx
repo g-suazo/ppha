@@ -1,4 +1,4 @@
-import { createElement, useEffect, useRef } from "react";
+import { createElement } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import {
   FaCheckCircle,
@@ -8,21 +8,17 @@ import {
   FaMobileAlt,
   FaShieldAlt,
 } from "react-icons/fa";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import ReadyCTA from "../components/common/ReadyCTA.jsx";
 import InternalHeader from "../components/common/InternalHeader.jsx";
+import SectionHeading from "../components/common/SectionHeading.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
 // Assets
 import dataImage from "../assets/about/three_data.jpg";
 import succeedImage from "../assets/about/two_succeed.jpg";
 import trustImage from "../assets/about/one_trust.jpg";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const differentiators = [
   {
@@ -87,63 +83,8 @@ export default function About() {
     },
   });
 
-  const rootRef = useRef(null);
-
-  useEffect(() => {
-    // Lenis Smooth Scroll
-    const lenis = new Lenis();
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    const ctx = gsap.context(() => {
-      // Hero Animation
-      gsap.fromTo(
-        ".hero-animate",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.2,
-          ease: "power4.out",
-          delay: 0.3,
-        }
-      );
-
-      // Reveal Sections
-      const revealSections = document.querySelectorAll(".reveal-section");
-      revealSections.forEach((section) => {
-        const revealElements = section.querySelectorAll(".reveal-animate");
-        
-        // Set initial state
-        gsap.set(revealElements, { y: 50, opacity: 0 });
-
-        gsap.to(revealElements, {
-          scrollTrigger: {
-            trigger: section,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          stagger: 0.15,
-          ease: "expo.out",
-        });
-      });
-    }, rootRef);
-
-    return () => {
-      lenis.destroy();
-      ctx.revert();
-    };
-  }, []);
-
   return (
-    <div className="about-page-modern" ref={rootRef}>
+    <div className="about-page-modern">
       <PageHelmet helmet={helmet} />
 
       {/* Hero Section */}
@@ -152,7 +93,6 @@ export default function About() {
         title="PayPerHeadAgents.com"
         text="Powerful sportsbook and casino management solutions backed by real industry experience since 2008."
       />
-
       {/* Asymmetric Story Section (The "Minimal" look) */}
       <section id="who-we-are" className="story-asymmetric reveal-section">
         <Container>
@@ -209,9 +149,11 @@ export default function About() {
       {/* Next-Gen Standards (Differentiators) */}
       <section className="standards-grid reveal-section py-section">
         <Container>
-          <div className="text-center mb-5 reveal-animate">
-            <span className="section-eyebrow">What Makes Us Different</span>
-            <h2 className="section-title">Next-Gen Platform Standards</h2>
+          <div className="reveal-animate">
+            <SectionHeading
+              eyebrow="What Makes Us Different"
+              title="Next-Gen Platform Standards"
+            />
           </div>
           <Row className="g-4">
             {differentiators.map((item, idx) => (
@@ -232,9 +174,11 @@ export default function About() {
       {/* Principles Section (Core Values - The "Modern Clean" look) */}
       <section className="principles-circle reveal-section py-section bg-surface-alt">
         <Container>
-          <div className="text-center mb-5 reveal-animate">
-            <span className="section-eyebrow">Our Core Values</span>
-            <h2 className="section-title">Principles behind every partnership</h2>
+          <div className="reveal-animate">
+            <SectionHeading
+              eyebrow="Our Core Values"
+              title="Principles behind every partnership"
+            />
           </div>
           <Row className="g-5 justify-content-center">
             {coreValues.map((item, idx) => (
@@ -256,11 +200,11 @@ export default function About() {
       {/* Why Partner Section */}
       <section className="partner-reasons reveal-section py-section">
         <Container>
-          <div className="text-center mb-5 reveal-animate">
-            <span className="section-eyebrow">Why Partner With Us?</span>
-            <h2 className="section-title max-w-700 mx-auto">
-              Support, security, and product thinking in one place
-            </h2>
+          <div className="reveal-animate">
+            <SectionHeading
+              eyebrow="Why Partner With Us?"
+              title="Support, security, and product thinking in one place"
+            />
           </div>
           <Row className="g-4">
             {partnerReasons.map((item, idx) => (
@@ -284,7 +228,6 @@ export default function About() {
           <ReadyCTA className="ready-cta-modern glass-box reveal-animate" />
         </Container>
       </section>
-
     </div>
   );
 }

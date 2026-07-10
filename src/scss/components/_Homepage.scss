@@ -22,46 +22,6 @@
   }
 }
 
-.main-advantages-heading {
-  margin-bottom: 3rem;
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-
-  &.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  h2 {
-    color: var(--color-text-primary);
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 900;
-    line-height: 1.08;
-    margin-bottom: 0.85rem;
-  }
-
-  .heading-line {
-    width: 150px;
-    height: 3px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      $brand-red-bright,
-      transparent
-    );
-    margin-bottom: 0.85rem;
-  }
-
-  h4 {
-    color: var(--color-text-secondary);
-    font-size: 1.05rem;
-    margin: 0;
-  }
-}
-
 .advantage-card {
   border: none;
   border-radius: 0.35rem;
@@ -325,13 +285,9 @@
   }
 }
 
-.software-heading-accent {
-  color: $brand-red-bright;
-}
-
 .software-showcase {
   margin: clamp(2.6rem, 5vw, 4.5rem) auto 0;
-  max-width: 1120px;
+  max-width: 1180px;
   position: relative;
 
   &::before,
@@ -441,9 +397,9 @@
     border-radius: 0.5rem;
     box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.24);
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.9fr);
     margin-inline: auto;
-    max-width: 960px;
+    max-width: 1040px;
     overflow: hidden;
     position: relative;
     z-index: 1;

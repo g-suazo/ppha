@@ -676,38 +676,6 @@
   position: relative;
 }
 
-.support-strip__visual-badge {
-  background: rgba($surface-card, .82);
-  border: 1px solid rgba($brand-red-bright, .22);
-  border-radius: 8px;
-  bottom: 1.25rem;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .34);
-  left: 1.25rem;
-  padding: 1rem 1.15rem;
-  position: absolute;
-
-  strong,
-  span {
-    display: block;
-    text-transform: uppercase;
-  }
-
-  strong {
-    color: $brand-red-bright;
-    font-size: 1.55rem;
-    font-weight: 900;
-    line-height: 1;
-  }
-
-  span {
-    color: $text-primary;
-    font-size: .78rem;
-    font-weight: 900;
-    letter-spacing: .08em;
-    margin-top: .35rem;
-  }
-}
-
 
 .support-strip__kicker {
   align-items: center;
@@ -1070,10 +1038,6 @@
     min-height: 20rem;
   }
 
-  .support-strip__content {
-    padding: 1.25rem;
-  }
-
   .support-card {
     flex-direction: column;
   }
@@ -1138,8 +1102,4 @@
     min-height: 16rem;
   }
 
-  .support-strip__visual-badge {
-    bottom: .9rem;
-    left: .9rem;
-  }
 }

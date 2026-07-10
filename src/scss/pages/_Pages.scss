@@ -21,24 +21,6 @@
   }
 }
 
-.faq-list {
-  --bs-accordion-bg: var(--color-surface-card);
-  --bs-accordion-border-color: var(--color-border-subtle);
-  --bs-accordion-btn-bg: var(--color-surface-card);
-  --bs-accordion-btn-color: var(--color-text-primary);
-  --bs-accordion-active-bg: var(--color-surface-raised);
-  --bs-accordion-active-color: var(--color-text-primary);
-  --bs-accordion-color: var(--color-text-secondary);
-
-  .accordion-button {
-    font-weight: 800;
-
-    &:focus {
-      box-shadow: 0 0 0 0.2rem rgba(207, 32, 39, 0.25);
-    }
-  }
-}
-
 .demo-page {
   background-color: var(--color-bg-page);
 
@@ -48,10 +30,6 @@
     margin-bottom: 1.5rem;
     width: 60px;
 
-    &.sm {
-      margin-bottom: 1rem;
-      width: 40px;
-    }
   }
 
   .demo-intro-block {
@@ -69,36 +47,6 @@
       color: var(--color-text-primary);
       font-weight: 900;
     }
-  }
-
-  .demo-kicker {
-    color: var(--color-brand-red-bright);
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.28em;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-  }
-
-  .demo-section-title {
-    color: var(--color-text-primary);
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
-    font-weight: 900;
-    line-height: 1.12;
-    margin-bottom: 1.35rem;
-    text-transform: uppercase;
-
-    span {
-      color: var(--color-brand-red);
-    }
-  }
-
-  .demo-panel-copy,
-  .demo-form__heading p {
-    color: var(--color-text-secondary);
-    font-size: 1rem;
-    line-height: 1.7;
   }
 
   .demo-feature-panel {
@@ -568,12 +516,6 @@
   
   p {
     color: var(--color-text-secondary);
-  }
-}
-
-@media (max-width: 991.98px) {
-  .faq-mobile-toggle {
-    display: none !important;
   }
 }
 

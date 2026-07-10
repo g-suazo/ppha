@@ -1,6 +1,7 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import ctaCasinoImage from "../../assets/cta-img/cta-casino.png";
+import useInViewOnce from "../../hooks/useInViewOnce.js";
 
 export default function CTACasino({
   title = "Get Started Today",
@@ -9,6 +10,8 @@ export default function CTACasino({
   buttonTo = "/sign",
   imageAlt = "Casino  solutions",
 }) {
+  const mediaRef = useInViewOnce();
+
   return (
     <section className="cta-casino">
       <Container>
@@ -23,7 +26,7 @@ export default function CTACasino({
             </div>
           </Col>
           <Col xs={12} lg={7}>
-            <div className="cta-casino__media">
+            <div className="cta-casino__media cta-casino__media--reveal" ref={mediaRef}>
               <img
                 className="img-fluid"
                 src={ctaCasinoImage}

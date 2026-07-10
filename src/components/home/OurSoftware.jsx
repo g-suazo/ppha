@@ -2,17 +2,17 @@ import { useState } from "react";
 import { Container } from "react-bootstrap";
 import { FaBug, FaListUl, FaPlay, FaUser } from "react-icons/fa";
 import { SiAdguard } from "react-icons/si";
-import detectionImage from "../../assets/software/detection.png";
-import liveBetImage from "../../assets/software/live-bet.png";
-import reportImage from "../../assets/software/report.png";
-import securityImage from "../../assets/software/security.png";
-import userImage from "../../assets/software/user.png";
+import detectionImage from "../../assets/software/Monitor.jpg";
+import liveBetImage from "../../assets/software/live-bet.jpg";
+import reportImage from "../../assets/software/analyst.jpg";
+import userImage from "../../assets/software/interface.jpg";
 import SectionHeading from "../common/SectionHeading.jsx";
+import securityImg from "../../assets/software/cybersecurity.jpg";
 
 const softwareFeatures = [
   {
     icon: SiAdguard,
-    image: securityImage,
+    image: securityImg,
     title: "Security",
     text: (
       <>

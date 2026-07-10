@@ -7,7 +7,6 @@ import CTACasino from "../components/common/CTACasino.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
-import useReveal from "../hooks/useReveal.js";
 
 export default function Home() {
   const { helmet } = useCmsPage("home", {
@@ -17,25 +16,23 @@ export default function Home() {
     },
   });
 
-  useReveal();
-
   return (
-    <>
+    <div className="home-page">
       <PageHelmet helmet={helmet} />
       
       <HeroSlider />
 
-      <MainAdvantages />
+      <div className="reveal-animate"><MainAdvantages /></div>
 
-      <OurSoftware />
+      <div className="reveal-animate"><OurSoftware /></div>
 
-      <OurProducts />
+      <div className="reveal-animate"><OurProducts /></div>
 
-       <Sites />
+      <div className="reveal-animate"><Sites /></div>
 
-      <CTACasino />
+      <div className="reveal-animate"><CTACasino /></div>
 
-      <ContactInfo />
-    </>
+      <div className="reveal-animate"><ContactInfo /></div>
+    </div>
   );
 }

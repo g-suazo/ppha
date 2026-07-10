@@ -9,7 +9,7 @@ import {
   FaChartLine,
 } from "react-icons/fa";
 import SectionHeading from "../common/SectionHeading.jsx";
-import HomeVid from "../../assets/ppha_video_home-Update.mp4";
+import HomeVid from "../../assets/video/ppha_video_home.mp4";
 
 const advantages = [
   {
@@ -60,15 +60,15 @@ export default function MainAdvantages() {
 
       <Container fluid className="position-relative">
         <Row className="g-4 justify-content-center mt-5 mx-lg-5">
-          <Col xs={12} md={6} lg={4}>
+          <Col xs={12} md={6} lg={4} className="order-1 order-lg-0">
             <div className="main-advantages-video">
-              <video autoPlay loop muted className="img-fluid">
+              <video autoPlay loop muted playsInline preload="metadata" className="img-fluid">
                 <source src={HomeVid} type="video/mp4" />
               </video>
             </div>
           </Col>
 
-          <Col xs={12} md={12} lg={8} className="main-advantages-content">
+          <Col xs={12} md={12} lg={8} className="main-advantages-content order-0 order-lg-1">
             <Row className="g-3 g-xl-4">
               {advantages.map((item) => (
                 <Col xs={12} md={6} lg={6} key={item.title}>

@@ -61,7 +61,7 @@ export default function CasinoSolutions() {
           />
         </div>
 
-        <div className="demo-intro mx-auto my-5 mb-lg-5 order-1 order-lg-0">
+        <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
           <p>
             At PayPerHeadAgents.com, we offer comprehensive casino solutions
             designed to enhance your business and provide an engaging experience
@@ -148,7 +148,7 @@ export default function CasinoSolutions() {
       <section className="casino-peek-cta" aria-labelledby="casino-peek-cta-title">
         <Container fluid className="px-0">
           <Row className="align-items-stretch g-0">
-            <Col xs={12} lg={7}>
+            <Col xs={12} lg={7} className="order-1 order-lg-0">
               <div className="casino-peek-cta__media" data-reveal>
                 <img
                   src={casinoPeek}
@@ -159,13 +159,12 @@ export default function CasinoSolutions() {
               </div>
             </Col>
 
-            <Col xs={12} lg={5}>
+            <Col xs={12} lg={5} className="order-0 order-lg-1">
               <div className="casino-peek-cta__content">
-                <span className="casino-peek-cta__eyebrow">Elite Bookmaker Solutions</span>
-                <h2 id="casino-peek-cta-title">
+                <h2 id="casino-peek-cta-title" className="mt-3 mt-lg-0">
                   1000+ Casino <span>Titles Now Available</span>
                 </h2>
-                <p>
+                <p className="text-secondary text-small">
                   Offer a complete casino experience. Give your players access
                   to a deep catalog of high-stakes games built for maximum
                   engagement.
