@@ -2,6 +2,7 @@ import { createElement, useEffect, useRef } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { FaMobileAlt, FaRegCommentDots, FaRegEnvelope } from "react-icons/fa";
 import SectionHeading from "./SectionHeading";
+import useCmsPage from "../../hooks/useCmsPage.js";
 
 const defaultContactItems = [
   {
@@ -24,11 +25,28 @@ const defaultContactItems = [
 ];
 
 export default function ContactInfo({
-  items = defaultContactItems,
-  title = "Contact Information",
-  text = "If you have any questions or need further information, don't hesitate to contact us. Our team is here to help you make the most of our casino solutions.",
+  items,
+  title,
+  text,
 }) {
   const cardsRef = useRef(null);
+  const { getBlocks, renderHtml } = useCmsPage("Content", { title: "CTA Info" });
+  const h1 = getBlocks("h1");
+  const h3 = getBlocks("h3");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+  const resolvedTitle = title ?? h1[1]?.content ?? "Contact Information";
+  const resolvedText =
+    text ??
+    h3[0]?.content ??
+    "If you have any questions or need further information, don't hesitate to contact us.";
+  const resolvedItems =
+    items ??
+    defaultContactItems.map((item, index) => ({
+      ...item,
+      title: h5[index + 1]?.content ?? item.title,
+      text: p[index + 3]?.content ?? item.text,
+    }));
 
   useEffect(() => {
     const cards = cardsRef.current;
@@ -56,21 +74,21 @@ export default function ContactInfo({
     <section className="contact-info-section">
       <SectionHeading
         eyebrow=""
-        title={title}
-        text={text}
+        title={resolvedTitle}
+        text={resolvedText}
       />
 
       <Container ref={cardsRef}>
         <Row className="g-4 justify-content-center">
-          {items.map(
+          {resolvedItems.map(
             ({ icon: Icon, title: itemTitle, text: itemText, href }) => {
               const content = (
                 <>
                   <div className="contact-info-card__title">
                     {createElement(Icon, { "aria-hidden": true })}
-                    <h3>{itemTitle}</h3>
+                    <h3 dangerouslySetInnerHTML={renderHtml(itemTitle)} />
                   </div>
-                  <p>{itemText}</p>
+                  <p dangerouslySetInnerHTML={renderHtml(itemText)} />
                 </>
               );
 

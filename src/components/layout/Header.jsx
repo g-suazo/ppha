@@ -1,5 +1,12 @@
 import { createElement, useEffect, useState } from "react";
-import { Button, Container, Nav, Navbar, NavDropdown, Offcanvas } from "react-bootstrap";
+import {
+  Button,
+  Container,
+  Nav,
+  Navbar,
+  NavDropdown,
+  Offcanvas,
+} from "react-bootstrap";
 import { FaDice, FaHome, FaInfoCircle, FaQuestionCircle } from "react-icons/fa";
 import { MdContactMail, MdPlayCircle, MdSportsFootball } from "react-icons/md";
 import { GiHorseHead, GiReceiveMoney } from "react-icons/gi";
@@ -7,33 +14,44 @@ import { Link, NavLink } from "react-router-dom";
 import useCmsPage from "../../hooks/useCmsPage";
 import Logo from "../../assets/Logo_payperheadagents.png";
 
-const navItems = [
-  { label: "Home", to: "/", icon: FaHome },
-  {
-    label: "Features",
-    icon: GiReceiveMoney,
-    items: [
-      { label: "Pay Per Head", to: "/pay-head", icon: GiReceiveMoney },
-      { label: "Sportsbook Solutions", to: "/sportsbook-solutions", icon: MdSportsFootball },
-      { label: "Casino Solutions", to: "/casino-solutions", icon: FaDice },
-      { label: "Horse Racing", to: "/horse-racing", icon: GiHorseHead },
-    ],
-  },
-  { label: "About Us", to: "/about-us", icon: FaInfoCircle },
-  { label: "FAQs", to: "/frequently-asked-questions", icon: FaQuestionCircle },
-  { label: "Contact Us", to: "/contact-us", icon: MdContactMail },
-];
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
 
 export default function Header() {
   const { getBlocks } = useCmsPage("header");
   const p = getBlocks?.("p") || [];
+  const h5 = getBlocks?.("h5") || [];
+  const imgs = getBlocks?.("img") || [];
   const [scrolled, setScrolled] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
 
-  const links = navItems.map((item, index) => ({
-    ...item,
-    label: p[index]?.content || item.label,
-  }));
+  const navItems = [
+    { label: p[0]?.content || "Home", to: "/", icon: FaHome },
+    {
+      label: h5[0]?.content || "Features",
+      icon: GiReceiveMoney,
+      items: [
+        { label: p[1]?.content || "Pay Per Head", to: "/pay-head", icon: GiReceiveMoney },
+        {
+          label: p[2]?.content || "Sportsbook Solutions",
+          to: "/sportsbook-solutions",
+          icon: MdSportsFootball,
+        },
+        { label: p[3]?.content || "Casino Solutions", to: "/casino-solutions", icon: FaDice },
+        { label: p[4]?.content || "Horse Racing", to: "/horse-racing", icon: GiHorseHead },
+      ],
+    },
+    { label: p[5]?.content || "About Us", to: "/about-us", icon: FaInfoCircle },
+    {
+      label: p[6]?.content || "FAQs",
+      to: "/frequently-asked-questions",
+      icon: FaQuestionCircle,
+    },
+    { label: p[7]?.content || "Contact Us", to: "/contact-us", icon: MdContactMail },
+  ];
+
+  const links = navItems;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 64);
@@ -61,23 +79,32 @@ export default function Header() {
           />
 
           <Navbar.Brand as={Link} to="/" className="navbar-logo">
-            <img src={Logo} alt="PayPerHead Agents" />
+            <img src={getImageSrc(imgs[0], Logo)} alt="PayPerHead Agents" />
           </Navbar.Brand>
 
-          <Button as={Link} to="/sign" className="btn-primary-action navbar-mobile-cta d-lg-none">
-            Get Started
+          <Button
+            as={Link}
+            to="/sign"
+            className="btn-primary-action navbar-mobile-cta d-lg-none"
+          >{p[9]?.content || "Get Started"}
           </Button>
 
           <Nav className="navbar-menu d-none d-lg-flex ms-auto">
             {links.map(({ label, to, items }) =>
               items ? (
-                <NavDropdown key={label} title={label} className="navbar-dropdown">
+                <NavDropdown
+                  key={label}
+                  title={label}
+                  className="navbar-dropdown"
+                >
                   {items.map((item, itemIndex) => (
                     <NavDropdown.Item
                       key={item.to}
                       as={Link}
                       to={item.to}
-                      className={itemIndex < items.length - 1 ? "border-bottom" : ""}
+                      className={
+                        itemIndex < items.length - 1 ? "border-bottom" : ""
+                      }
                     >
                       {item.label}
                     </NavDropdown.Item>
@@ -91,12 +118,18 @@ export default function Header() {
             )}
           </Nav>
 
-          <Button as={Link} to="/demo" className="btn-outline-action navbar-cta d-none d-lg-inline-flex">
-            Demo
+          <Button
+            as={Link}
+            to="/demo"
+            className="btn-outline-action navbar-cta d-none d-lg-inline-flex"
+          >  {p[8]?.content || "Demo"}
           </Button>
 
-          <Button as={Link} to="/sign" className="btn-primary-action navbar-cta d-none d-lg-inline-flex">
-            Get Started
+          <Button
+            as={Link}
+            to="/sign"
+            className="btn-primary-action navbar-cta d-none d-lg-inline-flex"
+          > {p[9]?.content || "Get Started"}
           </Button>
         </Container>
       </Navbar>
@@ -111,7 +144,7 @@ export default function Header() {
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
             <span className="navbar-logo">
-              <img src={Logo} alt="PayPerHead Agents" />
+              <img src={getImageSrc(imgs[0], Logo)} alt="PayPerHead Agents" />
             </span>
           </Offcanvas.Title>
         </Offcanvas.Header>
@@ -147,7 +180,13 @@ export default function Header() {
                   </div>
                 </div>
               ) : (
-                <Nav.Link key={to} as={NavLink} to={to} end={to === "/"} onClick={closeMenu}>
+                <Nav.Link
+                  key={to}
+                  as={NavLink}
+                  to={to}
+                  end={to === "/"}
+                  onClick={closeMenu}
+                >
                   {createElement(Icon, {
                     "aria-hidden": true,
                     className: "offcanvas-custom__icon",
@@ -156,11 +195,19 @@ export default function Header() {
                 </Nav.Link>
               ),
             )}
-            <Button as={Link} to="/demo" className="btn-outline-action mt-3" onClick={closeMenu}>
-              Demo
+            <Button
+              as={Link}
+              to="/demo"
+              className="btn-outline-action mt-3"
+              onClick={closeMenu}
+            > {p[8]?.content || "Demo"}
             </Button>
-            <Button as={Link} to="/sign" className="btn-primary-action mt-3" onClick={closeMenu}>
-              Get Started
+            <Button
+              as={Link}
+              to="/sign"
+              className="btn-primary-action mt-3"
+              onClick={closeMenu}
+            > {p[9]?.content || "Get Started"}
             </Button>
           </Nav>
         </Offcanvas.Body>

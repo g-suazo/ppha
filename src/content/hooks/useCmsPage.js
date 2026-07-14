@@ -10,10 +10,10 @@ import {
 } from "../utils/content";
 
 const fallbackHelmet = {
-  title: "PPHA",
-  description: "PPHA website starter",
-  ogTitle: "PPHA",
-  ogDescription: "PPHA website starter",
+  title: "Pay Per Head Agent",
+  description: "Pay Per Head Agent website starter",
+  ogTitle: "Pay Per Head Agent",
+  ogDescription: "Pay Per Head Agent website starter",
   ogType: "website",
 };
 

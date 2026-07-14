@@ -1,8 +1,8 @@
 import api from "../../api/axios";
 
-export const CMS_BRAND_ID = import.meta.env.VITE_CMS_BRAND_ID || "24";
-export const CMS_BRAND_NAME = import.meta.env.VITE_CMS_BRAND_NAME || "PayPerHeadAgents";
-export const CMS_LANGUAGE = import.meta.env.VITE_CMS_LANGUAGE || "en";
+export const CMS_BRAND_ID = import.meta.env.VITE_CMS_BRAND_ID;
+export const CMS_BRAND_NAME = import.meta.env.VITE_CMS_BRAND_NAME;
+export const CMS_LANGUAGE = import.meta.env.VITE_CMS_LANGUAGE;
 
 export const CMS_PAGE_TYPES = [
   "home",
@@ -10,8 +10,12 @@ export const CMS_PAGE_TYPES = [
   "FrequentlyAskedQuestions",
   "BasicPage",
   "Demo",
+  "Register",
   "ContactUs",
   "Login",
+  "Header",
+  "Footer",
+  "Content",
 ];
 
 const requestCache = new Map();

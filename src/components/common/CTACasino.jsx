@@ -2,15 +2,25 @@ import { Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import ctaCasinoImage from "../../assets/cta-img/cta-casino.png";
 import useInViewOnce from "../../hooks/useInViewOnce.js";
+import useCmsPage from "../../hooks/useCmsPage.js";
 
 export default function CTACasino({
-  title = "Get Started Today",
-  text = "Enhance your sportsbook with our comprehensive casino solutions. Whether you choose our virtual casino or live casino, we provide the tools and support needed to offer an exceptional gaming experience to your clients. Sign up now and take your business to the next level with PayPerHeadAgents.com.",
-  buttonText = "Get Started",
+  title,
+  text,
+  buttonText,
   buttonTo = "/sign",
-  imageAlt = "Casino  solutions",
+  imageAlt,
 }) {
   const mediaRef = useInViewOnce();
+  const { getBlocks, renderHtml } = useCmsPage("Content", { title: "CTA Info" });
+  const h1 = getBlocks("h1");
+  const p = getBlocks("p");
+  const h5 = getBlocks("h5");
+  const imgs = getBlocks("img");
+  const image = imgs[0];
+  const resolvedTitle = title ?? h1[0]?.content ?? "Get Started Today";
+  const resolvedText = text ?? p[0]?.content ?? "Enhance your sportsbook with our comprehensive casino solutions.";
+  const resolvedButtonText = buttonText ?? h5[0]?.content ?? "Get Started";
 
   return (
     <section className="cta-casino">
@@ -18,10 +28,10 @@ export default function CTACasino({
         <Row className="align-items-center justify-content-center g-4">
           <Col xs={12} lg={5}>
             <div className="cta-casino__content">
-              <h2>{title}</h2>
-              <p>{text}</p>
+              <h2 dangerouslySetInnerHTML={renderHtml(resolvedTitle)} />
+              <p dangerouslySetInnerHTML={renderHtml(resolvedText)} />
               <Link className="btn btn-outline-action cta-casino__button" to={buttonTo}>
-                {buttonText}
+                <span dangerouslySetInnerHTML={renderHtml(resolvedButtonText)} />
               </Link>
             </div>
           </Col>
@@ -29,8 +39,8 @@ export default function CTACasino({
             <div className="cta-casino__media cta-casino__media--reveal" ref={mediaRef}>
               <img
                 className="img-fluid"
-                src={ctaCasinoImage}
-                alt={imageAlt}
+                src={image?.src || image?.url || ctaCasinoImage}
+                alt={imageAlt ?? image?.alt ?? "Casino solutions"}
                 width="500"
                 height="500"
               />

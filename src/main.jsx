@@ -24,7 +24,6 @@ const CasinoSolutions = lazy(() => import("./pages/CasinoSolutions.jsx"));
 const HorseRacing = lazy(() => import("./pages/HorseRacing.jsx"));
 const Demo = lazy(() => import("./pages/Demo.jsx"));
 const GetStarted = lazy(() => import("./pages/GetStarted.jsx"));
-const Terms = lazy(() => import("./pages/Terms.jsx"));
 const TermsUse = lazy(() => import("./pages/TermsUse.jsx"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.jsx"));
 const ResponsibleGambling = lazy(() => import("./pages/ResponsibleGambling.jsx"));
@@ -40,7 +39,6 @@ createRoot(document.getElementById("root")).render(
             <Route path="/" element={<App />}>
               <Route index element={<Home />} />
               <Route path="home" element={<Home />} />
-              <Route path="about" element={<About />} />
               <Route path="about-us" element={<About />} />
               <Route path="pay-head" element={<PayPerHead />} />
               <Route path="sportsbook-solutions" element={<SportsbookSolutions />} />
@@ -49,7 +47,6 @@ createRoot(document.getElementById("root")).render(
               <Route path="resources" element={<Resources />} />
               <Route path="frequently-asked-questions" element={<Faq />} />
               <Route path="demo" element={<Demo />} />
-              <Route path="contact" element={<Contact />} />
               <Route path="contact-us" element={<Contact />} />
               <Route path="sign" element={<GetStarted />} />
               <Route path="terms-use" element={<TermsUse />} />
