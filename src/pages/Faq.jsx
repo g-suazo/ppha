@@ -207,7 +207,7 @@ export default function Faq() {
   const tabsRef = useRef(null);
   const pointerAnimRef = useRef(null);
 
-  const { helmet } = useCmsPage("faq", {
+  const { helmet } = useCmsPage("FrequentlyAskedQuestions", {
     defaultHelmet: {
       title: "FAQs | PPHA",
       description: "Frequently asked questions for PPHA.",

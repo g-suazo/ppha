@@ -26,7 +26,8 @@
     height: auto;
     max-height: min(76vh, 700px);
     object-fit: contain;
-    width: min(100%, 760px);
+    width: min(100%, 560px);
+    margin: 0 auto;
   }
 
   &__media-picture {

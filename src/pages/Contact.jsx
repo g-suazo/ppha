@@ -30,7 +30,7 @@ const contactOptions = [
 ];
 
 export default function Contact() {
-  const { helmet } = useCmsPage("contact", {
+  const { helmet } = useCmsPage("ContactUs", {
     defaultHelmet: {
       title: "Contact | PPHA",
       description: "Contact PPHA.",

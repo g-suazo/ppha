@@ -6,23 +6,19 @@ import { Link } from "react-router-dom";
 
 import slide1 from "../../assets/hero/PPHA_hero_prop-builder-image.png";
 import slidebg1 from "../../assets/hero/PPHA_main-banner_prop-builder-BG.jpg";
-import slide1Mobile from "../../assets/hero/PPHA_hero_prop-builder-image.png";
-import slidebg1Mobile from "../../assets/hero/PPHA_main-banner_prop-builder-mobile-BG.jpg";
 import slide2 from "../../assets/hero/Payperheadagents_Casino-image.png";
 import slidebg2 from "../../assets/hero/Payperheadagents_BG.jpg";
-import slide2Mobile from "../../assets/hero/Payperheadagents_Casino-image-mobile.png";
-import slidebg2Mobile from "../../assets/hero/Payperheadagents_BG-mobile.jpg";
 import slide3 from "../../assets/hero/PPHA_banner_sportsbook-image.png";
 import slide4 from "../../assets/hero/PPHA_banner_mobile-solution.png";
 import slidebg3 from "../../assets/hero/PPHA_main-banner_prop-builder-BG-left.jpg";
 
-const slides = [
+const fallbackSlides = [
   {
     id: "prop-builder",
     background: slidebg1,
-    mobileBackground: slidebg1Mobile,
+    mobileBackground: slidebg1,
     foreground: slide1,
-    mobileForeground: slide1Mobile,
+    mobileForeground: slide1,
     alt: "PayPerHead Agents platform overview",
     layout: "split",
     eyebrow: "Launch",
@@ -40,9 +36,9 @@ const slides = [
   {
     id: "casino-catalog",
     background: slidebg2,
-    mobileBackground: slidebg2Mobile,
+    mobileBackground: slidebg2,
     foreground: slide2,
-    mobileForeground: slide2Mobile,
+    mobileForeground: slide2,
     alt: "Sportsbook solutions for agents",
     layout: "split-left",
     eyebrow: "1000+ Casino Titles",
@@ -55,7 +51,7 @@ const slides = [
   {
     id: "sportsbook",
     background: slidebg1,
-    mobileBackground: slidebg1Mobile,
+    mobileBackground: slidebg1,
     foreground: slide3,
     mobileForeground: slide3,
     alt: "PayPerHead Agents platform overview",
@@ -71,9 +67,9 @@ const slides = [
   {
     id: "mobile-sportsbook",
     background: slidebg3,
-    mobileBackground: slidebg2Mobile,
+    mobileBackground: slidebg2,
     foreground: slide4,
-    mobileForeground: slide4,
+    mobileForeground: slidebg2,
     alt: "Sportsbook solutions for mobile",
     layout: "split-left",
     eyebrow: "Maximize Profits with a",
@@ -85,7 +81,68 @@ const slides = [
   },
 ];
 
-export default function HeroSlider() {
+function getImageUrl(image) {
+  if (!image) return "";
+  if (typeof image === "string") return image;
+  if (Array.isArray(image)) return getImageUrl(image[0]);
+  return image.url || image.src || image.content || "";
+}
+
+function normalizeLink(link) {
+  if (!link) return "/sign";
+  if (/^https?:\/\//i.test(link)) return link;
+  return link.startsWith("/") ? link : `/${link}`;
+}
+
+function normalizeSlides(items = []) {
+  return items
+    .filter((item) => item?.is_enabled && item?.status === "active")
+    .sort((a, b) => Number(a.position || 0) - Number(b.position || 0))
+    .map((item, index) => {
+      const position = Number(item.position) || index + 1;
+      const fallback = fallbackSlides[position - 1] || fallbackSlides[0];
+      const lines = String(item.description || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+      const isPropBuilder = position === 1;
+
+      return {
+        ...fallback,
+        id: String(item.id || fallback.id),
+        background: getImageUrl(item.imageBackground) || fallback.background,
+        mobileBackground:
+          getImageUrl(item.imageBackground) || fallback.mobileBackground,
+        foreground: getImageUrl(item.image) || fallback.foreground,
+        mobileForeground: getImageUrl(item.image) || fallback.mobileForeground,
+        alt: item.imageAltText || fallback.alt,
+        eyebrow: lines[0] || fallback.eyebrow,
+        title: lines[1] || item.name || fallback.title,
+        highlight: isPropBuilder ? lines[2] || fallback.highlight : "",
+        subtitle: isPropBuilder ? "" : lines[2] || fallback.subtitle,
+        description: isPropBuilder
+          ? ""
+          : lines.slice(3).join(" ") || fallback.description,
+        features: isPropBuilder
+          ? (fallback.features || []).map((feature, featureIndex) => ({
+              ...feature,
+              label: lines[featureIndex + 3] || feature.label,
+            }))
+          : undefined,
+        cta: item.linkText || fallback.cta,
+        to: normalizeLink(item.link),
+      };
+    });
+}
+
+export default function HeroSlider({ slidesData = [], loading = false }) {
+  const apiSlides = normalizeSlides(slidesData);
+  const slides = loading && !apiSlides.length
+    ? []
+    : apiSlides.length
+      ? apiSlides
+      : fallbackSlides;
+
   const renderText = (slide, isSplitLeft) => (
     <Col
       md={7}

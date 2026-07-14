@@ -1,59 +1,21 @@
 import { useEffect, useState } from "react";
 import { Container } from "react-bootstrap";
-import tenStackDesktop from "../../assets/pph-sites/10stack-desktop.png";
+import tenStackDesktop from "../../assets/pph-sites/10stack.jpg";
 import tenStackMobile from "../../assets/pph-sites/10stack-mobile.png";
-import twoBetDesktop from "../../assets/pph-sites/2bet-desktop.png";
+import twoBetDesktop from "../../assets/pph-sites/2bet.jpg";
 import twoBetMobile from "../../assets/pph-sites/2bet-mobile.png";
-import twoBetBcDesktop from "../../assets/pph-sites/2betbc-desktop.png";
+import twoBetBcDesktop from "../../assets/pph-sites/2betbc.jpg";
 import twoBetBcMobile from "../../assets/pph-sites/2betbc-mobile.png";
 import bet16888Desktop from "../../assets/pph-sites/bet16888-desktop.png";
 import bet16888Mobile from "../../assets/pph-sites/bet16888-mobile.png";
 import deviceTemplate from "../../assets/pph-sites/device-template.png";
-import toplinesDesktop from "../../assets/pph-sites/toplines-desktop.png";
+import toplinesDesktop from "../../assets/pph-sites/toplines.jpg";
 import toplinesMobile from "../../assets/pph-sites/toplines-mobile.png";
-import topsetDesktop from "../../assets/pph-sites/topset9-desktop.png";
+import topsetDesktop from "../../assets/pph-sites/topset9.jpg";
 import topsetMobile from "../../assets/pph-sites/topset9-mobile.png";
-import wagerDesktop from "../../assets/pph-sites/wager38-desktop.png";
+import wagerDesktop from "../../assets/pph-sites/wager38.jpg";
 import wagerMobile from "../../assets/pph-sites/wager38-mobile.png";
 import SectionHeading from "../common/SectionHeading.jsx";
-
-const siteProjects = [
-  {
-    name: "10Stack",
-    desktop: tenStackDesktop,
-    mobile: tenStackMobile,
-  },
-  {
-    name: "2Bet",
-    desktop: twoBetDesktop,
-    mobile: twoBetMobile,
-  },
-  {
-    name: "2BetBC",
-    desktop: twoBetBcDesktop,
-    mobile: twoBetBcMobile,
-  },
-  {
-    name: "Bet16888",
-    desktop: bet16888Desktop,
-    mobile: bet16888Mobile,
-  },
-  {
-    name: "Toplines",
-    desktop: toplinesDesktop,
-    mobile: toplinesMobile,
-  },
-  {
-    name: "Topset9",
-    desktop: topsetDesktop,
-    mobile: topsetMobile,
-  },
-  {
-    name: "Wager38",
-    desktop: wagerDesktop,
-    mobile: wagerMobile,
-  },
-];
 
 function MediaFrame({ project, device }) {
   const source = project[device];
@@ -71,15 +33,10 @@ function MediaFrame({ project, device }) {
     );
   }
 
-  return (
-    <img
-      alt={`${project.name} ${device} website preview`}
-      src={source}
-    />
-  );
+  return <img alt={`${project.name} ${device} website preview`} src={source} />;
 }
 
-export function DeviceMockup({ activeIndex, projects = siteProjects }) {
+export function DeviceMockup({ activeIndex, projects = [] }) {
   return (
     <div
       aria-live="polite"
@@ -111,34 +68,91 @@ export function DeviceMockup({ activeIndex, projects = siteProjects }) {
   );
 }
 
-export default function Sites() {
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
+
+export default function Sites({ cms }) {
+  const h2 = cms?.getBlocks?.("h2") || [];
+  const h6 = cms?.getBlocks?.("h6") || [];
+  const divs = cms?.getBlocks?.("div") || [];
+  const imgs = cms?.getBlocks?.("img") || [];
+
+  const siteProjects = [
+    {
+      name: "10Stack",
+      desktop: getImageSrc(imgs[11], tenStackDesktop),
+      mobile: getImageSrc(imgs[12], tenStackMobile),
+    },
+    {
+      name: "2Bet",
+      desktop: getImageSrc(imgs[13], twoBetDesktop),
+      mobile: getImageSrc(imgs[14], twoBetMobile),
+    },
+    {
+      name: "2BetBC",
+      desktop: getImageSrc(imgs[15], twoBetBcDesktop),
+      mobile: getImageSrc(imgs[16], twoBetBcMobile),
+    },
+    {
+      name: "Bet16888",
+      desktop: getImageSrc(imgs[17], bet16888Desktop),
+      mobile: getImageSrc(imgs[18], bet16888Mobile),
+    },
+    {
+      name: "Toplines",
+      desktop: getImageSrc(imgs[19], toplinesDesktop),
+      mobile: getImageSrc(imgs[20], toplinesMobile),
+    },
+    {
+      name: "Topset9",
+      desktop: getImageSrc(imgs[21], topsetDesktop),
+      mobile: getImageSrc(imgs[22], topsetMobile),
+    },
+    {
+      name: "Wager38",
+      desktop: getImageSrc(imgs[23], wagerDesktop),
+      mobile: getImageSrc(imgs[24], wagerMobile),
+    },
+  ];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProject = siteProjects[activeIndex];
+  const projectCount = siteProjects.length;
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setActiveIndex((currentIndex) => (currentIndex + 1) % siteProjects.length);
+      setActiveIndex(
+        (currentIndex) => (currentIndex + 1) % projectCount,
+      );
     }, 4500);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [projectCount]);
 
   return (
-    <section className="sites-section">
+    <section className="sites-section reveal-animate">
       <Container>
         <SectionHeading
-          eyebrow="Custom Website Designs"
-          title="Launch-Ready Sportsbook Sites"
-          text="Preview responsive desktop and mobile sportsbook experiences built for branded pay-per-head operations."
+          eyebrow={divs[1]?.content || "Custom Website Designs"}
+          title={h2[3]?.content || "Launch-Ready Sportsbook Sites"}
+          text={
+            h6[3]?.content ||
+            "Preview responsive desktop and mobile sportsbook experiences built for branded pay-per-head operations."
+          }
+          renderHtml={cms?.renderHtml}
         />
 
-        <div className="sites-showcase">
+        <div className="sites-showcase reveal-animate">
           <DeviceMockup activeIndex={activeIndex} projects={siteProjects} />
 
           <div className="sites-showcase__footer">
             <p>{activeProject.name}</p>
 
-            <div className="sites-showcase__controls" aria-label="Website previews">
+            <div
+              className="sites-showcase__controls"
+              aria-label="Website previews"
+            >
               {siteProjects.map((project, index) => (
                 <button
                   aria-label={`Show ${project.name}`}

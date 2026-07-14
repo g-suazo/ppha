@@ -9,9 +9,19 @@ import bettingVideo from "../assets/video/8624810-hd_1920_1080_30fps.mp4";
 import { FaArrowLeft, FaArrowRight, FaFlag } from "react-icons/fa";
 import CTAHorse from "../components/common/CTAHorse.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
+import PageHelmet from "../components/common/PageHelmet.jsx";
+import useCmsPage from "../hooks/useCmsPage.js";
 
 export default function HorseRacing() {
   const [activeBettingOption, setActiveBettingOption] = useState(0);
+  const { helmet } = useCmsPage("BasicPage", {
+    title: "Horse Racing",
+    defaultHelmet: {
+      title: "Horse Racing Solutions | PPHA",
+      description:
+        "Explore PPHA horse racing coverage, wagering options, and mobile betting solutions.",
+    },
+  });
 
   const specialRaces = [
     {
@@ -176,6 +186,7 @@ export default function HorseRacing() {
   ];
   return (
     <>
+      <PageHelmet helmet={helmet} />
       <FeatureHero
         title="Horse Racing"
         image={featurepphaHero}

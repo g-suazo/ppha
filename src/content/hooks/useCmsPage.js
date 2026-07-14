@@ -19,7 +19,13 @@ const fallbackHelmet = {
 
 export default function useCmsPage(pageType, options = {}) {
   const { defaultHelmet = fallbackHelmet, title } = options;
-  const { getPage, getPageByTitle, isBootstrapping, bootstrapError } = useContent();
+  const {
+    getPage,
+    getPageByTitle,
+    isBootstrapping,
+    bootstrapError,
+    sliders,
+  } = useContent();
 
   const page = title ? getPageByTitle(pageType, title) : getPage(pageType);
   const translation = useMemo(() => getTranslation(page), [page]);
@@ -46,5 +52,7 @@ export default function useCmsPage(pageType, options = {}) {
     renderHtml,
     content,
     helmet,
+    sliders,
+    slidersLoading: isBootstrapping,
   };
 }

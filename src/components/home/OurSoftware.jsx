@@ -6,15 +6,26 @@ import detectionImage from "../../assets/software/Monitor.jpg";
 import liveBetImage from "../../assets/software/live-bet.jpg";
 import reportImage from "../../assets/software/analyst.jpg";
 import userImage from "../../assets/software/interface.jpg";
-import SectionHeading from "../common/SectionHeading.jsx";
 import securityImg from "../../assets/software/cybersecurity.jpg";
+import SectionHeading from "../common/SectionHeading.jsx";
 
-const softwareFeatures = [
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
+
+export default function OurSoftware({ cms }) {
+  const h2 = cms?.getBlocks?.("h2") || [];
+  const h5 = cms?.getBlocks?.("h5") || [];
+  const h6 = cms?.getBlocks?.("h6") || [];
+  const p = cms?.getBlocks?.("p") || [];
+  const imgs = cms?.getBlocks?.("img") || [];
+
+  const defaultSoftwareFeatures = [
   {
     icon: SiAdguard,
-    image: securityImg,
-    title: "Security",
-    text: (
+    image: getImageSrc(imgs[0], securityImg),
+    title: h5[6]?.content || "Security",
+    text: p[6]?.content || (
       <>
         Our platform utilizes <strong>advanced technology</strong> and protocols
         to safeguard your data. This ensures the confidentiality, integrity, and
@@ -24,9 +35,9 @@ const softwareFeatures = [
   },
   {
     icon: FaUser,
-    image: userImage,
-    title: "User-Friendly interface",
-    text: (
+    image: getImageSrc(imgs[1], userImage),
+    title: h5[7]?.content || "User-Friendly interface",
+    text: p[7]?.content || (
       <>
         Designed with both beginners and experienced bookmakers in mind, our
         user interface is straightforward and easy to navigate. Manage your
@@ -36,9 +47,9 @@ const softwareFeatures = [
   },
   {
     icon: FaPlay,
-    image: liveBetImage,
-    title: "Live Betting",
-    text: (
+    image: getImageSrc(imgs[2], liveBetImage),
+    title: h5[8]?.content || "Live Betting",
+    text: p[8]?.content || (
       <>
         Keep your clients engaged with real-time betting opportunities. Live
         wagering allows players to place bets as the action unfolds, increasing
@@ -48,9 +59,9 @@ const softwareFeatures = [
   },
   {
     icon: FaListUl,
-    image: reportImage,
-    title: "Real-Time Reporting",
-    text: (
+    image: getImageSrc(imgs[3], reportImage),
+    title: h5[9]?.content || "Real-Time Reporting",
+    text: p[9]?.content || (
       <>
         Gain valuable insights with our comprehensive real-time reporting tools.
         Analyze key metrics to optimize your operations, identify betting
@@ -60,9 +71,9 @@ const softwareFeatures = [
   },
   {
     icon: FaBug,
-    image: detectionImage,
-    title: "Threat Detection",
-    text: (
+    image: getImageSrc(imgs[4], detectionImage),
+    title: h5[10]?.content || "Threat Detection",
+    text: p[10]?.content || (
       <>
         Our systems constantly monitor for and mitigate potential threats before
         they disrupt your business. We remain vigilant in safeguarding your
@@ -72,20 +83,25 @@ const softwareFeatures = [
   },
 ];
 
-export default function OurSoftware() {
+  const softwareFeatures = defaultSoftwareFeatures.map((feature, index) => ({
+    ...feature,
+    title: h5[index + 6]?.content || feature.title,
+    cmsText: p[index + 6]?.content || "",
+  }));
   const [activeIndex, setActiveIndex] = useState(0);
   const activeFeature = softwareFeatures[activeIndex];
 
   return (
-    <section className="our-software-section">
+    <section className="our-software-section reveal-animate">
       <SectionHeading
         eyebrow=""
-        title="Our Software"
-        text="Reliable Technology for Smooth Management"
+        title={h2[1]?.content || "Our Software"}
+        text={h6[1]?.content || "Reliable Technology for Smooth Management"}
+        renderHtml={cms?.renderHtml}
       />
 
       <Container>
-        <div className="software-showcase">
+        <div className="software-showcase reveal-animate">
           <div
             className="software-showcase__tabs"
             role="tablist"
@@ -106,7 +122,9 @@ export default function OurSoftware() {
                   type="button"
                 >
                   <Icon aria-hidden="true" />
-                  <span>{feature.title}</span>
+                  <span
+                    dangerouslySetInnerHTML={cms.renderHtml(feature.title)}
+                  />
                 </button>
               );
             })}
@@ -126,8 +144,14 @@ export default function OurSoftware() {
             </div>
 
             <div className="software-showcase__content">
-              <h3>{activeFeature.title}</h3>
-              <p>{activeFeature.text}</p>
+              <h3
+                dangerouslySetInnerHTML={cms.renderHtml(activeFeature.title)}
+              />
+              {activeFeature.cmsText ? (
+                <p dangerouslySetInnerHTML={cms.renderHtml(activeFeature.cmsText)} />
+              ) : (
+                <p>{activeFeature.text}</p>
+              )}
             </div>
           </article>
         </div>

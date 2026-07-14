@@ -27,7 +27,7 @@ const demoFeatures = [
 ];
 
 export default function Demo() {
-  const { helmet } = useCmsPage("demo", {
+  const { helmet } = useCmsPage("Demo", {
     defaultHelmet: {
       title: "Demo | PPHA",
       description: "Request a PPHA demo."

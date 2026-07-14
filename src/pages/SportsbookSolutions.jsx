@@ -24,6 +24,8 @@ import {
 
 import CTASports from "../components/common/CTASports.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
+import PageHelmet from "../components/common/PageHelmet.jsx";
+import useCmsPage from "../hooks/useCmsPage.js";
 
 const leagueLogoModules = import.meta.glob(
   "../assets/bg-sports/logos-leagues/*.{svg,png}",
@@ -125,6 +127,14 @@ export default function SportsbookSolutions() {
   const [openCard, setOpenCard] = useState(0);
   const [activeManagementTool, setActiveManagementTool] = useState(0);
   const [expandedRiskItem, setExpandedRiskItem] = useState(null);
+  const { helmet } = useCmsPage("BasicPage", {
+    title: "Sportsbook Solutions",
+    defaultHelmet: {
+      title: "Sportsbook Solutions | PPHA",
+      description:
+        "Explore PPHA sportsbook software, live betting, management tools, and risk controls.",
+    },
+  });
 
   const managementTools = [
     {
@@ -197,6 +207,7 @@ export default function SportsbookSolutions() {
 
   return (
     <>
+      <PageHelmet helmet={helmet} />
       <FeatureHero
         title="Sportsbook Solutions"
         image={featurepphaHero}

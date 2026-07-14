@@ -9,10 +9,20 @@ import casinoPeek from "../assets/casino/casino-peek.jpg";
 import CTACasino from "../components/common/CTACasino.jsx";
 import ContactInfo from "../components/common/ContactInfo.jsx";
 import CasinoCatalog from "../components/casino-catalog/CasinoCatalog.jsx";
+import PageHelmet from "../components/common/PageHelmet.jsx";
+import useCmsPage from "../hooks/useCmsPage.js";
 import useReveal from "../hooks/useReveal.js";
 
 export default function CasinoSolutions() {
   useReveal();
+  const { helmet } = useCmsPage("BasicPage", {
+    title: "Casino Solutions",
+    defaultHelmet: {
+      title: "Casino Solutions | PPHA",
+      description:
+        "Explore PPHA virtual and live casino solutions for your sportsbook business.",
+    },
+  });
 
   const virtualCasinoCards = [
     {
@@ -46,6 +56,7 @@ export default function CasinoSolutions() {
 
   return (
     <>
+      <PageHelmet helmet={helmet} />
       <FeatureHero
         title="Casino Solutions"
         image={featurepphaHero}

@@ -1,11 +1,11 @@
-import PolicyPage from "./PolicyPage.jsx";
+import PolicyPage from "../components/common/PolicyPage.jsx";
 
 export default function ResponsibleGambling() {
   return (
     <PolicyPage
-      pageType="responsible-gambling"
-      title="Responsible Gambling"
-      description="Responsible gambling information and visitor guidance."
+      type="Responsible Gaming"
+      fallbackTitle="Responsible Gambling Policy"
+      description="Guidance, safeguards, and support resources for responsible gambling."
     />
   );
 }

@@ -52,7 +52,6 @@ createRoot(document.getElementById("root")).render(
               <Route path="contact" element={<Contact />} />
               <Route path="contact-us" element={<Contact />} />
               <Route path="sign" element={<GetStarted />} />
-              <Route path="terms" element={<Terms />} />
               <Route path="terms-use" element={<TermsUse />} />
               <Route path="privacy-policy" element={<PrivacyPolicy />} />
               <Route path="responsible-gambling" element={<ResponsibleGambling />} />

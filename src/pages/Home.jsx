@@ -9,30 +9,31 @@ import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
 export default function Home() {
-  const { helmet } = useCmsPage("home", {
+  const cmsPage = useCmsPage("home", {
     defaultHelmet: {
       title: "PPHA | Home",
       description: "A clean React starter for the PPHA website.",
     },
   });
+  const { helmet, sliders, slidersLoading } = cmsPage;
 
   return (
     <div className="home-page">
       <PageHelmet helmet={helmet} />
       
-      <HeroSlider />
+      <HeroSlider slidesData={sliders} loading={slidersLoading} />
 
-      <div className="reveal-animate"><MainAdvantages /></div>
+      <MainAdvantages cms={cmsPage} />
 
-      <div className="reveal-animate"><OurSoftware /></div>
+      <OurSoftware cms={cmsPage} />
 
-      <div className="reveal-animate"><OurProducts /></div>
+      <OurProducts cms={cmsPage} />
 
-      <div className="reveal-animate"><Sites /></div>
+      <Sites cms={cmsPage} />
 
-      <div className="reveal-animate"><CTACasino /></div>
+      <CTACasino />
 
-      <div className="reveal-animate"><ContactInfo /></div>
+      <ContactInfo />
     </div>
   );
 }

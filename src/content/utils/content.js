@@ -8,29 +8,78 @@ export const CMS_PAGE_TYPES = [
   "home",
   "AboutUs",
   "FrequentlyAskedQuestions",
-  "pay-head",
-  "sportsbook-solutions",
-  "casino-solutions",
-  "horse-racing",
-  "demo",
-  "contact-us",
-  "sign",
-  "terms",
-  "terms-use",
-  "privacy-policy",
-  "responsible-gambling",
-  "header",
-  "footer",
+  "BasicPage",
+  "Demo",
+  "ContactUs",
+  "Login",
 ];
 
 const requestCache = new Map();
+const STORAGE_PREFIX = "ppha-cms:";
+const STORAGE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+function getStorage() {
+  if (typeof window === "undefined") return null;
+
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function readStoredContent(cacheKey) {
+  const storage = getStorage();
+  if (!storage) return null;
+
+  try {
+    const stored = storage.getItem(`${STORAGE_PREFIX}${cacheKey}`);
+    if (!stored) return null;
+
+    const parsed = JSON.parse(stored);
+    const savedAt = Number(parsed?.savedAt);
+
+    if (!Number.isFinite(savedAt) || Date.now() - savedAt > STORAGE_MAX_AGE_MS) {
+      storage.removeItem(`${STORAGE_PREFIX}${cacheKey}`);
+      return null;
+    }
+
+    return parsed?.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredContent(cacheKey, data) {
+  const storage = getStorage();
+  if (!storage) return;
+
+  try {
+    storage.setItem(
+      `${STORAGE_PREFIX}${cacheKey}`,
+      JSON.stringify({ data, savedAt: Date.now() }),
+    );
+  } catch {
+    // The live API response remains usable when storage is unavailable or full.
+  }
+}
 
 export function stripHtml(value = "") {
   return String(value).replace(/<[^>]*>/g, "").trim();
 }
 
+export function decodeHtmlEntities(value = "") {
+  const html = String(value);
+
+  if (typeof document === "undefined") return html;
+
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = html;
+  return textarea.value;
+}
+
 export function renderHtml(html) {
-  return { __html: html || "" };
+  return { __html: decodeHtmlEntities(html || "") };
 }
 
 export function getTranslation(page, lang = CMS_LANGUAGE) {
@@ -96,7 +145,16 @@ export function unwrapPage(responseData, lang = CMS_LANGUAGE) {
 
 function getContentBlocks(value) {
   if (Array.isArray(value)) {
-    return value.filter((block) => block?.content || block?.src);
+    return value
+      .filter((block) => block?.content || block?.src || block?.url)
+      .map((block) => {
+        if (String(block?.type || "").toLowerCase() !== "img") return block;
+
+        return {
+          ...block,
+          src: block.src || block.url || block.content || "",
+        };
+      });
   }
 
   if (value) {
@@ -207,6 +265,20 @@ export async function getCachedRequest(cacheKey, request) {
   return requestCache.get(cacheKey);
 }
 
+async function getCachedResponseData(cacheKey, request) {
+  try {
+    const response = await getCachedRequest(cacheKey, request);
+    writeStoredContent(cacheKey, response.data);
+    return response.data;
+  } catch (error) {
+    const storedData = readStoredContent(cacheKey);
+
+    if (storedData) return storedData;
+
+    throw error;
+  }
+}
+
 export async function fetchCmsPage(pageType) {
   const pages = await fetchCmsPages(pageType);
   return pages.find((page) => page?.status === "draft") || pages[0] || null;
@@ -216,7 +288,7 @@ export async function fetchCmsPages(pageType) {
   if (!import.meta.env.VITE_API_URL) return [];
 
   const cacheKey = `page:${pageType}`;
-  const response = await getCachedRequest(cacheKey, () =>
+  const data = await getCachedResponseData(cacheKey, () =>
     api.get("/content-page/admin", {
       params: {
         brand_id: CMS_BRAND_ID,
@@ -226,9 +298,41 @@ export async function fetchCmsPages(pageType) {
     }),
   );
 
-  const pages = unwrapPages(response.data);
+  const pages = unwrapPages(data);
 
   if (pages.length) return pages;
 
-  return [unwrapPage(response.data)].filter(Boolean);
+  return [unwrapPage(data)].filter(Boolean);
+}
+
+export async function fetchSliders() {
+  if (!import.meta.env.VITE_API_URL) return [];
+
+  const data = await getCachedResponseData("sliders", () =>
+    api.get("/sliders/", {
+      params: {
+        brand: CMS_BRAND_NAME,
+        language: CMS_LANGUAGE,
+        order_by: "position",
+      },
+    }),
+  );
+
+  return unwrapList(data);
+}
+
+export async function fetchTerms(type) {
+  if (!import.meta.env.VITE_API_URL) return null;
+
+  const data = await getCachedResponseData(`terms:${type}`, () =>
+    api.get("/terms-conditions/", {
+      params: {
+        brand: CMS_BRAND_NAME,
+        type,
+        language: CMS_LANGUAGE,
+      },
+    }),
+  );
+
+  return unwrapPage(data);
 }

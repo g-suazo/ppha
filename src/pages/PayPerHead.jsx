@@ -13,7 +13,8 @@ import ServiceHighlights from "../components/pay-per-head/ServiceHighlights";
 import TipsForSuccess from "../components/pay-per-head/TipsForSuccess";
 
 export default function PayPerHead() {
-  const { helmet } = useCmsPage("pay-head", {
+  const { helmet } = useCmsPage("BasicPage", {
+    title: "Pay Per Head Services",
     defaultHelmet: {
       title: "Pay Per Head Services | PPHA",
       description:
