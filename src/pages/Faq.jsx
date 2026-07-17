@@ -5,7 +5,6 @@ import gsap from "gsap";
 import InternalHeader from "../components/common/InternalHeader.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
-import CTASection from "../components/common/CTASection.jsx";
 import ReadyCTA from "../components/common/ReadyCTA.jsx";
 
 const faqSections = [
@@ -144,7 +143,7 @@ const faqSections = [
   },
 ];
 
-function FaqItem({ item }) {
+function FaqItem({ item, renderHtml }) {
   const [isOpen, setIsOpen] = useState(false);
   const contentRef = useRef(null);
   const animationRef = useRef(null);
@@ -185,14 +184,15 @@ function FaqItem({ item }) {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
       >
-        <span>{item.question}</span>
+        <span dangerouslySetInnerHTML={renderHtml(item.question)} />
         <div className="plus-icon">
           <FaPlus aria-hidden="true" />
         </div>
       </button>
       <div className="accordion-content" ref={contentRef} style={{ height: 0, opacity: 0 }}>
         <div className="content-inner">
-          <strong>A:</strong> {item.answer}
+          <strong>A:</strong>{" "}
+          <span dangerouslySetInnerHTML={renderHtml(item.answer)} />
         </div>
       </div>
     </div>
@@ -207,19 +207,46 @@ export default function Faq() {
   const tabsRef = useRef(null);
   const pointerAnimRef = useRef(null);
 
-  const { helmet } = useCmsPage("FrequentlyAskedQuestions", {
+  const { getBlocks, getText, helmet, renderHtml } = useCmsPage("FrequentlyAskedQuestions", {
     defaultHelmet: {
       title: "FAQs | PPHA",
       description: "Frequently asked questions for PPHA.",
     },
   });
 
+  const divs = getBlocks("div");
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const h4 = getBlocks("h4");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+
+  const cmsFaqSections = useMemo(
+    () =>
+      faqSections.map((section, sectionIndex) => ({
+        ...section,
+        title: h2[sectionIndex]?.content || section.title,
+        navTitle: getText(h2[sectionIndex]?.content) || section.navTitle,
+        questions: section.questions.map((item, questionIndex) => {
+          const contentIndex = sectionIndex * 2 + questionIndex;
+
+          return {
+            ...item,
+            question: h5[contentIndex]?.content || item.question,
+            answer: p[contentIndex]?.content || item.searchText || item.answer,
+            searchText: getText(p[contentIndex]?.content) || item.searchText,
+          };
+        }),
+      })),
+    [getText, h2, h5, p],
+  );
+
   const visibleSections = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
     const sections =
       activeSection === "all"
-        ? faqSections
-        : faqSections.filter((section) => section.id === activeSection);
+        ? cmsFaqSections
+        : cmsFaqSections.filter((section) => section.id === activeSection);
 
     if (!normalizedSearch) {
       return sections;
@@ -229,14 +256,14 @@ export default function Faq() {
       .map((section) => ({
         ...section,
         questions: section.questions.filter((item) => {
-          const answerText = item.searchText || item.answer;
-          return `${section.title} ${item.question} ${answerText}`
+          const answerText = item.searchText || getText(item.answer);
+          return `${getText(section.title)} ${getText(item.question)} ${answerText}`
             .toLowerCase()
             .includes(normalizedSearch);
         }),
       }))
       .filter((section) => section.questions.length > 0);
-  }, [activeSection, searchTerm]);
+  }, [activeSection, cmsFaqSections, getText, searchTerm]);
 
   const hasResults = visibleSections.some((section) => section.questions.length > 0);
 
@@ -280,9 +307,8 @@ export default function Faq() {
     <div className="faq-page-wrapper">
       <PageHelmet helmet={helmet} />
       <InternalHeader
-        eyebrow="FAQs"
-        title="Frequently Asked Questions"
-        text="Find clear answers about our sportsbook platform, support, pricing, and account setup."
+        eyebrow={getText(divs[0]?.content) || "FAQs"}
+        title={getText(h1[0]?.content) || "Frequently Asked Questions"}
       />
       <section className="content-section">
         <Container>
@@ -298,7 +324,7 @@ export default function Faq() {
                 >
                   <span>All Sections</span>
                 </button>
-                {faqSections.map((section) => (
+                {cmsFaqSections.map((section) => (
                   <button
                     className={activeSection === section.id ? "active" : ""}
                     key={section.id}
@@ -316,7 +342,7 @@ export default function Faq() {
                 <Form.Control
                   aria-label="Search FAQs"
                   onChange={(event) => setSearchTerm(event.target.value)}
-                  placeholder="What are you looking for?"
+                  placeholder={getText(p[13]?.content) || "What are you looking for?"}
                   type="search"
                   value={searchTerm}
                 />
@@ -327,13 +353,17 @@ export default function Faq() {
                 visibleSections.map((section) => (
                   <div className="faq-section" key={section.id}>
                     <div className="section-heading-row">
-                      <span className="section-label">{section.title}</span>
+                    <span
+                      className="section-label"
+                      dangerouslySetInnerHTML={renderHtml(section.title)}
+                    />
                     </div>
                     <div className="editorial-accordion">
                       {section.questions.map((item, index) => (
                         <FaqItem 
                           key={`${section.id}-${index}`} 
                           item={item} 
+                          renderHtml={renderHtml}
                         />
                       ))}
                     </div>
@@ -347,15 +377,15 @@ export default function Faq() {
               )}
             </div>
           </div>
-          <ReadyCTA className="ready-cta-modern reveal-animate" />
+          <ReadyCTA
+            className="ready-cta-modern reveal-animate"
+            title={getText(h2[6]?.content)}
+            text={getText(p[12]?.content)}
+            primaryText={getText(h4[0]?.content)}
+            secondaryText={getText(h4[1]?.content)}
+          />
         </Container>
       </section>
-      <CTASection
-        title="Build with a team that understands bookmaking."
-        text="Start with the platform, service, and operational support your business needs."
-        buttonText="Get Started"
-        buttonTo="/sign"
-      />
     </div>
   );
 }

@@ -18,9 +18,13 @@
     font-size: 1rem;
     font-weight: 700;
 
-    &:hover,
-    &.active {
+    &:hover {
       color: #ffffff;
+    }
+
+    &.active,
+    &.show {
+      color: var(--color-brand-red);
     }
   }
 

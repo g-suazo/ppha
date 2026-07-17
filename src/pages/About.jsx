@@ -20,68 +20,79 @@ import dataImage from "../assets/about/three_data.jpg";
 import succeedImage from "../assets/about/two_succeed.jpg";
 import trustImage from "../assets/about/one_trust.jpg";
 
-const differentiators = [
-  {
-    icon: FaHeadset,
-    title: "Real People, Real Support",
-    text: "Our industry experts are always available to answer your questions, provide technical help, or share best practices. We're here to guide you every step of the way.",
-  },
-  {
-    icon: FaMobileAlt,
-    title: "User-Friendly Platform",
-    text: "Our platform is built by industry veterans who understand the challenges of managing a sportsbook. It provides all the tools you need in one place, with real-time data and easy settings.",
-  },
-  {
-    icon: FaLightbulb,
-    title: "Constant Innovation",
-    text: "We're always looking for new ways to improve. We invest in research and development to bring you the latest advancements that benefit your business and your customers.",
-  },
-];
-
-const coreValues = [
-  {
-    image: trustImage,
-    title: "Experience You Can Trust",
-    text: "With over a decade in the game, we know what it takes to succeed. Our team combines industry knowledge with technical expertise to deliver exceptional service.",
-  },
-  {
-    image: succeedImage,
-    title: "Your Success Matters",
-    text: "We prioritize your success by understanding your unique needs and tailoring our services to fit them. When you grow, we grow.",
-  },
-  {
-    image: dataImage,
-    title: "Your Data, Secured",
-    text: "We prioritize the security of your data with advanced security measures and a reliable infrastructure. This ensures your operations run smoothly.",
-  },
-];
-
-const partnerReasons = [
-  {
-    icon: FaShieldAlt,
-    title: "Integrity",
-    text: "We believe in honesty and transparency in everything we do. Trust is the foundation of our business and our relationships.",
-  },
-  {
-    icon: FaCogs,
-    title: "Innovation",
-    text: "Our platform is built by veterans who understand the challenges. We provide all the tools you need in one place, with real-time data.",
-  },
-  {
-    icon: FaHeadset,
-    title: "Customer Satisfaction",
-    text: "Your happiness is our ultimate goal. We're dedicated to providing exceptional service and support to ensure you win.",
-  },
-];
-
 export default function About() {
-  const { helmet } = useCmsPage("AboutUs", {
+  const { helmet, getBlocks, getText, renderHtml } = useCmsPage("AboutUs", {
     defaultHelmet: {
-      title: "About PayPerHeadAgents.com | PPHA",
+      title: "About PayPerHeadAgents.com | Pay Per Head Agents",
       description:
         "Learn about PayPerHeadAgents.com, our mission, values, and sportsbook management solutions.",
     },
   });
+
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const h3 = getBlocks("h3");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+  const divs = getBlocks("div");
+  const imgs = getBlocks("img");
+
+  const differentiators = [
+    {
+      icon: FaHeadset,
+      title: h5[0]?.content,
+      text: p[2]?.content,
+    },
+    {
+      icon: FaMobileAlt,
+      title: h5[1]?.content,
+      text: p[3]?.content,
+    },
+    {
+      icon: FaLightbulb,
+      title: h5[2]?.content,
+      text: p[4]?.content,
+    },
+  ];
+
+  const coreValues = [
+    {
+      image: imgs[0]?.src || imgs[0]?.url || trustImage,
+      alt: imgs[0]?.alt || "",
+      title: h5[3]?.content,
+      text: p[5]?.content,
+    },
+    {
+      image: imgs[1]?.src || imgs[1]?.url || succeedImage,
+      alt: imgs[1]?.alt || "",
+      title: h5[4]?.content,
+      text: p[6]?.content,
+    },
+    {
+      image: imgs[2]?.src || imgs[2]?.url || dataImage,
+      alt: imgs[2]?.alt || "",
+      title: h5[5]?.content,
+      text: p[7]?.content,
+    },
+  ];
+
+  const partnerReasons = [
+    {
+      icon: FaShieldAlt,
+      title: h5[6]?.content,
+      text: p[8]?.content,
+    },
+    {
+      icon: FaCogs,
+      title: h5[7]?.content,
+      text: p[9]?.content,
+    },
+    {
+      icon: FaHeadset,
+      title: h5[8]?.content,
+      text: p[10]?.content,
+    },
+  ];
 
   return (
     <div className="about-page-modern">
@@ -89,9 +100,7 @@ export default function About() {
 
       {/* Hero Section */}
       <InternalHeader
-        eyebrow="About the Industry Leader"
-        title="PayPerHeadAgents.com"
-        text="Powerful sportsbook and casino management solutions backed by real industry experience since 2008."
+        title={getText(h1[0]?.content)}
       />
       {/* Asymmetric Story Section (The "Minimal" look) */}
       <section id="who-we-are" className="story-asymmetric reveal-section">
@@ -100,46 +109,37 @@ export default function About() {
             <Col lg={7} className="order-2 order-lg-1">
               <div className="asymmetric-grid">
                 <div className="story-block glass-box reveal-animate">
-                  <h3 className="h4 fw-bold mb-3">
-                    <span className="text-red">We're</span> Experts
-                  </h3>
-                  <p className="text-muted-light">
-                    A team of passionate professionals in the online sportsbook
-                    and casino management business since 2008. We know
-                    bookmakers face tough competition, so we offer the tools and
-                    support you need to thrive.
-                  </p>
+                  <h3
+                    className="h4 fw-bold mb-3"
+                    dangerouslySetInnerHTML={renderHtml(divs[0]?.content)}
+                  />
+                  {p[0]?.content && (
+                    <p
+                      className="text-muted-light"
+                      dangerouslySetInnerHTML={renderHtml(p[0].content)}
+                    />
+                  )}
                 </div>
                 <div className="story-block glass-box offset-block reveal-animate">
-                  <h3 className="h4 fw-bold mb-3">
-                    <span className="text-red">Our</span> Mission
-                  </h3>
-                  <p className="text-muted-light">
-                    Empowering Bookies with Powerful Solutions. We created a
-                    user-friendly platform to streamline your daily tasks,
-                    improve your customer experience, and ultimately help your
-                    business grow.
-                  </p>
+                  <h3
+                    className="h4 fw-bold mb-3"
+                    dangerouslySetInnerHTML={renderHtml(divs[1]?.content)}
+                  />
+                  {p[1]?.content && (
+                    <p
+                      className="text-muted-light"
+                      dangerouslySetInnerHTML={renderHtml(p[1].content)}
+                    />
+                  )}
                 </div>
               </div>
             </Col>
             <Col lg={5} className="order-1 order-lg-2">
               <div className="story-intro reveal-animate">
-                <h2 className="display-5 fw-black mb-4">
-                  Built for operators who need{" "}
-                  <span className="text-red fst-italic">more</span> than
-                  software
-                </h2>
-                <div className="story-stats d-flex gap-4 mt-5">
-                  <div className="stat-card">
-                    <div className="stat-value">15+</div>
-                    <div className="stat-label">Years Experience</div>
-                  </div>
-                  <div className="stat-card">
-                    <div className="stat-value">24/7</div>
-                    <div className="stat-label">Pro Support</div>
-                  </div>
-                </div>
+                <h2
+                    className="display-5 fw-black mb-4"
+                    dangerouslySetInnerHTML={renderHtml(h2[0]?.content)}
+                  />
               </div>
             </Col>
           </Row>
@@ -151,8 +151,8 @@ export default function About() {
         <Container>
           <div className="reveal-animate">
             <SectionHeading
-              eyebrow="What Makes Us Different"
-              title="Next-Gen Platform Standards"
+              title={h2[1]?.content}
+              renderHtml={renderHtml}
             />
           </div>
           <Row className="g-4">
@@ -162,8 +162,14 @@ export default function About() {
                   <div className="box-icon-container">
                     {createElement(item.icon, { className: "box-icon" })}
                   </div>
-                  <h4 className="h5 fw-bold mb-3">{item.title}</h4>
-                  <p className="text-muted-light mb-0 small">{item.text}</p>
+                  <h4
+                    className="h5 fw-bold mb-3"
+                    dangerouslySetInnerHTML={renderHtml(item.title)}
+                  />
+                  <p
+                    className="text-muted-light mb-0 small"
+                    dangerouslySetInnerHTML={renderHtml(item.text)}
+                  />
                 </div>
               </Col>
             ))}
@@ -176,8 +182,8 @@ export default function About() {
         <Container>
           <div className="reveal-animate">
             <SectionHeading
-              eyebrow="Our Core Values"
-              title="Principles behind every partnership"
+              title={h2[2]?.content}
+              renderHtml={renderHtml}
             />
           </div>
           <Row className="g-5 justify-content-center">
@@ -185,11 +191,17 @@ export default function About() {
               <Col lg={4} md={6} key={idx} className="reveal-animate">
                 <div className="principle-card text-center">
                   <div className="principle-img-wrapper">
-                    <img src={item.image} alt="" className="principle-img" />
+                    <img src={item.image} alt={item.alt} className="principle-img" />
                     <div className="img-border"></div>
                   </div>
-                  <h4 className="h5 fw-bold mt-4 mb-3">{item.title}</h4>
-                  <p className="text-muted-light small mb-0">{item.text}</p>
+                  <h4
+                    className="h5 fw-bold mt-4 mb-3"
+                    dangerouslySetInnerHTML={renderHtml(item.title)}
+                  />
+                  <p
+                    className="text-muted-light small mb-0"
+                    dangerouslySetInnerHTML={renderHtml(item.text)}
+                  />
                 </div>
               </Col>
             ))}
@@ -202,8 +214,8 @@ export default function About() {
         <Container>
           <div className="reveal-animate">
             <SectionHeading
-              eyebrow="Why Partner With Us?"
-              title="Support, security, and product thinking in one place"
+              title={h2[3]?.content}
+              renderHtml={renderHtml}
             />
           </div>
           <Row className="g-4">
@@ -213,8 +225,14 @@ export default function About() {
                   <div className="partner-icon-circle">
                     {createElement(item.icon, { className: "partner-icon" })}
                   </div>
-                  <h4 className="h5 fw-bold mb-3">{item.title}</h4>
-                  <p className="text-muted-light small mb-0">{item.text}</p>
+                  <h4
+                    className="h5 fw-bold mb-3"
+                    dangerouslySetInnerHTML={renderHtml(item.title)}
+                  />
+                  <p
+                    className="text-muted-light small mb-0"
+                    dangerouslySetInnerHTML={renderHtml(item.text)}
+                  />
                 </div>
               </Col>
             ))}
@@ -225,7 +243,11 @@ export default function About() {
       {/* Ready to Help CTA */}
       <section className="cta-ready reveal-section py-section">
         <Container>
-          <ReadyCTA className="ready-cta-modern glass-box reveal-animate" />
+          <ReadyCTA
+            className="ready-cta-modern glass-box reveal-animate"
+            title={getText(h3[0]?.content)}
+            text={getText(divs[2]?.content)}
+          />
         </Container>
       </section>
     </div>

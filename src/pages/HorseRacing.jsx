@@ -12,9 +12,21 @@ import ContactInfo from "../components/common/ContactInfo.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
+
+function getListItems(block, fallbackItems) {
+  const items = [...String(block?.content || "").matchAll(/<li[^>]*>(.*?)<\/li>/gi)]
+    .map((match) => match[1].replace(/<[^>]*>/g, "").trim())
+    .filter(Boolean);
+
+  return items.length ? items : fallbackItems;
+}
+
 export default function HorseRacing() {
   const [activeBettingOption, setActiveBettingOption] = useState(0);
-  const { helmet } = useCmsPage("BasicPage", {
+  const { helmet, getBlocks } = useCmsPage("BasicPage", {
     title: "Horse Racing",
     defaultHelmet: {
       title: "Horse Racing Solutions | PPHA",
@@ -23,7 +35,16 @@ export default function HorseRacing() {
     },
   });
 
-  const specialRaces = [
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const h3 = getBlocks("h3");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+  const divs = getBlocks("div");
+  const imgs = getBlocks("img");
+  const lists = getBlocks("ul");
+
+  const specialRaceFallbacks = [
     {
       name: "All Breeders' Cup Races",
       location: "Championship week",
@@ -33,6 +54,13 @@ export default function HorseRacing() {
     { name: "Kentucky Derby Advance", location: "Derby markets" },
     { name: "Preakness Stakes", location: "Classic races" },
   ];
+  const specialRaces = getListItems(
+    lists[0],
+    specialRaceFallbacks.map((race) => race.name),
+  ).map((name, index) => ({
+    name,
+    location: specialRaceFallbacks[index]?.location || "Featured race",
+  }));
   const ribbonRaces = [...specialRaces, ...specialRaces];
 
   const bettingOptions = [
@@ -71,7 +99,11 @@ export default function HorseRacing() {
       text: "Bet on the first three horses in the correct order.",
       accent: "Top-three order",
     },
-  ];
+  ].map((option, index) => ({
+    ...option,
+    title: h5[index]?.content || option.title,
+    text: p[index + 1]?.content || option.text,
+  }));
   const activeOption = bettingOptions[activeBettingOption];
   const goToPreviousOption = () => {
     setActiveBettingOption((current) =>
@@ -183,79 +215,100 @@ export default function HorseRacing() {
         "Remington Park",
       ],
     },
-  ];
+  ].map((group, index) => ({
+    ...group,
+    title: h3[index + 1]?.content || group.title,
+    tracks: getListItems(lists[index + 1], group.tracks),
+  }));
   return (
     <>
       <PageHelmet helmet={helmet} />
       <FeatureHero
-        title="Horse Racing"
-        image={featurepphaHero}
-        imageAlt="Pay Per Head sportsbook, horse racing, and casino services"
+        title={h1[0]?.content || "Horse Racing"}
+        image={getImageSrc(imgs[0], featurepphaHero)}
+        buttonText={divs[0]?.content || "Get Started Now!"}
+        imageAlt={
+          imgs[0]?.alt ||
+          "Pay Per Head sportsbook, horse racing, and casino services"
+        }
       />
 
       <Container>
         <div className="mt-5">
           <SectionHeading
-            eyebrow="Expand your sportsbook offerings"
-            title="and elevate your clients' betting experience"
-            text="with PayPerHeadAgents.com’s industry-leading horse racing solutions. Our platform is equipped with advanced features that cater to the
-            needs of horse racing enthusiasts, ensuring comprehensive coverage
-            and seamless operations."
+            eyebrow={divs[1]?.content || "Expand your sportsbook offerings"}
+            title={
+              h2[0]?.content || "and elevate your clients' betting experience"
+            }
+            text={
+              divs[2]?.content ||
+              "with PayPerHeadAgents.com’s industry-leading horse racing solutions. Our platform is equipped with advanced features that cater to the needs of horse racing enthusiasts, ensuring comprehensive coverage and seamless operations."
+            }
           />
         </div>
       </Container>
 
       <section className="racetracks-section py-5">
         <div
-        className="horse-panel-wrap"
-        style={{ "--tools-panel-bg": `url(${horsesImg})` }}
-      >
-        <Container>
-          <section className="mt-5">
-            <div className="text-center mb-5">
-              <h2>Comprehensive Race Coverage</h2>
-            </div>
-            <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
-              <p>
-                Our horse racing platform covers a wide range of races from
-                around the world, including all major racetracks and special
-                events. Whether your clients are interested in local events or
-                international derbies, we have them covered.
-              </p>
-            </div>
-          </section>
-        </Container>
-      </div>
-
-        
-          <div className="text-center my-5">
-            <span className="section-kicker">Horse Racing Coverage</span>
-            <h2>Racetracks We Cover</h2>
-            <p className="text-secondary mx-auto" style={{ maxWidth: 720 }}>
-              Access betting coverage across major racing events and a wide
-              network of premium tracks.
-            </p>
-          </div>
-
-          <div className="special-races mb-5">
-            <div className="special-races__heading">
-              <span>Special Category</span>
-            </div>
-
-            <div className="race-ribbon" aria-label="Featured horse racing events">
-              <div className="race-ribbon__track">
-                {ribbonRaces.map((race, index) => (
-                  <article className="race-ribbon__item" key={`${race.name}-${index}`}>
-                    <div>
-                      <span>{race.location}</span>
-                      <h4>{race.name}</h4>
-                    </div>
-                  </article>
-                ))}
+          className="horse-panel-wrap"
+          style={{
+            "--tools-panel-bg": `url(${getImageSrc(imgs[1], horsesImg)})`,
+          }}
+        >
+          <Container>
+            <section className="mt-5">
+              <div className="text-center mb-5">
+                {h2[1]?.content && <h2>{h2[1]?.content}</h2>}
               </div>
+              <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
+                {p[0]?.content && <p>{p[0]?.content}</p>}
+              </div>
+            </section>
+          </Container>
+        </div>
+
+        <div className="text-center my-5">
+          <span className="section-kicker">
+            {divs[3]?.content || "Horse Racing Coverage"}
+          </span>
+          {h2[2]?.content && <h2>{h2[2]?.content}</h2>}
+          <p className="text-secondary mx-auto" style={{ maxWidth: 720 }}>
+            {divs[4]?.content ||
+              "Access betting coverage across major racing events and a wide network of premium tracks."}
+          </p>
+        </div>
+
+        <Container>
+          <div className="special-races__heading">
+            {h3[0]?.content && (
+              <span className="special-races__heading-label">
+                {h3[0]?.content}
+              </span>
+            )}
+          </div>
+        </Container>
+        <div className="special-races mb-5">
+
+          <div
+            className="race-ribbon"
+            aria-label="Featured horse racing events"
+          >
+            <div className="race-ribbon__track">
+              {ribbonRaces.map((race, index) => (
+                <article
+                  className="race-ribbon__item"
+                  key={`${race.name}-${index}`}
+                >
+                  <div>
+                    <span>{race.location}</span>
+                    <h4>{race.name}</h4>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
-<Container>
+        </div>
+        <Container>
           <Tabs defaultActiveKey="a" className="racetrack-tabs mb-4" justify>
             {trackGroups.map((group) => (
               <Tab eventKey={group.key} title={group.title} key={group.key}>
@@ -275,26 +328,26 @@ export default function HorseRacing() {
 
           <section className="betting-options-section">
             <SectionHeading
-              eyebrow="More Ways to Play"
-              title="Advanced Betting Options"
-              text="Discover a comprehensive range of betting options designed to maximize your customers’ enjoyment."
+              // eyebrow="More Ways to Play"
+              title={h2[3]?.content || "Advanced Betting Options"}
+              text={divs[5]?.content || "Discover a comprehensive range of betting options designed to maximize your customers’ enjoyment."}
             />
-              <div className="betting-options-section__controls">
-                <button
-                  type="button"
-                  aria-label="Previous betting option"
-                  onClick={goToPreviousOption}
-                >
-                  <FaArrowLeft />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next betting option"
-                  onClick={goToNextOption}
-                >
-                  <FaArrowRight />
-                </button>
-              </div>
+            <div className="betting-options-section__controls">
+              <button
+                type="button"
+                aria-label="Previous betting option"
+                onClick={goToPreviousOption}
+              >
+                <FaArrowLeft />
+              </button>
+              <button
+                type="button"
+                aria-label="Next betting option"
+                onClick={goToNextOption}
+              >
+                <FaArrowRight />
+              </button>
+            </div>
             <div className="betting-options-layout">
               <div className="betting-options-video">
                 <video src={bettingVideo} autoPlay muted loop playsInline />
@@ -305,7 +358,10 @@ export default function HorseRacing() {
                 </div>
               </div>
 
-              <div className="betting-options-carousel d-none d-md-block" aria-live="polite">
+              <div
+                className="betting-options-carousel d-none d-md-block"
+                aria-live="polite"
+              >
                 <div className="betting-options-carousel__track">
                   {orderedBettingOptions.map((option, index) => (
                     <article
@@ -329,7 +385,7 @@ export default function HorseRacing() {
           <section className="mobile-compatibility-section my-5">
             <div className="mobile-compatibility-layout">
               <div className="mobile-horse-showcase" aria-hidden="true">
-                <img src={mobileHorseImg} alt="" />
+                <img src={getImageSrc(imgs[2], mobileHorseImg)} alt="" />
                 {bettingOptions.slice(0, 4).map((option, index) => (
                   <span
                     className={`mobile-horse-showcase__pop mobile-horse-showcase__pop--${index + 1}`}
@@ -340,14 +396,10 @@ export default function HorseRacing() {
                 ))}
               </div>
               <div className="mobile-compatibility-copy">
-                <h2>Mobile Compatibility</h2>
+                <h2>{h2[4]?.content || "Mobile Compatibility"}</h2>
                 <p className="text-secondary">
-                  Your Customers Can Bet Anywhere, Anytime Give your customers the
-                  convenience of placing horse racing bets on their terms. Our
-                  mobile-compatible platform offers a smooth experience, whether
-                  they're on the go or at home. With seamless integration across
-                  devices, they'll never miss a race and can turn every event into
-                  a thrilling betting opportunity.
+                  {p[8]?.content ||
+                    "Your Customers Can Bet Anywhere, Anytime. Give your customers the convenience of placing horse racing bets on their terms. Our mobile-compatible platform offers a smooth experience, whether they're on the go or at home. With seamless integration across devices, they'll never miss a race and can turn every event into a thrilling betting opportunity."}
                 </p>
               </div>
             </div>

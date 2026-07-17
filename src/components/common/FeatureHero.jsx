@@ -5,8 +5,8 @@ import { Link } from "react-router-dom";
 export default function FeatureHero({
   title,
   image,
+  buttonText,
   imageAlt = "",
-  buttonText = "Get Started Now!",
   buttonTo = "/sign",
 }) {
   const titleParts = title.trim().split(/\s+/);
@@ -17,13 +17,13 @@ export default function FeatureHero({
     <section className="feature-hero d-flex align-items-center overflow-hidden position-relative px-3 px-sm-0 pt-5 pb-4 pb-lg-5">
       <Container
         fluid
-        className="feature-hero__content position-relative z-1 mt-5 mx-0 mx-lg-5"
+        className="feature-hero__content position-relative z-1 mt-5 px-0 ps-lg-5 pe-lg-0"
       >
         <Row className="align-items-center g-4 g-lg-5">
           <Col
             xs={12}
             lg={5}
-            className="feature-hero__copy text-center text-lg-start ms-0 ms-lg-5 order-1 order-lg-0"
+            className="feature-hero__copy text-center text-lg-start order-1 order-lg-0 ps-0 ps-lg-5"
           >
             <span className="feature-hero__kicker">Premium Solutions</span>
             <h1 className="feature-hero__title mb-4" data-ghost={solidTitle}>
@@ -42,7 +42,7 @@ export default function FeatureHero({
             </Button>
           </Col>
 
-          <Col xs={12} lg={6} className="order-0 order-lg-1">
+          <Col xs={12} lg={7} className="order-0 order-lg-1">
             <div className="feature-hero__image-stage mx-auto">
               <img
                 className="feature-hero__image d-block h-auto mx-auto object-fit-contain"

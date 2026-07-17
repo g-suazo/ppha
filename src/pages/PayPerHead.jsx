@@ -12,51 +12,65 @@ import featurepphaHero from "../assets/features-hero/ppha-services.png";
 import ServiceHighlights from "../components/pay-per-head/ServiceHighlights";
 import TipsForSuccess from "../components/pay-per-head/TipsForSuccess";
 
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
+
 export default function PayPerHead() {
-  const { helmet } = useCmsPage("BasicPage", {
-    title: "Pay Per Head Services",
+  const cmsPage = useCmsPage("BasicPage", {
+    title: "Services",
     defaultHelmet: {
-      title: "Pay Per Head Services | PPHA",
+      title: "Pay Per Head Services | Pay per Head Agents",
       description:
         "Explore Pay Per Head services, support, and platform tools.",
     },
   });
+
+  const { helmet, getBlocks } = cmsPage;
+
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const p = getBlocks("p");
+  const divs = getBlocks("div");
+  const imgs = getBlocks("img");
 
   return (
     <>
       <PageHelmet helmet={helmet} />
 
       <FeatureHero
-        title="Pay Per Head Services"
-        image={featurepphaHero}
-        imageAlt="Pay Per Head sportsbook, horse racing, and casino services"
+        title={h1[0]?.content || "Pay Per Head Services"}
+        buttonText={divs[0]?.content || "Get Started Now!"}
+        image={getImageSrc(imgs[0], featurepphaHero)}
+        imageAlt={
+          imgs[0]?.alt ||
+          "Pay Per Head sportsbook, horse racing, and casino services"
+        }
       />
 
       <Container className="py-5">
         <SectionHeading
-          eyebrow="What is"
-          title="Pay Per Head?"
-          text="Per Head (PPH) is a service that provides
-            bookmakers with the tools and software needed to manage their
-            sportsbook operations efficiently."
+          eyebrow={divs[1]?.content || "What is"}
+          title={h2[0]?.content || "Pay Per Head?"}
+          text={
+            divs[2]?.content ||
+            "Per Head (PPH) is a service that provides bookmakers with the tools and software needed to manage their sportsbook operations efficiently."
+          }
         />
         <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
           <p>
-            With PPH, bookmakers pay a fixed fee per active player each week,
-            granting them access to a comprehensive suite of services and
-            features to streamline their business. This model allows bookies to
-            focus on growing their clientele and maximizing profits without the
-            hassle of managing the technical and administrative aspects of their
-            operations.
+            {" "}
+            {p[0]?.content ||
+              "With PPH, bookmakers pay a fixed fee per active player each week, granting them access to a comprehensive suite of services and features to streamline their business. This model allows bookies to focus on growing their clientele and maximizing profits without the hassle of managing the technical and administrative aspects of their operations."}
           </p>
         </div>
       </Container>
 
-      <HowItWorksSteps />
+      <HowItWorksSteps cms={cmsPage} />
 
-      <ServiceHighlights />
+      <ServiceHighlights cms={cmsPage} />
 
-      <TipsForSuccess />
+      <TipsForSuccess cms={cmsPage}/>
 
       <CTASports />
 

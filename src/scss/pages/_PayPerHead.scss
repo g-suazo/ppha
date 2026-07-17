@@ -55,7 +55,6 @@
   }
 
   &__copy {
-    max-width: 42rem;
     position: relative;
     z-index: 2;
   }
@@ -67,10 +66,12 @@
   }
 
   &__title-solid {
+    animation: feature-hero-title-left 0.72s cubic-bezier(0.16, 0.84, 0.2, 1) both;
     font-size: clamp(3.4rem, 6.4vw, 6.6rem);
   }
 
   &__title-outline {
+    animation: feature-hero-title-right 0.72s 0.1s cubic-bezier(0.16, 0.84, 0.2, 1) both;
     color: transparent;
     font-size: clamp(3rem, 5.6vw, 5.8rem);
     margin-top: 0.02em;
@@ -80,13 +81,18 @@
 
   &__image-stage {
     position: relative;
+    width: 100%;
   }
 
   &__image {
+    animation: feature-hero-image-in 0.9s 0.88s cubic-bezier(0.16, 0.84, 0.2, 1) both;
     filter:
       drop-shadow(0 2rem 2.8rem rgba(0, 0, 0, 0.36))
       drop-shadow(0 0 1.6rem rgba(207, 32, 39, 0.12));
     max-height: min(72vh, 720px);
+    max-width: 100%;
+    object-fit: contain;
+    width: 100%;
   }
 
   &__cta {
@@ -96,11 +102,56 @@
   }
 }
 
+@keyframes feature-hero-title-left {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes feature-hero-title-right {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes feature-hero-image-in {
+  from {
+    filter: blur(10px) drop-shadow(0 1rem 1.8rem rgba(0, 0, 0, 0.2));
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.985);
+  }
+
+  to {
+    filter:
+      blur(0)
+      drop-shadow(0 2rem 2.8rem rgba(0, 0, 0, 0.36))
+      drop-shadow(0 0 1.6rem rgba(207, 32, 39, 0.12));
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .how-it-works {
   background:
     radial-gradient(circle at 50% 35%, rgba(207, 32, 39, 0.08), transparent 32rem),
     var(--color-bg-page-deep);
   color: var(--color-text-primary);
+
+  &__sticky {
+    background: inherit;
+  }
 
   header {
     max-width: 48rem;
@@ -262,6 +313,24 @@
   }
 }
 
+@media (min-width: 992px) {
+  .how-it-works {
+    min-height: var(--how-it-works-scroll-height);
+    position: relative;
+
+    &__sticky {
+      align-items: center;
+      display: flex;
+      height: 100svh;
+      left: 0;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      width: 100%;
+    }
+  }
+}
+
 @keyframes how-it-works-reveal {
   from {
     opacity: 0;
@@ -285,7 +354,6 @@
 
     &__copy {
       margin-inline: auto !important;
-      max-width: 38rem;
     }
 
     &__title {
@@ -378,6 +446,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .feature-hero {
+    &__title-solid,
+    &__title-outline,
+    &__image {
+      animation: none;
+    }
+  }
+
   .how-it-works {
     &__content {
       animation: none;

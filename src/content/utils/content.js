@@ -9,7 +9,10 @@ export const CMS_PAGE_TYPES = [
   "AboutUs",
   "FrequentlyAskedQuestions",
   "BasicPage",
+  "Services",
+  "Sportsbook Solutions",
   "Demo",
+  "404",
   "Register",
   "ContactUs",
   "Login",
@@ -19,7 +22,7 @@ export const CMS_PAGE_TYPES = [
 ];
 
 const requestCache = new Map();
-const STORAGE_PREFIX = "ppha-cms:";
+const STORAGE_PREFIX = "ppha-cms:v2:";
 const STORAGE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 function getStorage() {

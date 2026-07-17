@@ -64,15 +64,20 @@
 .special-races__heading {
   margin: 0 auto 1.2rem;
   text-align: center;
+}
 
-  span {
-    color: $brand-red-bright;
-    font-size: .68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .19em;
-  }
-
+.special-races__heading-label {
+  background: $brand-red;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 30px rgba($brand-red-dark, .28);
+  color: $text-on-red;
+  display: inline-block;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  padding: .85rem 1.5rem;
+  text-transform: uppercase;
+  transform: skewX(-7deg);
 }
 
 .race-ribbon {

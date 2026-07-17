@@ -4,52 +4,27 @@ import { FaExpand } from "react-icons/fa";
 
 import SectionHeading from "../common/SectionHeading.jsx";
 
-const stepImages = import.meta.glob("../../assets/features-steps/*", {
-  eager: true,
-  import: "default",
-  query: "?url",
-});
+export default function HowItWorksSteps({ cms }) {
+  const h2 = cms?.getBlocks?.("h2") || [];
+  const h5 = cms?.getBlocks?.("h5") || [];
+  const h6 = cms?.getBlocks?.("h6") || [];
+  const p = cms?.getBlocks?.("p") || [];
+  const divs = cms?.getBlocks?.("div") || [];
+  const imgs = cms?.getBlocks?.("img") || [];
 
-const fallbackImage = stepImages["../../assets/features-steps/step-1.png"];
+  const steps = Array.from({ length: 5 }, (_, index) => {
+    const image = imgs[index + 1];
 
-const steps = [
-  {
-    title: "Sign Up",
-    description:
-      "Create your Pay Per Head Agents account by completing our quick registration form.",
-    image: "step-1.png",
-  },
-  {
-    title: "Customize Your Platform",
-    description:
-      "Configure betting limits, player profiles, and betting options to match the way you run your sportsbook.",
-    image: "step-2.png",
-  },
-  {
-    title: "Add Players",
-    description:
-      "Invite players to your sportsbook and give each one secure access to place bets, view odds, and manage activity.",
-    image: "step-3.png",
-  },
-  {
-    title: "Manage Your Book",
-    description:
-      "Monitor player activity, manage betting lines, and use comprehensive reporting tools to make informed decisions.",
-    image: "step-4.png",
-  },
-  {
-    title: "Pay Per Player",
-    description:
-      "Pay one fixed weekly fee for each active player, with platform services and dedicated support included.",
-    image: "step-5.png",
-  },
-].map((step) => ({
-  ...step,
-  imageSrc:
-    stepImages[`../../assets/features-steps/${step.image}`] || fallbackImage,
-}));
+    return {
+      label: h6[index]?.content || "",
+      title: h5[index]?.content || "",
+      description: p[index + 1]?.content || "",
+      image: image?.src || image?.url || image?.content || "",
+      imageAlt: image?.alt || h5[index]?.content || "",
+    };
+  });
+  const stepCount = steps.length;
 
-export default function HowItWorksSteps() {
   const [activeStep, setActiveStep] = useState(0);
   const [showPreview, setShowPreview] = useState(false);
   const sectionRef = useRef(null);
@@ -62,25 +37,15 @@ export default function HowItWorksSteps() {
       animationFrame = undefined;
       const section = sectionRef.current;
 
-      if (!section) return;
+      if (!section || !window.matchMedia("(min-width: 992px)").matches) return;
 
       const bounds = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-      const isVisible =
-        bounds.top < viewportHeight * 0.8 &&
-        bounds.bottom > viewportHeight * 0.2;
+      const scrollDistance = Math.max(section.offsetHeight - viewportHeight, 1);
+      const progress = Math.max(0, Math.min(1, -bounds.top / scrollDistance));
 
-      if (!isVisible) return;
-
-      const progress = Math.max(
-        0,
-        Math.min(
-          1,
-          (viewportHeight * 0.65 - bounds.top) / Math.max(bounds.height, 1),
-        ),
-      );
       setActiveStep(
-        Math.min(steps.length - 1, Math.floor(progress * steps.length)),
+        Math.min(stepCount - 1, Math.floor(progress * stepCount)),
       );
     };
 
@@ -90,12 +55,15 @@ export default function HowItWorksSteps() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    updateActiveStep();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
-  }, []);
+  }, [stepCount]);
 
   const selectStep = (index) => {
     setActiveStep(index);
@@ -116,11 +84,16 @@ export default function HowItWorksSteps() {
   const currentStep = steps[activeStep];
 
   return (
-    <section ref={sectionRef} className="how-it-works py-5">
-      <Container>
+    <section
+      ref={sectionRef}
+      className="how-it-works"
+      style={{ "--how-it-works-scroll-height": `${100 + (stepCount - 1) * 65}svh` }}
+    >
+      <div className="how-it-works__sticky py-5">
+        <Container>
         <SectionHeading
-          eyebrow="Simple Setup"
-          title="How It Works"
+          eyebrow={divs[3]?.content || "Simple Setup"}
+          title={h2[1]?.content || "How It Works"}
           text="Follow a straightforward path from account creation to managing your sportsbook"
         />
 
@@ -136,7 +109,7 @@ export default function HowItWorksSteps() {
 
             return (
               <button
-                key={step.title}
+                key={step.label || index}
                 type="button"
                 data-step={index}
                 className={`how-it-works__step flex-shrink-0 border-0 bg-transparent p-0 ${
@@ -165,34 +138,36 @@ export default function HowItWorksSteps() {
             key={currentStep.title}
             className="how-it-works__content align-items-center g-4 g-lg-5"
           >
-            <Col lg={6}>
-              <div className="how-it-works__visual d-flex align-items-center justify-content-center">
-                <button
-                  type="button"
-                  className="how-it-works__preview-trigger d-none d-lg-block border-0 bg-transparent p-0 position-relative"
-                  onClick={() => setShowPreview(true)}
-                  aria-label={`Enlarge ${currentStep.title} image`}
-                >
+            {currentStep.image && (
+              <Col lg={6}>
+                <div className="how-it-works__visual d-flex align-items-center justify-content-center">
+                  <button
+                    type="button"
+                    className="how-it-works__preview-trigger d-none d-lg-block border-0 bg-transparent p-0 position-relative"
+                    onClick={() => setShowPreview(true)}
+                    aria-label={`Enlarge ${currentStep.title} image`}
+                  >
+                    <img
+                      className="img-fluid"
+                      src={currentStep.image}
+                      alt={currentStep.imageAlt}
+                    />
+                    <span className="how-it-works__expand d-inline-flex align-items-center justify-content-center rounded-circle position-absolute">
+                      <FaExpand aria-hidden="true" />
+                    </span>
+                  </button>
                   <img
-                    className="img-fluid"
-                    src={currentStep.imageSrc}
-                    alt={`${currentStep.title} process step`}
+                    className="img-fluid d-lg-none"
+                    src={currentStep.image}
+                    alt={currentStep.imageAlt}
                   />
-                  <span className="how-it-works__expand d-inline-flex align-items-center justify-content-center rounded-circle position-absolute">
-                    <FaExpand aria-hidden="true" />
-                  </span>
-                </button>
-                <img
-                  className="img-fluid d-lg-none"
-                  src={currentStep.imageSrc}
-                  alt={`${currentStep.title} process step`}
-                />
-              </div>
-            </Col>
-            <Col lg={6}>
+                </div>
+              </Col>
+            )}
+            <Col lg={currentStep.image ? 6 : 12}>
               <div className="how-it-works__copy">
                 <p className="text-danger fw-bold text-uppercase mb-2">
-                  Step {activeStep + 1}
+                  {currentStep.label}
                 </p>
                 <h3 className="display-6 fw-bold mb-3">{currentStep.title}</h3>
                 <p className="text-secondary fs-5 mb-0">
@@ -202,7 +177,8 @@ export default function HowItWorksSteps() {
             </Col>
           </Row>
         </div>
-      </Container>
+        </Container>
+      </div>
 
       <Modal
         show={showPreview}
@@ -223,11 +199,13 @@ export default function HowItWorksSteps() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex align-items-center justify-content-center p-3 p-xl-4">
-          <img
-            className="how-it-works__preview-image img-fluid"
-            src={currentStep.imageSrc}
-            alt={`${currentStep.title} enlarged process step`}
-          />
+          {currentStep.image && (
+            <img
+              className="how-it-works__preview-image img-fluid"
+              src={currentStep.image}
+              alt={currentStep.imageAlt}
+            />
+          )}
         </Modal.Body>
       </Modal>
     </section>

@@ -11,11 +11,13 @@ import ContactInfo from "../components/common/ContactInfo.jsx";
 import CasinoCatalog from "../components/casino-catalog/CasinoCatalog.jsx";
 import PageHelmet from "../components/common/PageHelmet.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
-import useReveal from "../hooks/useReveal.js";
+
+function getImageSrc(image, fallbackImage) {
+  return image?.url || image?.src || image?.content || fallbackImage;
+}
 
 export default function CasinoSolutions() {
-  useReveal();
-  const { helmet } = useCmsPage("BasicPage", {
+  const { helmet, getBlocks  } = useCmsPage("BasicPage", {
     title: "Casino Solutions",
     defaultHelmet: {
       title: "Casino Solutions | PPHA",
@@ -23,6 +25,13 @@ export default function CasinoSolutions() {
         "Explore PPHA virtual and live casino solutions for your sportsbook business.",
     },
   });
+
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+  const divs = getBlocks("div");
+  const imgs = getBlocks("img");
 
   const virtualCasinoCards = [
     {
@@ -37,7 +46,11 @@ export default function CasinoSolutions() {
       title: "Reliable Software",
       text: "Powered by trusted software that guarantees smooth gameplay and reliable performance across all browser environments.",
     },
-  ];
+  ].map((card, index) => ({
+    ...card,
+    title: h5[index]?.content || card.title,
+    text: p[index + 2]?.content || card.text,
+  }));
 
   const liveCasinoFeatures = [
     {
@@ -52,34 +65,33 @@ export default function CasinoSolutions() {
       title: "VIP Game Variety",
       text: "Live Blackjack, Baccarat, and Roulette with various table limits.",
     },
-  ];
+  ].map((feature, index) => ({
+    ...feature,
+    title: h5[index + 3]?.content || feature.title,
+    text: p[index + 6]?.content || feature.text,
+  }));
 
   return (
     <>
       <PageHelmet helmet={helmet} />
       <FeatureHero
-        title="Casino Solutions"
-        image={featurepphaHero}
-        imageAlt="Pay Per Head sportsbook, horse racing, and casino services"
+        title={h1[0]?.content || "Casino Solutions"}
+        buttonText={divs[0]?.content || "Get Started Now!"}
+        image={getImageSrc(imgs[0], featurepphaHero)}
+        imageAlt={imgs[0]?.alt || "Pay Per Head sportsbook, horse racing, and casino services"}
       />
 
       <Container>
         <div className="mt-5">
           <SectionHeading
-            eyebrow="Explore"
-            title="PayPerHeadAgents.com Casino Solutions"
-            text="for your business."
+            eyebrow={divs[1]?.content || "Explore"}
+            title={h2[0]?.content || "PayPerHeadAgents.com Casino Solutions"}
+            text={divs[2]?.content || "for your business."}
           />
         </div>
 
         <div className="demo-intro accent-copy mx-auto my-5 mb-lg-5 order-1 order-lg-0">
-          <p>
-            At PayPerHeadAgents.com, we offer comprehensive casino solutions
-            designed to enhance your business and provide an engaging experience
-            for your clients. Our platform features both virtual casino games
-            and live casino options, ensuring a versatile and exciting gaming
-            experience for all users.
-          </p>
+         {p[0]?.content && <p>{p[0]?.content}</p>}
         </div>
       </Container>
 
@@ -88,24 +100,22 @@ export default function CasinoSolutions() {
       <section>
         <div
           className="casino-panel-wrap casino-panel-wrap--virtual"
-          style={{ "--casino-panel-bg": `url(${virtualCasino})` }}
+          style={{
+            "--casino-panel-bg": `url(${getImageSrc(imgs[1], virtualCasino)})`,
+          }}
         >
           <Container>
             <div className="casino-virtual__intro mx-auto text-center">
               <h3 className="sportsbook-features__subtitle mb-4 my-lg-5 text-center">
-                Virtual Casino
+             {h2[1]?.content || "Virtual Casino"}
               </h3>
-              <p>
-                Our virtual casino provides a convenient and enjoyable gaming
-                experience, offering a library of classics including slots,
-                blackjack, roulette, and video poker.
-              </p>
+              {p[1]?.content && <p>{p[1]?.content}</p>}
             </div>
 
             <div className="casino-virtual__cards">
               <Row className="g-0">
-                {virtualCasinoCards.map((item) => (
-                  <Col xs={12} lg={4} key={item.title}>
+                {virtualCasinoCards.map((item, index) => (
+                  <Col xs={12} lg={4} key={`virtual-casino-card-${index}`}>
                     <article className="casino-virtual-card h-100">
                       <h4>{item.title}</h4>
                       <p>{item.text}</p>
@@ -119,24 +129,28 @@ export default function CasinoSolutions() {
 
         <div
           className="casino-panel-wrap casino-panel-wrap--live"
-          style={{ "--casino-panel-bg": `url(${liveCasino})` }}
+          style={{
+            "--casino-panel-bg": `url(${getImageSrc(imgs[2], liveCasino)})`,
+          }}
         >
           <Container fluid className="px-0">
             <Row className="g-0 align-items-stretch casino-live__layout">
-              <Col xs={12} lg={6}>
+              <Col xs={12} lg={7}>
                 <div className="casino-live__content">
                   <h3 className="sportsbook-features__subtitle mb-4 my-lg-5">
-                    Live Casino
+                    {h2[2]?.content || "Live Casino"}
                   </h3>
                   <p className="casino-live__lead">
-                    Are your customers craving real-time casino interaction? Our
-                    live dealer solutions replicate the atmosphere of a real-life
-                    casino with professional dealers and social features.
+                    {p[5]?.content ||
+                      "Are your customers craving real-time casino interaction? Our live casino solutions provide an immersive experience."}
                   </p>
 
                   <div className="casino-live__features">
-                    {liveCasinoFeatures.map((item) => (
-                      <div className="casino-live-feature" key={item.title}>
+                    {liveCasinoFeatures.map((item, index) => (
+                      <div
+                        className="casino-live-feature"
+                        key={`live-casino-feature-${index}`}
+                      >
                         <span className="casino-live-feature__icon" />
                         <div>
                           <h4>{item.title}</h4>
@@ -148,7 +162,7 @@ export default function CasinoSolutions() {
                 </div>
               </Col>
 
-              <Col xs={12} lg={6}>
+              <Col xs={12} lg={5}>
                 <div className="casino-live__visual" aria-hidden="true" />
               </Col>
             </Row>
@@ -156,41 +170,27 @@ export default function CasinoSolutions() {
         </div>
       </section>
 
-      <section className="casino-peek-cta" aria-labelledby="casino-peek-cta-title">
-        <Container fluid className="px-0">
-          <Row className="align-items-stretch g-0">
-            <Col xs={12} lg={7} className="order-1 order-lg-0">
-              <div className="casino-peek-cta__media" data-reveal>
-                <img
-                  src={casinoPeek}
-                  alt="Casino games preview inside the PayPerHeadAgents platform"
-                  width="760"
-                  height="520"
-                />
-              </div>
-            </Col>
+      <section
+        className="casino-peek-cta"
+        aria-label="Explore our casino platform"
+        style={{ "--casino-peek-bg": `url(${casinoPeek})` }}
+      >
+        <Container>
+          <div className="casino-peek-cta__layout">
+            <Link
+              className="btn btn-outline-action casino-peek-cta__side-action casino-peek-cta__side-action--demo"
+              to="/demo"
+            >
+              Request Demo
+            </Link>
 
-            <Col xs={12} lg={5} className="order-0 order-lg-1">
-              <div className="casino-peek-cta__content">
-                <h2 id="casino-peek-cta-title" className="mt-3 mt-lg-0">
-                  1000+ Casino <span>Titles Now Available</span>
-                </h2>
-                <p className="text-secondary text-small">
-                  Offer a complete casino experience. Give your players access
-                  to a deep catalog of high-stakes games built for maximum
-                  engagement.
-                </p>
-                <div className="casino-peek-cta__actions">
-                  <Link className="btn btn-primary-action" to="/demo">
-                    Request Demo
-                  </Link>
-                  <Link className="btn btn-outline-action" to="/contact-us">
-                    Contact Us
-                  </Link>
-                </div>
-              </div>
-            </Col>
-          </Row>
+            <Link
+              className="btn btn-primary-action casino-peek-cta__side-action casino-peek-cta__side-action--contact"
+              to="/contact-us"
+            >
+              Contact Us
+            </Link>
+          </div>
         </Container>
       </section>
 

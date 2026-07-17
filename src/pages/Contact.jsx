@@ -2,7 +2,6 @@ import { createElement } from "react";
 import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import {
   MdChatBubbleOutline,
-  MdLocationOn,
   MdMailOutline,
   MdPhoneIphone,
 } from "react-icons/md";
@@ -11,59 +10,58 @@ import PageHelmet from "../components/common/PageHelmet.jsx";
 import SectionHeading from "../components/common/SectionHeading.jsx";
 import useCmsPage from "../hooks/useCmsPage.js";
 
-const contactOptions = [
-  {
-    title: "Live Chat",
-    icon: MdChatBubbleOutline,
-    text: "Get immediate assistance through our live chat feature available on our website. Simply click the chat icon to connect with a friendly support agent.",
-  },
-  {
-    title: "Email",
-    icon: MdMailOutline,
-    text: "For detailed inquiries, support requests, or to request additional information, feel free to send us an email at support@payperheadagents.com.",
-  },
-  {
-    title: "Phone",
-    icon: MdPhoneIphone,
-    text: "Speak directly with a member of our support team by calling our toll-free number: 1-888-774-2238.",
-  },
-];
-
 export default function Contact() {
-  const { helmet } = useCmsPage("ContactUs", {
+  const { getBlocks, getText, helmet, renderHtml } = useCmsPage("ContactUs", {
     defaultHelmet: {
-      title: "Contact | PPHA",
-      description: "Contact PPHA.",
+      title: "Contact | Pay Per Head Agents",
+      description: "Contact Pay Per Head Agents.",
     },
   });
+
+  const divs = getBlocks("div");
+  const h1 = getBlocks("h1");
+  const h2 = getBlocks("h2");
+  const h4 = getBlocks("h4");
+  const h5 = getBlocks("h5");
+  const p = getBlocks("p");
+
+  const contactOptions = [
+    { title: h5[0]?.content, icon: MdChatBubbleOutline, text: p[2]?.content },
+    { title: h5[1]?.content, icon: MdMailOutline, text: p[3]?.content },
+    { title: h5[2]?.content, icon: MdPhoneIphone, text: p[4]?.content },
+  ];
+
+  const formFields = [
+    { label: h4[0]?.content, type: "text", autoComplete: "name" },
+    { label: h4[1]?.content, type: "email", autoComplete: "email" },
+    { label: h4[2]?.content, type: "tel", autoComplete: "tel" },
+    { label: h4[3]?.content, type: "text" },
+  ];
 
   return (
     <div className="contact-page">
       <PageHelmet helmet={helmet} />
       <InternalHeader
-        eyebrow="Contact"
-        title="Get in Touch with Our Support Team"
-        text="Reach the people behind the platform for support, sales questions, and setup guidance."
+        eyebrow={getText(divs[0]?.content) || "Contact"}
+        title={getText(h1[0]?.content) || "Get in Touch with Our Support Team"}
+        text={getText(divs[1]?.content)}
       />
 
       <section>
         <Container>
           <div className="mt-5">
             <div className="contact-accent-line"></div>
-            <p className="contact-intro-text">
-              At{" "}
-              <strong>PayPerHeadAgents.com</strong>, we're here to support you every step of the way. Whether you
-              have questions about our services, need technical assistance, or
-              simply want to learn more about how we can help you succeed, our
-              dedicated support team is ready to assist you.
-            </p>
+            <p
+              className="contact-intro-text"
+              dangerouslySetInnerHTML={renderHtml(p[0]?.content)}
+            />
           </div>
 
           <div className="contact-info-panel">
             <SectionHeading
-              eyebrow="Support Channels"
-              title="Contact our support team."
-              text="We offer multiple ways for you to reach us, ensuring you get the help you need, when you need it."
+              title={h2[0]?.content}
+              text={p[1]?.content}
+              renderHtml={renderHtml}
             />
             <div className="contact-grid">
               {contactOptions.map(({ title, icon, text }) => (
@@ -73,9 +71,9 @@ export default function Contact() {
                       className: "contact-card__icon",
                       "aria-hidden": true,
                     })}
-                    <h3>{title}</h3>
+                    <h3 dangerouslySetInnerHTML={renderHtml(title)} />
                   </div>
-                  <p>{text}</p>
+                  <p dangerouslySetInnerHTML={renderHtml(text)} />
                 </article>
               ))}
             </div>
@@ -84,65 +82,43 @@ export default function Contact() {
           <Form className="contact-form-premium">
             <div className="contact-form__header">
               <SectionHeading
-                eyebrow="Send a Message"
-                title="Tell us what you need."
-                text="Share your question and our team will respond with the right next step, whether you need platform support, pricing details, or help getting started."
+                title={h2[1]?.content}
+                text={p[5]?.content}
+                renderHtml={renderHtml}
               />
             </div>
             <Row className="g-3 justify-content-center">
+              {formFields.map(({ label, ...controlProps }, index) => (
+                <Col md={12} lg={9} key={index}>
+                  <Form.Group>
+                    <Form.Label>{getText(label)}</Form.Label>
+                    <Form.Control
+                      {...controlProps}
+                      placeholder={getText(label)}
+                    />
+                  </Form.Group>
+                </Col>
+              ))}
               <Col md={12} lg={9}>
                 <Form.Group>
-                  <Form.Label>Name</Form.Label>
-                  <Form.Control type="text" placeholder="Your name" />
-                </Form.Group>
-              </Col>
-              <Col md={12} lg={9}>
-                <Form.Group>
-                  <Form.Label>Email</Form.Label>
-                  <Form.Control type="email" placeholder="you@example.com" />
-                </Form.Group>
-              </Col>
-              <Col md={12} lg={9}>
-                <Form.Group>
-                  <Form.Label>Phone</Form.Label>
-                  <Form.Control type="tel" placeholder="Your phone number" />
-                </Form.Group>
-              </Col>
-              <Col md={12} lg={9}>
-                <Form.Group>
-                  <Form.Label>Subject</Form.Label>
-                  <Form.Control type="text" placeholder="Subject" />
-                </Form.Group>
-              </Col>
-              <Col md={12} lg={9}>
-                <Form.Group>
-                  <Form.Label>Message</Form.Label>
+                  <Form.Label>{getText(h4[4]?.content)}</Form.Label>
                   <Form.Control
                     as="textarea"
-                    placeholder="How can we help?"
+                    placeholder={getText(h4[4]?.content)}
                     rows={5}
                   />
                 </Form.Group>
               </Col>
-              <Col xs={12}>
+              <Col xs={12} className="mb-5">
                 <Button
                   className="btn-primary-action contact-submit-btn"
                   type="button"
                 >
-                  Send Message
+                  {getText(h4[5]?.content) || "Submit"}
                 </Button>
               </Col>
             </Row>
           </Form>
-
-          <section className="contact-map-panel" aria-label="Office location map">
-            <div className="contact-map-panel__visual" aria-hidden="true">
-              <div className="contact-map-panel__pin">
-                <MdLocationOn />
-                <span>Costa Rica</span>
-              </div>
-            </div>
-          </section>
         </Container>
       </section>
     </div>

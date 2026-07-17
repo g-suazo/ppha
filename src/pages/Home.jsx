@@ -11,8 +11,8 @@ import useCmsPage from "../hooks/useCmsPage.js";
 export default function Home() {
   const cmsPage = useCmsPage("home", {
     defaultHelmet: {
-      title: "PPHA | Home",
-      description: "A clean React starter for the PPHA website.",
+      title: "Home | Pay per Head Agents",
+      description: "A clean React starter for the Pay per Head Agents website.",
     },
   });
   const { helmet, sliders, slidersLoading } = cmsPage;

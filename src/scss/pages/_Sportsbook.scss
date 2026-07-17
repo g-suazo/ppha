@@ -171,21 +171,23 @@
   aspect-ratio: 16 / 9;
   display: flex;
   justify-content: center;
+  margin-inline: auto;
+  max-width: 38rem;
   overflow: hidden;
   position: relative;
+  width: 100%;
 }
 
 .feature-showcase__image {
   display: block;
-  height: clamp(13rem, 28vw, 20rem);
-  max-width: min(100%, 34rem);
-  object-fit: contain;
-  position: relative;
-  transform: scale(.96);
-  transition:
-    filter .3s ease,
-    transform .3s ease;
-  width: min(100%, 34rem);
+  height: 100%;
+  inset: 0;
+  max-height: none;
+  max-width: none;
+  object-fit: cover;
+  position: absolute;
+  transition: filter .3s ease;
+  width: 100%;
   z-index: 1;
 
   &--interface {
@@ -194,41 +196,11 @@
 
   &--photo {
     border-radius: 8px;
-    object-fit: cover;
   }
 }
 
 .feature-showcase__item.is-open .feature-showcase__image {
   filter: brightness(1.04) drop-shadow(0 20px 24px rgba(40, 0, 2, .5));
-  transform: scale(1);
-}
-
-.feature-showcase__logos {
-  display: grid;
-  gap: .55rem;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  position: relative;
-  width: 100%;
-  z-index: 1;
-}
-
-.feature-showcase__logo {
-  align-items: center;
-  aspect-ratio: 1;
-  background: rgba(255, 255, 255, .96);
-  border-radius: 8px;
-  box-shadow: 0 8px 16px rgba(55, 0, 3, .22);
-  display: flex;
-  justify-content: center;
-  padding: .45rem;
-
-  img {
-    height: 100%;
-    max-height: 58px;
-    max-width: 100%;
-    object-fit: contain;
-    width: 100%;
-  }
 }
 
 @keyframes featurePanelIn {
@@ -677,20 +649,6 @@
 }
 
 
-.support-strip__kicker {
-  align-items: center;
-  display: inline-flex;
-  gap: 1rem;
-  text-align: left;
-
-  &::before {
-    background: $brand-red-bright;
-    content: "";
-    height: 2px;
-    width: 3rem;
-  }
-}
-
 .support-strip__lead {
   color: $text-primary;
   font-size: clamp(1.08rem, 2vw, 1.35rem);
@@ -1000,14 +958,6 @@
     aspect-ratio: 4 / 3;
   }
 
-  .feature-showcase__image {
-    height: clamp(11rem, 58vw, 17rem);
-  }
-
-  .feature-showcase__logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .tools-command-screen {
     min-height: auto;
   }
@@ -1092,10 +1042,6 @@
 
   .feature-showcase__meta {
     align-items: flex-start;
-  }
-
-  .feature-showcase__logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .support-strip__visual {

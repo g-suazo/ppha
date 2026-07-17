@@ -11,26 +11,11 @@ import {
   MdRemove,
 } from "react-icons/md";
 
-import mobileImg from "../../assets/perhead/mobile.png";
-import businessImg from "../../assets/perhead/business.png";
 import SectionHeading from "../common/SectionHeading.jsx";
-
-const pointDescriptions = {
-  "Focus on Player Acquisition":
-    "Attracting new players is crucial for the growth of your sportsbook. Utilize marketing strategies such as social media promotions, referral programs, and targeted advertising to expand your player base.",
-  "Customize Betting Options":
-    "Tailor your betting lines and options to cater to your players' preferences. Offering a variety of betting markets and competitive odds can enhance player satisfaction and retention.",
-  "Monitor Player Activity":
-    "Review player activity reports regularly to identify trends and adjust your strategies accordingly. Understanding your players' behavior can help you make data-driven decisions to optimize your operations.",
-  "Offer Incentives":
-    "Incentives such as bonuses, promotions, and loyalty programs can motivate players to stay active and engaged. Consider implementing these strategies to boost player retention and loyalty.",
-  "Stay Informed":
-    "Keep up with the latest trends and developments in the sports betting industry. Staying informed allows you to adapt to changes and stay ahead of the competition.",
-};
 
 const groups = [
   {
-    image: businessImg,
+    imageIndex: 7,
     title: (
       <>
         Player <span>Growth</span> Strategies
@@ -44,10 +29,10 @@ const groups = [
       { icon: <MdPersonAddAlt1 />, label: "Player Acquisition" },
       { icon: <MdPaid />, label: "Player Incentives" },
     ],
-    points: ["Focus on Player Acquisition", "Offer Incentives"],
+    points: [0, 3],
   },
   {
-    image: mobileImg,
+    imageIndex: 6,
     title: (
       <>
         Smarter <span>Sportsbook</span> Operations
@@ -62,15 +47,21 @@ const groups = [
       { icon: <MdUpdate />, label: "Stay Informed" },
       { icon: <MdDashboardCustomize />, label: "Custom Betting" },
     ],
-    points: [
-      "Monitor Player Activity",
-      "Stay Informed",
-      "Customize Betting Options",
-    ],
+    points: [2, 4, 1],
   },
 ];
 
-export default function TipsForSuccess() {
+export default function TipsForSuccess({ cms }) {
+  const h2 = cms?.getBlocks?.("h2") || [];
+  const h5 = cms?.getBlocks?.("h5") || [];
+  const p = cms?.getBlocks?.("p") || [];
+  const imgs = cms?.getBlocks?.("img") || [];
+
+  const tips = Array.from({ length: 5 }, (_, index) => ({
+    title: h5[index + 12]?.content || "",
+    description: p[index + 13]?.content || "",
+  }));
+
   const [openPoint, setOpenPoint] = useState(null);
 
   return (
@@ -78,7 +69,7 @@ export default function TipsForSuccess() {
       <Container className="py-lg-5">
         <SectionHeading
           eyebrow="Practical Strategies"
-          title="Tips for Success"
+          title={h2[3]?.content || ""}
           text="Explore proven ways to attract players, strengthen retention, and manage your sportsbook with confidence."
         />
 
@@ -87,7 +78,13 @@ export default function TipsForSuccess() {
             <Col xs={12} lg={5} key={group.intro}>
               <Card className="tips-feature-card border-0 h-100">
                 <div className="tips-img-area">
-                  <img src={group.image} alt="" className="tips-person-img" />
+                  {imgs[group.imageIndex]?.src && (
+                    <img
+                      src={imgs[group.imageIndex].src}
+                      alt={imgs[group.imageIndex].alt || ""}
+                      className="tips-person-img"
+                    />
+                  )}
 
                   {group.badges.map((badge, index) => (
                     <div
@@ -108,34 +105,45 @@ export default function TipsForSuccess() {
                   <Card.Text className="tips-intro">{group.intro}</Card.Text>
 
                   <ul className="tips-list list-unstyled mb-4 flex-grow-1">
-                    {group.points.map((point) => (
-                      <li key={point}>
-                        <button
-                          aria-controls={`tip-${point.replaceAll(" ", "-")}`}
-                          aria-expanded={openPoint === point}
-                          className="bg-transparent border-0 p-0 text-reset text-start w-100 d-flex align-items-center justify-content-between gap-3"
-                          onClick={() =>
-                            setOpenPoint(openPoint === point ? null : point)
-                          }
-                          type="button"
-                        >
-                          <span>{point}</span>
-                          <span
-                            aria-hidden="true"
-                            className="d-inline-flex flex-shrink-0 text-danger"
+                    {group.points.map((pointIndex) => {
+                      const point = tips[pointIndex];
+                      const pointId = `tip-${pointIndex}`;
+
+                      return (
+                        <li key={pointIndex}>
+                          <button
+                            aria-controls={pointId}
+                            aria-expanded={openPoint === pointIndex}
+                            className="bg-transparent border-0 p-0 text-reset text-start w-100 d-flex align-items-center justify-content-between gap-3"
+                            onClick={() =>
+                              setOpenPoint(
+                                openPoint === pointIndex ? null : pointIndex,
+                              )
+                            }
+                            type="button"
                           >
-                            {openPoint === point ? <MdRemove /> : <MdAdd />}
-                          </span>
-                        </button>
-                        <Collapse in={openPoint === point}>
-                          <div id={`tip-${point.replaceAll(" ", "-")}`}>
-                            <p className="mb-0 mt-3 text-secondary">
-                              {pointDescriptions[point]}
-                            </p>
-                          </div>
-                        </Collapse>
-                      </li>
-                    ))}
+                            <span>{point.title}</span>
+                            <span
+                              aria-hidden="true"
+                              className="d-inline-flex flex-shrink-0 text-danger"
+                            >
+                              {openPoint === pointIndex ? (
+                                <MdRemove />
+                              ) : (
+                                <MdAdd />
+                              )}
+                            </span>
+                          </button>
+                          <Collapse in={openPoint === pointIndex}>
+                            <div id={pointId}>
+                              <p className="mb-0 mt-3 text-secondary">
+                                {point.description}
+                              </p>
+                            </div>
+                          </Collapse>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <Button

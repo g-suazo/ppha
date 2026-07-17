@@ -277,23 +277,54 @@
 }
 
 .casino-peek-cta {
-  background:
-    linear-gradient(90deg, $bg-page-deep 0%, rgba($bg-page-deep, .94) 50%, $bg-page-deep 100%);
+  background: $bg-page-deep;
   overflow: hidden;
   position: relative;
 
   &::before {
-    background: $bg-page-deep;
+    animation: casino-peek-background-in 1.2s cubic-bezier(.16, .84, .2, 1) both;
+    background: var(--casino-peek-bg) center / cover no-repeat;
     content: "";
     inset: 0;
     pointer-events: none;
     position: absolute;
   }
 
+  &::after {
+    background:
+      linear-gradient(180deg, $bg-page-deep 0%, rgba($bg-page-deep, .18) 14%, rgba($bg-page-deep, .18) 82%, $bg-page-deep 100%),
+      linear-gradient(90deg, rgba($bg-page-deep, .82), transparent 30%, transparent 70%, rgba($bg-page-deep, .82));
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+
   .container,
   .container-fluid {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+  }
+}
+
+@keyframes casino-peek-background-in {
+  from {
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(1.035);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casino-peek-cta::before {
+    animation: none;
   }
 }
 
@@ -343,55 +374,25 @@
   }
 }
 
-.casino-peek-cta__media {
-  align-items: flex-end;
-  display: flex;
-  justify-content: flex-start;
+.casino-peek-cta__layout {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: repeat(2, minmax(10rem, 1fr));
   min-height: clamp(31rem, 48vw, 42rem);
-  overflow: hidden;
-  padding: clamp(1rem, 3vw, 2.25rem) 0 0;
-  position: relative;
-
-  &::after {
-    background:
-      linear-gradient(90deg, transparent 0%, transparent 46%, rgba($bg-page-deep, .7) 78%, $bg-page-deep 100%),
-      linear-gradient(180deg, $bg-page-deep 0%, transparent 18%, transparent 74%, $bg-page-deep 100%);
-    content: "";
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    z-index: 1;
-  }
-
-  img {
-    display: block;
-    height: 100%;
-    max-height: clamp(32rem, 56vw, 50rem);
-    max-width: none;
-    object-fit: contain;
-    object-position: bottom center;
-    opacity: 0;
-    position: relative;
-    transform-origin: bottom center;
-    transform: translateY(50%) scale(1.06);
-    transition:
-      opacity .65s ease,
-      transform 1.05s cubic-bezier(.16, .84, .2, 1);
-    width: min(112%, 67rem);
-  }
-
-  &.active img {
-    opacity: .54;
-    transform: translateY(6rem) scale(1.32);
-  }
+  padding: clamp(3rem, 7vw, 6rem) 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .casino-peek-cta__media img {
-    opacity: .54;
-    transform: none;
-    transition: none;
-  }
+.casino-peek-cta__side-action {
+  min-width: 11rem;
+}
+
+.casino-peek-cta__side-action--demo {
+  justify-self: start;
+}
+
+.casino-peek-cta__side-action--contact {
+  justify-self: end;
 }
 
 @media (max-width: 991.98px) {
@@ -434,9 +435,15 @@
   }
 
   .casino-peek-cta {
-    background:
-      linear-gradient(180deg, $bg-page-deep 0%, $bg-page-deep 54%, rgba($brand-red-dark, .82) 100%);
     text-align: center;
+
+    &::before {
+      background-position: center top;
+    }
+
+    &::after {
+      background: linear-gradient(180deg, $bg-page-deep 0%, rgba($bg-page-deep, .08) 13%, rgba($bg-page-deep, .3) 62%, $bg-page-deep 100%);
+    }
   }
 
   .casino-peek-cta__content {
@@ -453,21 +460,26 @@
     justify-content: center;
   }
 
-  .casino-peek-cta__media {
-    min-height: clamp(17rem, 60vw, 25rem);
-    padding-top: 0;
+  .casino-peek-cta__layout {
+    align-content: end;
+    gap: 1.25rem;
+    grid-template-areas: "demo contact";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(27rem, 72vw, 38rem);
+  }
 
-    &::after {
-      background:
-        linear-gradient(180deg, transparent 0%, rgba($bg-page-deep, .34) 48%, $bg-page-deep 100%),
-        linear-gradient(90deg, $bg-page-deep 0%, transparent 16%, transparent 84%, $bg-page-deep 100%);
-    }
+  .casino-peek-cta__side-action {
+    width: min(100%, 14rem);
+  }
 
-    img {
-      max-height: none;
-      opacity: .5;
-      width: min(118%, 48rem);
-    }
+  .casino-peek-cta__side-action--demo {
+    grid-area: demo;
+    justify-self: end;
+  }
+
+  .casino-peek-cta__side-action--contact {
+    grid-area: contact;
+    justify-self: start;
   }
 }
 
@@ -484,5 +496,17 @@
     .btn {
       width: 100%;
     }
+  }
+
+  .casino-peek-cta__layout {
+    grid-template-areas:
+      "demo"
+      "contact";
+    grid-template-columns: 1fr;
+  }
+
+  .casino-peek-cta__side-action--demo,
+  .casino-peek-cta__side-action--contact {
+    justify-self: center;
   }
 }
