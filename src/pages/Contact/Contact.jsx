@@ -39,9 +39,27 @@ export default function Contact() {
   const p = getBlocks("p");
 
   const contactOptions = [
-    { title: h5[0]?.content, icon: MdChatBubbleOutline, text: p[2]?.content },
-    { title: h5[1]?.content, icon: MdMailOutline, text: p[3]?.content },
-    { title: h5[2]?.content, icon: MdPhoneIphone, text: p[4]?.content },
+    {
+      title: h5[0]?.content,
+      icon: MdChatBubbleOutline,
+      text: p[2]?.content,
+      onClick: () => window.Tawk_API?.maximize?.(),
+      label: "Open live chat",
+    },
+    {
+      title: h5[1]?.content,
+      icon: MdMailOutline,
+      text: p[3]?.content,
+      href: "mailto:support@payperheadagents.com",
+      label: "Email support@payperheadagents.com",
+    },
+    {
+      title: h5[2]?.content,
+      icon: MdPhoneIphone,
+      text: p[4]?.content,
+      href: "tel:+18887742238",
+      label: "Call 1-888-774-2238",
+    },
   ];
 
   const formFields = [
@@ -102,8 +120,9 @@ export default function Contact() {
               renderHtml={renderHtml}
             />
             <div className="contact-grid">
-              {contactOptions.map(({ title, icon, text }) => (
-                <article className="contact-card" key={title}>
+              {contactOptions.map(({ title, icon, text, href, onClick, label }) => {
+                const content = (
+                  <>
                   <div className="contact-card__header">
                     {createElement(icon, {
                       className: "contact-card__icon",
@@ -112,8 +131,25 @@ export default function Contact() {
                     <h3 dangerouslySetInnerHTML={renderHtml(title)} />
                   </div>
                   <p dangerouslySetInnerHTML={renderHtml(text)} />
-                </article>
-              ))}
+                  </>
+                );
+
+                return href ? (
+                  <a aria-label={label} className="contact-card" href={href} key={title}>
+                    {content}
+                  </a>
+                ) : (
+                  <button
+                    aria-label={label}
+                    className="contact-card"
+                    key={title}
+                    onClick={onClick}
+                    type="button"
+                  >
+                    {content}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

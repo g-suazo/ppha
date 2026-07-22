@@ -61,7 +61,7 @@
   --bs-btn-hover-border-color: var(--color-brand-red-dark);
   align-items: center;
   border-radius: 8px;
-  bottom: 1.25rem;
+  bottom: calc(10rem + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 14px 28px rgba(23, 34, 36, 0.18);
   display: inline-flex;
   height: 46px;
@@ -70,8 +70,13 @@
   min-height: 46px;
   padding: 0;
   position: fixed;
-  right: 1.25rem;
+  right: max(2.0rem, env(safe-area-inset-right, 0px));
   text-transform: none;
   width: 46px;
   z-index: 20;
+
+  @media (max-width: 575.98px) {
+    bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
 }
