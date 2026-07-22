@@ -60,7 +60,7 @@ export default function OurProducts({ cms }) {
   }));
 
   return (
-    <section className="our-products-section reveal-animate">
+    <section className="our-products-section reveal-section reveal-animate">
       <Container>
         <SectionHeading
           eyebrow=""
@@ -69,7 +69,7 @@ export default function OurProducts({ cms }) {
           renderHtml={cms?.renderHtml}
         />
 
-        <Row className="g-3 g-lg-4 justify-content-center reveal-animate reveal-animate">
+        <Row className="g-3 g-lg-4 justify-content-center reveal-animate">
           {products.map((product) => (
             <Col xs={12} md={6} xl={4} key={product.title}>
               <article className="product-card h-100">

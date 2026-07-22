@@ -76,13 +76,21 @@ export function stripHtml(value = "") {
 }
 
 export function decodeHtmlEntities(value = "") {
-  const html = String(value);
+  let html = String(value);
 
   if (typeof document === "undefined") return html;
 
   const textarea = document.createElement("textarea");
-  textarea.innerHTML = html;
-  return textarea.value;
+
+  for (let pass = 0; pass < 3; pass += 1) {
+    textarea.innerHTML = html;
+    const decoded = textarea.value;
+
+    if (decoded === html) break;
+    html = decoded;
+  }
+
+  return html;
 }
 
 export function renderHtml(html) {
@@ -155,11 +163,13 @@ function getContentBlocks(value) {
     return value
       .filter((block) => block?.content || block?.src || block?.url)
       .map((block) => {
-        if (String(block?.type || "").toLowerCase() !== "img") return block;
+        const type = String(block?.type || "").toLowerCase();
+
+        if (!["img", "video", "audio", "source"].includes(type)) return block;
 
         return {
           ...block,
-          src: block.src || block.url || block.content || "",
+          src: getMediaSrc(block),
         };
       });
   }
@@ -169,6 +179,19 @@ function getContentBlocks(value) {
   }
 
   return [];
+}
+
+export function getMediaSrc(media, fallback = "") {
+  if (typeof media === "string") return media || fallback;
+
+  return (
+    media?.src ||
+    media?.url ||
+    media?.content ||
+    media?.data?.attributes?.url ||
+    media?.data?.url ||
+    fallback
+  );
 }
 
 export function getPageBlocks(page, lang = CMS_LANGUAGE) {
@@ -315,17 +338,20 @@ export async function fetchCmsPages(pageType) {
 export async function fetchSliders() {
   if (!import.meta.env.VITE_API_URL) return [];
 
-  const data = await getCachedResponseData("sliders", () =>
-    api.get("/sliders/", {
+  const data = await getCachedResponseData("image-slider:5", () =>
+    api.get("/image-slider/5", {
       params: {
         brand: CMS_BRAND_NAME,
         language: CMS_LANGUAGE,
-        order_by: "position",
       },
     }),
   );
 
-  return unwrapList(data);
+  if (Number(data?.id) !== 5 || String(data?.name || "").toLowerCase() !== "slider") {
+    return [];
+  }
+
+  return unwrapList(data?.slides);
 }
 
 export async function fetchTerms(type) {

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useContent } from "../context/content-context";
 import {
   getHelmetData,
+  getMediaSrc,
   getPageBlocks,
   getPageContent,
   getTranslation,
@@ -48,6 +49,7 @@ export default function useCmsPage(pageType, options = {}) {
     loading: isBootstrapping,
     error: bootstrapError,
     getBlocks,
+    getMediaSrc,
     getText: stripHtml,
     renderHtml,
     content,

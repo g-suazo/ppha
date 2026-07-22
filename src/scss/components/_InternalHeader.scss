@@ -6,12 +6,8 @@
 }
 
 .internal-header {
-  background-image: 
-    linear-gradient(
-      to bottom,
-      rgba(27, 24, 24, 0.3),
-      var(--internal-header-end, var(--color-bg-page-deep)) 92%
-    ),
+  background-image:
+    var(--internal-header-overlay),
     var(--internal-header-bg);
   background-position: center;
   background-repeat: no-repeat;
@@ -34,7 +30,7 @@
   }
 
   &__eyebrow {
-    color: $brand-red-bright;
+    color: var(--color-brand-red-bright);
     display: block;
     font-size: 0.7rem;
     font-weight: 800;
@@ -44,6 +40,7 @@
   }
 
   h1 {
+    color: var(--color-text-primary);
     font-size: clamp(2rem, 12vw, 3rem);
     font-weight: 900;
     letter-spacing: 0;
@@ -51,6 +48,7 @@
     margin: 0;
     max-width: min(100%, 760px);
     overflow-wrap: anywhere;
+    text-shadow: var(--internal-header-title-shadow);
   }
 
   p {

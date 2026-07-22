@@ -31,7 +31,7 @@ const fallbackSlides = [
       { icon: FaCog, label: "Build Mode" },
     ],
     cta: "Start Building Props",
-    to: "/sign",
+    to: "/get-started",
   },
   {
     id: "casino-catalog",
@@ -46,7 +46,7 @@ const fallbackSlides = [
     subtitle: "Offer A Complete Casino Experience",
     description: "Give players access to a deep catalog of casino games built to keep engagement high.",
     cta: "Check Our Casino Catalog Now",
-    to: "/sign",
+    to: "/get-started",
   },
   {
     id: "sportsbook",
@@ -62,7 +62,7 @@ const fallbackSlides = [
     subtitle: "Get Started with Our Top-Tier Pay Per Head Services",
     description: "Grow your business effortlessly with expert support and avanced tools. Partner with us today and unlock the full potential of your operations",
     cta: "Get Started Now",
-    to: "/sign",
+    to: "/get-started",
   },
   {
     id: "mobile-sportsbook",
@@ -77,7 +77,7 @@ const fallbackSlides = [
     subtitle: "Empower Your Customers to Bet On-the-Go",
     description: "Our mobile-optimized platform allows your clients to place bets anytime, anywhere. Increase engagement and revenue with our secure, user-friendly mobile betting solutions",
     cta: "Sign Up Today!",
-    to: "/sign",
+    to: "/get-started",
   },
 ];
 
@@ -89,47 +89,50 @@ function getImageUrl(image) {
 }
 
 function normalizeLink(link) {
-  if (!link) return "/sign";
+  if (!link) return "/get-started";
   if (/^https?:\/\//i.test(link)) return link;
   return link.startsWith("/") ? link : `/${link}`;
 }
 
 function normalizeSlides(items = []) {
   return items
-    .filter((item) => item?.is_enabled && item?.status === "active")
+    .filter((item) => item?.is_enabled && (!item?.status || item.status === "active"))
     .sort((a, b) => Number(a.position || 0) - Number(b.position || 0))
     .map((item, index) => {
-      const position = Number(item.position) || index + 1;
-      const fallback = fallbackSlides[position - 1] || fallbackSlides[0];
-      const lines = String(item.description || "")
+      const fallback = fallbackSlides[index] || fallbackSlides[0];
+      const translation =
+        item.translations?.find((entry) => entry?.language === "en") ||
+        item.translations?.[0] ||
+        {};
+      const lines = String(translation.description || translation.html || "")
         .split(/\r?\n/)
         .map((line) => line.trim())
         .filter(Boolean);
-      const isPropBuilder = position === 1;
+      const isPropBuilder = index === 0;
 
       return {
         ...fallback,
         id: String(item.id || fallback.id),
-        background: getImageUrl(item.imageBackground) || fallback.background,
+        background: getImageUrl(item.image_background) || fallback.background,
         mobileBackground:
-          getImageUrl(item.imageBackground) || fallback.mobileBackground,
+          getImageUrl(item.image_background) || fallback.mobileBackground,
         foreground: getImageUrl(item.image) || fallback.foreground,
         mobileForeground: getImageUrl(item.image) || fallback.mobileForeground,
-        alt: item.imageAltText || fallback.alt,
+        alt: translation.alt_text || fallback.alt,
         eyebrow: lines[0] || fallback.eyebrow,
-        title: lines[1] || item.name || fallback.title,
+        title: lines[1] || fallback.title,
         highlight: isPropBuilder ? lines[2] || fallback.highlight : "",
-        subtitle: isPropBuilder ? "" : lines[2] || fallback.subtitle,
+        subtitle: isPropBuilder ? "" : translation.text1 || fallback.subtitle,
         description: isPropBuilder
           ? ""
-          : lines.slice(3).join(" ") || fallback.description,
+          : translation.text2 || fallback.description,
         features: isPropBuilder
           ? (fallback.features || []).map((feature, featureIndex) => ({
               ...feature,
-              label: lines[featureIndex + 3] || feature.label,
+              label: translation[`text${featureIndex + 1}`] || feature.label,
             }))
           : undefined,
-        cta: item.linkText || fallback.cta,
+        cta: translation.text_link || fallback.cta,
         to: normalizeLink(item.link),
       };
     });

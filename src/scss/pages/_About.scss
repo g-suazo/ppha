@@ -31,7 +31,7 @@
     transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 
     &:hover {
-      border-color: rgba($brand-red, 0.3);
+      border-color: color-mix(in srgb, var(--color-brand-red) 30%, transparent);
       background: rgba(255, 255, 255, 0.04);
     }
   }
@@ -40,46 +40,6 @@
   .story-asymmetric {
     margin-bottom: clamp(3rem, 6vw, 5rem);
     margin-top: clamp(3rem, 6vw, 5rem);
-
-    .asymmetric-grid {
-      display: flex;
-      flex-direction: column;
-      margin-top: 2rem;
-    }
-
-    .story-block {
-      margin-bottom: 2rem;
-    }
-
-    .offset-block {
-      @media (min-width: 992px) {
-        margin-left: 0;
-        background-color: rgba(255, 255, 255, 0.04);
-      }
-    }
-
-    .story-stats {
-      .stat-card {
-        border-left: 2px solid var(--color-brand-red);
-        padding-left: 1.5rem;
-
-        .stat-value {
-          font-size: 2.5rem;
-          font-weight: 900;
-          line-height: 1;
-          margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-          font-size: 0.7rem;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--color-text-secondary);
-        }
-      }
-    }
-
   }
 
   // Standards Grid
@@ -100,7 +60,7 @@
     .box-icon-container {
       width: 60px;
       height: 60px;
-      background-color: rgba($brand-red, 0.1);
+      background-color: color-mix(in srgb, var(--color-brand-red) 10%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -139,7 +99,7 @@
         left: -12px;
         right: -12px;
         bottom: -12px;
-        border: 2px solid rgba($brand-red, 0.15);
+        border: 2px solid color-mix(in srgb, var(--color-brand-red) 15%, transparent);
         border-radius: 50%;
         z-index: 1;
         transition: transform 0.5s ease, border-color 0.5s ease;
@@ -167,7 +127,7 @@
 
     &:hover {
       border-color: var(--color-brand-red);
-      box-shadow: 0 0 40px rgba($brand-red, 0.1);
+      box-shadow: 0 0 40px color-mix(in srgb, var(--color-brand-red) 10%, transparent);
       transform: translateY(-5px);
     }
 
@@ -180,7 +140,7 @@
       justify-content: center;
       border-radius: 10px;
       margin-bottom: 2rem;
-      box-shadow: 0 12px 24px rgba($brand-red, 0.3);
+      box-shadow: 0 12px 24px color-mix(in srgb, var(--color-brand-red) 30%, transparent);
 
       .partner-icon {
         color: white;
@@ -216,4 +176,25 @@
 
 .bg-surface-alt {
   background-color: rgba(255, 255, 255, 0.015);
+}
+
+.about-page-modern {
+  background: var(--color-bg-page);
+
+  .glass-box,
+  .partner-box {
+    background: var(--color-surface-card);
+    border-color: var(--color-border-subtle);
+  }
+
+  .standard-box:hover,
+  .partner-box:hover {
+    background: var(--color-surface-raised);
+    box-shadow: 0 1rem 2.5rem var(--shadow-dark);
+  }
+
+  .ready-cta-modern {
+    background: var(--color-surface-card) !important;
+    box-shadow: 0 1.5rem 3.5rem var(--shadow-dark) !important;
+  }
 }

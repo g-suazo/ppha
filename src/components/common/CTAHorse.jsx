@@ -8,7 +8,7 @@ export default function CTAHorse({
   title,
   text,
   buttonText,
-  buttonTo = "/sign",
+  buttonTo = "/get-started",
   imageAlt,
 }) {
   const mediaRef = useInViewOnce();
@@ -23,7 +23,7 @@ export default function CTAHorse({
   const resolvedButtonText = buttonText ?? h5[0]?.content ?? "Get Started";
 
   return (
-    <section className="cta-casino">
+    <section className="cta-casino reveal-section reveal-animate">
       <Container>
         <Row className="align-items-center justify-content-center g-4">
           <Col xs={12} lg={5}>

@@ -86,11 +86,11 @@ export default function HowItWorksSteps({ cms }) {
   return (
     <section
       ref={sectionRef}
-      className="how-it-works"
+      className="how-it-works reveal-section"
       style={{ "--how-it-works-scroll-height": `${100 + (stepCount - 1) * 65}svh` }}
     >
       <div className="how-it-works__sticky py-5">
-        <Container>
+        <Container className="reveal-animate">
         <SectionHeading
           eyebrow={divs[3]?.content || "Simple Setup"}
           title={h2[1]?.content || "How It Works"}

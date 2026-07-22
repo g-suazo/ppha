@@ -1,8 +1,8 @@
 import { Button, Form } from "react-bootstrap";
 import { FaArrowLeft, FaCheck } from "react-icons/fa";
-import { Link } from "react-router-dom";
 
 export default function StepFinish({
+  cms,
   errors,
   formData,
   onBack,
@@ -10,12 +10,13 @@ export default function StepFinish({
   onSubmit,
   submitting,
 }) {
+  const buttons = cms?.getBlocks?.("button") || [];
+  const labels = cms?.getBlocks?.("label") || [];
+  const getText = cms?.getText || ((value = "") => String(value));
+  const renderHtml = cms?.renderHtml || ((html) => ({ __html: html || "" }));
+
   return (
     <Form noValidate onSubmit={onSubmit}>
-      <div className="signup-step__intro">
-        <h3>Review and finish</h3>
-        <p>Accept the policies below to send your signup request.</p>
-      </div>
       <div className="signup-consent-list">
         <Form.Check className="signup-consent" id="signup-terms">
           <Form.Check.Input
@@ -26,9 +27,12 @@ export default function StepFinish({
             required
             type="checkbox"
           />
-          <Form.Check.Label>
-            I have read and agreed to the <Link to="/terms-use">Terms and Conditions</Link>.
-          </Form.Check.Label>
+          <Form.Check.Label
+            dangerouslySetInnerHTML={renderHtml(
+              labels[6]?.content ||
+                'I have read and agreed to the <a href="/terms-use">Terms and Conditions</a>.',
+            )}
+          />
           <Form.Control.Feedback type="invalid">
             {errors.termsAccepted}
           </Form.Control.Feedback>
@@ -42,9 +46,12 @@ export default function StepFinish({
             required
             type="checkbox"
           />
-          <Form.Check.Label>
-            I accept and agree with the <Link to="/privacy-policy">Privacy Policy</Link>.
-          </Form.Check.Label>
+          <Form.Check.Label
+            dangerouslySetInnerHTML={renderHtml(
+              labels[7]?.content ||
+                'I accept and agree with the <a href="/privacy-policy">Privacy Policy</a>.',
+            )}
+          />
           <Form.Control.Feedback type="invalid">
             {errors.privacyAccepted}
           </Form.Control.Feedback>
@@ -53,11 +60,13 @@ export default function StepFinish({
       <div className="signup-step__buttons">
         <Button className="signup-back-button" onClick={onBack} type="button" variant="light">
           <FaArrowLeft aria-hidden="true" />
-          Back
+          {getText(buttons[5]?.content) || "Back"}
         </Button>
         <Button className="btn-primary-action" disabled={submitting} type="submit">
           <FaCheck aria-hidden="true" />
-          {submitting ? "Sending..." : "Submit"}
+          {submitting
+            ? getText(buttons[7]?.content) || "Sending..."
+            : getText(buttons[6]?.content) || "Review information"}
         </Button>
       </div>
     </Form>

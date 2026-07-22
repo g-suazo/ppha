@@ -92,7 +92,7 @@ export default function OurSoftware({ cms }) {
   const activeFeature = softwareFeatures[activeIndex];
 
   return (
-    <section className="our-software-section reveal-animate">
+    <section className="our-software-section reveal-section reveal-animate">
       <SectionHeading
         eyebrow=""
         title={h2[1]?.content || "Our Software"}

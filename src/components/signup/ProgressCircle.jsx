@@ -1,4 +1,4 @@
-export default function ProgressCircle({ percentage }) {
+export default function ProgressCircle({ completeLabel = "Complete", percentage }) {
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percentage / 100) * circumference;
@@ -18,7 +18,7 @@ export default function ProgressCircle({ percentage }) {
       </svg>
       <div className="signup-progress-circle__label">
         <strong>{percentage}%</strong>
-        <span>Complete</span>
+        <span>{completeLabel}</span>
       </div>
     </div>
   );

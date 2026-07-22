@@ -1,7 +1,7 @@
 @use "../theme/tokens" as *;
 
 .racetracks-section {
-  color: $text-primary;
+  color: var(--color-text-primary);
 
   h2,
   h3 {
@@ -11,7 +11,7 @@
 
 .horse-panel-wrap {
   background:
-    linear-gradient(360deg, rgba($bg-page-deep, .99) 0%, rgba($bg-page-deep, .99) 42%, rgba($bg-page, .48) 100%),
+    linear-gradient(360deg, color-mix(in srgb, var(--color-bg-page-deep) 99%, transparent) 0%, color-mix(in srgb, var(--color-bg-page-deep) 99%, transparent) 42%, color-mix(in srgb, var(--color-bg-page) 48%, transparent) 100%),
     var(--tools-panel-bg) center 8% / cover no-repeat;
   background-attachment: scroll, fixed;
   overflow: hidden;
@@ -20,8 +20,8 @@
 
   &::before {
     background:
-      radial-gradient(circle, rgba($brand-red-bright, .12) 1px, transparent 1.5px),
-      linear-gradient(120deg, transparent 30%, rgba($brand-red-bright, .05), transparent 67%);
+      radial-gradient(circle, color-mix(in srgb, var(--color-brand-red-bright) 12%, transparent) 1px, transparent 1.5px),
+      linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--color-brand-red-bright) 5%, transparent), transparent 67%);
     background-size: 30px 30px, auto;
     content: "";
     inset: 0;
@@ -34,14 +34,14 @@
     background:
       linear-gradient(
         180deg,
-        $bg-page-deep 0%,
-        rgba($bg-page-deep, .72) 5%,
+        var(--color-bg-page-deep) 0%,
+        color-mix(in srgb, var(--color-bg-page-deep) 72%, transparent) 5%,
         transparent 22%,
         transparent 78%,
-        rgba($bg-page-deep, .72) 95%,
-        $bg-page-deep 100%
+        color-mix(in srgb, var(--color-bg-page-deep) 72%, transparent) 95%,
+        var(--color-bg-page-deep) 100%
       ),
-      radial-gradient(circle at 65% 45%, transparent 12%, rgba($bg-page-deep, .3) 92%);
+      radial-gradient(circle at 65% 45%, transparent 12%, color-mix(in srgb, var(--color-bg-page-deep) 30%, transparent) 92%);
     content: "";
     inset: 0;
     pointer-events: none;
@@ -67,10 +67,10 @@
 }
 
 .special-races__heading-label {
-  background: $brand-red;
+  background: var(--color-brand-red);
   border: 1px solid transparent;
-  box-shadow: 0 12px 30px rgba($brand-red-dark, .28);
-  color: $text-on-red;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-brand-red-dark) 28%, transparent);
+  color: var(--color-text-on-red);
   display: inline-block;
   font-size: .9rem;
   font-weight: 800;
@@ -101,12 +101,12 @@
 
   &::before {
     left: 0;
-    background: $bg-page;
+    background: var(--color-bg-page);
   }
 
   &::after {
     right: 0;
-    background: $bg-page;
+    background: var(--color-bg-page);
   }
 }
 
@@ -139,7 +139,7 @@
 
   span {
     display: block;
-    color: $brand-red-bright;
+    color: var(--color-brand-red-bright);
     font-size: .68rem;
     font-weight: 900;
     letter-spacing: .16em;
@@ -148,7 +148,7 @@
 
   h4 {
     margin: .18rem 0 0;
-    color: $text-primary;
+    color: var(--color-text-primary);
     font-size: clamp(1rem, 1.4vw, 1.22rem);
     font-weight: 900;
     line-height: 1.15;
@@ -162,25 +162,25 @@
   z-index: 1;
 
   .nav-link {
-    border: 1px solid $border-subtle;
+    border: 1px solid var(--color-border-subtle);
     border-radius: 0;
-    color: $text-secondary;
-    background: rgba($surface-card, .86);
+    color: var(--color-text-secondary);
+    background: color-mix(in srgb, var(--color-surface-card) 86%, transparent);
     font-weight: 800;
     padding: .85rem 1rem;
     text-transform: uppercase;
     transform: skewX(-7deg);
 
     &:hover {
-      color: $text-primary;
-      border-color: rgba($brand-red-bright, .45);
+      color: var(--color-text-primary);
+      border-color: color-mix(in srgb, var(--color-brand-red-bright) 45%, transparent);
     }
 
     &.active {
-      color: $text-on-red;
+      color: var(--color-text-on-red);
       border-color: transparent;
-      background: $brand-red;
-      box-shadow: 0 12px 30px rgba($brand-red-dark, .28);
+      background: var(--color-brand-red);
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--color-brand-red-dark) 28%, transparent);
     }
   }
 }
@@ -192,9 +192,9 @@
   overflow: hidden;
   padding: 0;
   border-radius: 8px;
-/*  background: rgba($surface-card, .72);
-  border: 1px solid $border-subtle;
-  box-shadow: 0 24px 60px $shadow-dark;*/
+/*  background: color-mix(in srgb, var(--color-surface-card) 72%, transparent);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 24px 60px var(--shadow-dark);*/
 }
 
 .track-chip {
@@ -203,21 +203,21 @@
   gap: .8rem;
   min-height: 68px;
   padding: .85rem 1rem;
-  border-left: 3px solid rgba($brand-red-bright, .34);
-  background: rgba($surface-card, .82);
-  color: $text-primary;
+  border-left: 3px solid color-mix(in srgb, var(--color-brand-red-bright) 34%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 82%, transparent);
+  color: var(--color-text-primary);
   font-weight: 700;
   transition: transform .2s ease, color .2s ease, background-color .2s ease, border-color .2s ease;
 
   &:nth-child(even) {
-    background: rgba($surface-raised, .62);
+    background: color-mix(in srgb, var(--color-surface-raised) 62%, transparent);
   }
 
   &:hover {
     transform: translateX(4px);
-    color: $text-primary;
-    border-left-color: $brand-red-bright;
-    background-color: rgba($surface-raised, .85);
+    color: var(--color-text-primary);
+    border-left-color: var(--color-brand-red-bright);
+    background-color: color-mix(in srgb, var(--color-surface-raised) 85%, transparent);
   }
 }
 
@@ -229,7 +229,7 @@
   place-items: center;
   border: none;
   border-radius: 50%;
-  color: $brand-red-bright;
+  color: var(--color-brand-red-bright);
   font-size: .95rem;
 }
 
@@ -249,15 +249,15 @@
     width: 48px;
     height: 48px;
     place-items: center;
-    border: 1px solid $border-subtle;
+    border: 1px solid var(--color-border-subtle);
     border-radius: 50%;
-    color: $text-primary;
+    color: var(--color-text-primary);
     background: transparent;
     transition: border-color .2s ease, color .2s ease, transform .2s ease;
 
     &:hover {
-      color: $brand-red-bright;
-      border-color: rgba($brand-red-bright, .6);
+      color: var(--color-brand-red-bright);
+      border-color: color-mix(in srgb, var(--color-brand-red-bright) 60%, transparent);
       transform: translateY(-2px);
     }
   }
@@ -274,9 +274,9 @@
   position: relative;
   overflow: hidden;
   min-height: 450px;
-  border: 1px solid $border-subtle;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  background: $surface-card;
+  background: var(--color-surface-card);
 
   video {
     display: block;
@@ -291,7 +291,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba($bg-page-deep, .34);
+    background: color-mix(in srgb, var(--color-bg-page-deep) 34%, transparent);
     pointer-events: none;
   }
 }
@@ -301,30 +301,19 @@
   inset: auto 0 0;
   z-index: 1;
   padding: clamp(1.4rem, 3vw, 2.2rem);
-  background: linear-gradient(180deg, transparent, rgba($bg-page-deep, .92));
-
-  span {
-    display: block;
-    margin-bottom: .45rem;
-    color: $brand-red-bright;
-    font-size: .72rem;
-    font-weight: 900;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-bg-page-deep) 92%, transparent));
 
   h3 {
     margin: 0 0 .65rem;
-    color: $text-primary;
+    color: var(--color-text-primary);
     font-size: clamp(1.7rem, 3vw, 2.6rem);
     font-weight: 900;
-    text-transform: uppercase;
   }
 
   p {
     max-width: 560px;
     margin: 0;
-    color: rgba($text-primary, .78);
+    color: color-mix(in srgb, var(--color-text-primary) 78%, transparent);
     font-size: clamp(1rem, 1.25vw, 1.1rem);
   }
 }
@@ -340,30 +329,33 @@
 }
 
 .betting-option-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   position: relative;
   flex: 0 0 min(320px, 72vw);
   min-height: 450px;
   padding: clamp(1.4rem, 2.5vw, 2rem);
   border-top: 3px solid transparent;
-  background: rgba($surface-card, .86);
-  color: $text-primary;
+  background: color-mix(in srgb, var(--color-surface-card) 86%, transparent);
+  color: var(--color-text-primary);
   transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
 
   &.is-active {
-    border-top-color: $brand-red-bright;
-    background: rgba($surface-raised, .92);
+    border-top-color: var(--color-brand-red-bright);
+    background: color-mix(in srgb, var(--color-surface-raised) 92%, transparent);
     transform: translateY(-4px);
   }
 
   h3 {
-    margin: 2.5rem 0 1.4rem;
+    margin: .8rem 0 .65rem;
     font-size: clamp(1.45rem, 2vw, 1.8rem);
     font-weight: 900;
   }
 
   p {
     margin: 0;
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -373,7 +365,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  color: $brand-red-bright;
+  color: var(--color-brand-red-bright);
   font-size: 1rem;
 }
 
@@ -413,7 +405,7 @@
     width: 460px;
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 24px 38px $shadow-dark);
+    filter: drop-shadow(0 24px 38px var(--shadow-dark));
     transform-origin: 58% 72%;
     transition: transform .38s ease, filter .38s ease;
   }
@@ -429,11 +421,11 @@
   align-items: center;
   min-height: 36px;
   padding: .55rem .8rem;
-  border: 1px solid rgba($brand-red-bright, .42);
+  border: 1px solid color-mix(in srgb, var(--color-brand-red-bright) 42%, transparent);
   border-radius: 8px;
-  color: $text-primary;
-  background: rgba($surface-card, .92);
-  box-shadow: 0 16px 34px $shadow-dark;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-surface-card) 92%, transparent);
+  box-shadow: 0 16px 34px var(--shadow-dark);
   font-size: .76rem;
   font-weight: 900;
   letter-spacing: .08em;
@@ -446,8 +438,8 @@
     height: 7px;
     margin-right: .5rem;
     border-radius: 50%;
-    background: $brand-red-bright;
-    box-shadow: 0 0 0 5px rgba($brand-red-bright, .12);
+    background: var(--color-brand-red-bright);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand-red-bright) 12%, transparent);
   }
 }
 
@@ -587,4 +579,72 @@
   .mobile-horse-showcase__pop--4 {
     right: 0;
   }
+}
+
+// Theme-neutral horse racing surfaces.
+.horse-panel-wrap {
+  background:
+    linear-gradient(var(--theme-photo-overlay-soft), var(--theme-photo-overlay-strong)),
+    var(--tools-panel-bg) center 8% / cover no-repeat;
+  background-attachment: scroll, fixed;
+
+  &::after {
+    background: linear-gradient(180deg, var(--color-bg-page), transparent 18%, transparent 82%, var(--color-bg-page));
+  }
+}
+
+.race-ribbon::before,
+.race-ribbon::after { background: var(--color-bg-page); }
+.race-ribbon__item h4 { color: var(--color-text-primary); }
+
+.racetrack-tabs {
+  background: transparent;
+  color: var(--color-text-primary);
+
+  .nav-link,
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    background: var(--color-surface-card);
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-primary);
+  }
+
+  .nav-link.active {
+    background: var(--color-brand-red);
+    border-color: var(--color-brand-red);
+    color: var(--color-text-on-red);
+  }
+}
+
+.track-directory,
+.betting-options-carousel { color: var(--color-text-primary); }
+
+.track-chip {
+  background-color: var(--color-surface-card);
+  border-color: var(--color-border-subtle);
+  box-shadow: 0 1.1rem 2.8rem var(--shadow-dark);
+  color: var(--color-text-secondary);
+}
+
+.betting-options-section__controls button { color: var(--color-text-primary); }
+
+.betting-option-card,
+.betting-option-card.is-active {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid transparent;
+  box-shadow: none;
+  color: var(--color-text-primary);
+}
+
+.betting-option-card.is-active {
+  background: var(--color-surface-raised);
+  border-top-color: var(--color-brand-red-bright);
+}
+
+.betting-option-card h3 { color: var(--color-text-primary); }
+.betting-option-card p { color: var(--color-text-secondary); }
+
+@media (max-width: 991.98px) {
+  .horse-panel-wrap { background-attachment: scroll; }
 }

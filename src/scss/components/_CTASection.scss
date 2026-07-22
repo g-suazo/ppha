@@ -41,6 +41,18 @@
     padding: 1rem 0 clamp(2rem, 4vw, 3rem);
   }
 
+  // This CTA always sits on the brand-red surface, independent of page theme.
+  &__button.btn-outline-action {
+    --bs-btn-border-color: color-mix(in srgb, var(--color-text-on-red) 72%, transparent);
+    --bs-btn-color: var(--color-text-on-red);
+    --bs-btn-hover-bg: var(--color-text-on-red);
+    --bs-btn-hover-border-color: var(--color-text-on-red);
+    --bs-btn-hover-color: var(--color-brand-red-dark);
+    --bs-btn-active-bg: var(--color-text-on-red);
+    --bs-btn-active-border-color: var(--color-text-on-red);
+    --bs-btn-active-color: var(--color-brand-red-dark);
+  }
+
   h2 {
     color: var(--color-text-on-red);
     font-size: clamp(2rem, 4vw, 2.75rem);
@@ -119,8 +131,8 @@
   &::before {
     background: linear-gradient(
       145deg,
-      rgba(51, 53, 66, 0.62),
-      rgba(26, 31, 34, 0.18) 58%,
+      rgba(51, 53, 66, 0.02),
+      rgba(26, 31, 34, 0.08) 58%,
       rgba(33, 37, 41, 0)
     );
     border-radius: 0 0 52% 48% / 0 0 18% 22%;

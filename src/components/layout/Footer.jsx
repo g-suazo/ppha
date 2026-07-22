@@ -18,7 +18,7 @@ export default function Footer() {
   const exploreLinks = [
     { label: p[0]?.content ?? "About Us", to: "/about-us" },
     { label: p[1]?.content ?? "Contact Us", to: "/contact-us" },
-    { label: p[2]?.content ?? "Get Started", to: "/sign" },
+    { label: p[2]?.content ?? "Get Started", to: "/get-started" },
     { label: p[3]?.content ?? "Demo", to: "/demo" },
   ];
 
@@ -43,13 +43,15 @@ export default function Footer() {
           <Link to="/" className="footer__brand">
             <img src={getImageSrc(imgs[0], logo)} alt="PayPerHead Agents Logo" width="210" />
           </Link>
-          <Link
-            to="/sign"
-            className="btn btn-primary-action d-inline-flex align-items-center justify-content-center gap-2 flex-shrink-0 align-self-stretch align-self-md-center"
-          >
-            <span>{divs[0]?.content ?? "Get Started"}</span>
-            <FaArrowRight aria-hidden="true" />
-          </Link>
+          <div className="footer__actions d-flex flex-column flex-sm-row gap-2 align-self-stretch align-self-md-center">
+            <Link
+              to="/get-started"
+              className="btn btn-primary-action d-inline-flex align-items-center justify-content-center gap-2 flex-shrink-0"
+            >
+              <span>{divs[0]?.content ?? "Get Started"}</span>
+              <FaArrowRight aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <Row className="g-4 align-items-stretch text-center text-md-start">

@@ -1,11 +1,14 @@
 .navbar-custom {
-  background: transparent;
+  background: var(--navbar-bg);
+  backdrop-filter: var(--navbar-backdrop);
+  border-bottom: 1px solid var(--navbar-border);
+  box-shadow: var(--navbar-shadow);
   padding: 1rem 0;
   transition: all 0.3s ease;
 
   &.scrolled {
-    background: rgba(31, 36, 39, 0.96);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    background: var(--navbar-bg-scrolled);
+    box-shadow: var(--navbar-shadow-scrolled);
     padding: 0.7rem 0;
   }
 
@@ -14,12 +17,12 @@
   }
 
   .nav-link {
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--navbar-link);
     font-size: 1rem;
     font-weight: 700;
 
     &:hover {
-      color: #ffffff;
+      color: var(--navbar-link-hover);
     }
 
     &.active,
@@ -54,10 +57,24 @@
   }
 }
 
+.navbar-custom .btn-outline-action {
+  --bs-btn-border-color: var(--navbar-outline-border);
+}
+
 .navbar-custom .navbar-cta {
   margin-left: clamp(0.85rem, 2vw, 1.5rem);
   min-height: 2.75rem;
   padding: 0.72rem 1rem;
+}
+
+.navbar-custom .navbar-theme-toggle {
+  align-items: center;
+  border-color: var(--navbar-outline-border);
+  justify-content: center;
+  margin-left: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.72rem;
+  width: 2.75rem;
 }
 
 .navbar-logo {
@@ -76,6 +93,7 @@
     display: block;
     height: auto;
     width: clamp(150px, 14vw, 220px);
+    filter: var(--navbar-logo-filter);
   }
 
   &__mark {
@@ -102,10 +120,10 @@
 }
 
 .navbar-mobile-toggle {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--navbar-toggle-border);
 
   .navbar-toggler-icon {
-    filter: invert(1);
+    filter: var(--navbar-toggle-filter);
   }
 }
 
@@ -118,7 +136,7 @@
 
 @media (max-width: 991.98px) {
   .navbar-custom {
-    background: rgba(31, 36, 39, 0.96);
+    background: var(--navbar-bg-scrolled);
     padding: 1rem 0;
 
     &.scrolled {
@@ -155,17 +173,17 @@
 
 .offcanvas-custom {
   --bs-offcanvas-width: min(84vw, 340px);
-  background: var(--color-bg-page-deep);
-  color: #ffffff;
+  background: var(--offcanvas-bg);
+  color: var(--color-text-primary);
 
   .btn-close {
-    filter: invert(1);
+    filter: var(--offcanvas-close-filter);
   }
 
   .nav-link {
     align-items: center;
     border-radius: 8px;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--offcanvas-link);
     display: flex;
     font-weight: 800;
     gap: 0.75rem;
@@ -173,8 +191,8 @@
 
     &:hover,
     &.active {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      background: var(--offcanvas-link-hover-bg);
+      color: var(--color-text-primary);
     }
   }
 
@@ -237,7 +255,7 @@
 
     &:hover,
     &.active {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--offcanvas-link-hover-bg);
       color: var(--color-text-primary);
     }
   }
@@ -247,5 +265,12 @@
     flex: 0 0 auto;
     font-size: 0.86rem;
     opacity: 0.9;
+  }
+
+  &__theme-toggle {
+    align-items: center;
+    display: flex;
+    gap: 0.65rem;
+    justify-content: center;
   }
 }

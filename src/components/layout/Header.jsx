@@ -7,7 +7,14 @@ import {
   NavDropdown,
   Offcanvas,
 } from "react-bootstrap";
-import { FaDice, FaHome, FaInfoCircle, FaQuestionCircle } from "react-icons/fa";
+import {
+  FaDice,
+  FaHome,
+  FaInfoCircle,
+  FaMoon,
+  FaQuestionCircle,
+  FaSun,
+} from "react-icons/fa";
 import { MdContactMail, MdPlayCircle, MdSportsFootball } from "react-icons/md";
 import { GiHorseHead, GiReceiveMoney } from "react-icons/gi";
 import { Link, NavLink } from "react-router-dom";
@@ -25,6 +32,9 @@ export default function Header() {
   const imgs = getBlocks?.("img") || [];
   const [scrolled, setScrolled] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark",
+  );
 
   const navItems = [
     { label: p[0]?.content || "Home", to: "/", icon: FaHome },
@@ -62,7 +72,15 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("ppha-theme", theme);
+  }, [theme]);
+
   const closeMenu = () => setShowMenu(false);
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  };
 
   return (
     <>
@@ -84,7 +102,7 @@ export default function Header() {
 
           <Button
             as={Link}
-            to="/sign"
+            to="/get-started"
             className="btn-primary-action navbar-mobile-cta d-lg-none"
           >{p[9]?.content || "Get Started"}
           </Button>
@@ -127,9 +145,20 @@ export default function Header() {
 
           <Button
             as={Link}
-            to="/sign"
+            to="/get-started"
             className="btn-primary-action navbar-cta d-none d-lg-inline-flex"
           > {p[9]?.content || "Get Started"}
+          </Button>
+          <Button
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            aria-pressed={theme === "light"}
+            className="navbar-theme-toggle d-none d-lg-inline-flex"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            type="button"
+            variant="outline-action"
+          >
+            {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
           </Button>
         </Container>
       </Navbar>
@@ -204,10 +233,21 @@ export default function Header() {
             </Button>
             <Button
               as={Link}
-              to="/sign"
+              to="/get-started"
               className="btn-primary-action mt-3"
               onClick={closeMenu}
             > {p[9]?.content || "Get Started"}
+            </Button>
+            <Button
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              aria-pressed={theme === "light"}
+              className="offcanvas-custom__theme-toggle mt-3"
+              onClick={toggleTheme}
+              type="button"
+              variant="outline-action"
+            >
+              {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+              <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
             </Button>
           </Nav>
         </Offcanvas.Body>

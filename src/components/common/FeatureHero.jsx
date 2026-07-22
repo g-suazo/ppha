@@ -7,7 +7,7 @@ export default function FeatureHero({
   image,
   buttonText,
   imageAlt = "",
-  buttonTo = "/sign",
+  buttonTo = "/get-started",
 }) {
   const titleParts = title.trim().split(/\s+/);
   const outlineTitle = titleParts.pop() || title;

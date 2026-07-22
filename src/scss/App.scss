@@ -17,3 +17,26 @@ a {
 main {
   min-height: 70vh;
 }
+
+body,
+.app-shell,
+.main-advantages-section,
+.our-software-section,
+.our-products-section,
+.sites-section,
+.service-highlights,
+.tips-success-section,
+.sportsbook-tools,
+.casino-catalog,
+.racetracks-section,
+.betting-options-section,
+.mobile-compatibility-section,
+.about-page-modern,
+.contact-page,
+.demo-page,
+.faq-page-wrapper,
+.footer {
+  transition: background-color 0.35s ease, background 0.35s ease, color 0.25s ease;
+}
+
+.bg-surface-alt { background-color: var(--color-bg-page-deep); }

@@ -6,14 +6,14 @@
 }
 
 .signup-wizard-hero {
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
   max-width: 780px;
   text-align: center;
 
   &__eyebrow {
     align-items: center;
-    color: #ff6974;
+    color: var(--color-brand-red-bright);
     display: inline-flex;
     font-size: 0.78rem;
     font-weight: 800;
@@ -30,7 +30,7 @@
   }
 
   p {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--color-text-secondary);
     font-size: clamp(1rem, 2vw, 1.12rem);
     line-height: 1.7;
     margin: 0 auto;
@@ -189,23 +189,6 @@
     animation: signup-step-enter 220ms ease both;
     color: #293139;
     padding: clamp(1.25rem, 4vw, 2.25rem);
-  }
-
-  &__intro {
-    margin-bottom: 1.5rem;
-
-    h3 {
-      color: #202529;
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-    }
-
-    p {
-      color: #6d757c;
-      line-height: 1.6;
-      margin: 0;
-    }
   }
 
   &__buttons {
@@ -617,6 +600,72 @@
   }
 }
 
+.signup-review {
+  &__intro {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  &__details {
+    display: grid;
+    gap: 0;
+    margin: 0;
+
+    > div {
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 0.25rem;
+      grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+      padding: 0.9rem 0;
+    }
+
+    dt {
+      color: var(--color-text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: var(--color-text-primary);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.signup-confirmation-modal {
+  .modal-content {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: var(--color-border-subtle);
+  }
+
+  .modal-title {
+    align-items: center;
+    color: var(--color-text-primary);
+    display: flex;
+    gap: 0.65rem;
+
+    svg {
+      color: #2e9d58;
+    }
+  }
+
+  a {
+    color: var(--color-brand-red-bright);
+    font-weight: 700;
+  }
+
+  &__signature {
+    margin-bottom: 0;
+  }
+}
+
 @keyframes signup-step-enter {
   from {
     opacity: 0;
@@ -705,7 +754,6 @@
 
   &__heading small,
   &__action,
-  &__intro p,
   .form-control::placeholder {
     color: var(--color-text-muted);
   }
@@ -715,7 +763,6 @@
   }
 
   &__body,
-  &__intro h3,
   .form-label {
     color: var(--color-text-primary);
   }

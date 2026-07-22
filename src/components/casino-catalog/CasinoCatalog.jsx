@@ -45,7 +45,7 @@ const CasinoCatalog = () => {
   };
 
   return (
-    <Container fluid className="p-0 reveal-animate">
+    <Container fluid className="p-0 reveal-section reveal-animate">
       <div
         ref={frameRef}
         className={`casino-catalog-wrap ${

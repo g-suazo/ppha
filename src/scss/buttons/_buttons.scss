@@ -17,7 +17,11 @@
   --bs-btn-color: var(--color-text-on-red);
   --bs-btn-hover-bg: var(--color-brand-red-dark);
   --bs-btn-hover-border-color: var(--color-brand-red-dark);
-  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-color: var(--color-text-on-red);
+  --bs-btn-disabled-bg: var(--color-brand-red);
+  --bs-btn-disabled-border-color: var(--color-brand-red);
+  --bs-btn-disabled-color: var(--color-text-on-red);
+  --bs-btn-disabled-opacity: 0.65;
   box-shadow: none;
   font-size: 0.85rem;
   transition: all 0.3s ease;
@@ -31,11 +35,14 @@
 
 .btn-outline-action {
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: rgba(255, 255, 255, 0.24);
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
-  --bs-btn-hover-border-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
+  --bs-btn-border-color: var(--action-outline-border);
+  --bs-btn-color: var(--action-outline-text);
+  --bs-btn-hover-bg: var(--action-outline-hover-bg);
+  --bs-btn-hover-border-color: var(--action-outline-text);
+  --bs-btn-hover-color: var(--action-outline-text);
+  --bs-btn-active-bg: var(--action-outline-active-bg);
+  --bs-btn-active-border-color: var(--action-outline-text);
+  --bs-btn-active-color: var(--action-outline-text);
   box-shadow: none;
   font-size: 0.85rem;
   transition: all 0.3s ease;

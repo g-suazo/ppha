@@ -1,9 +1,11 @@
+import { renderHtml as renderCmsHtml } from "../../content/utils/content.js";
+
 export default function SectionHeading({
   eyebrow,
   title,
   text,
   align = "center",
-  renderHtml,
+  renderHtml = renderCmsHtml,
 }) {
   return (
     <div className={`section-heading section-heading--${align}`}>
@@ -16,6 +18,7 @@ export default function SectionHeading({
         />
       )}
       <h2
+        className="section-title"
         {...(renderHtml
           ? { dangerouslySetInnerHTML: renderHtml(title) }
           : { children: title })}

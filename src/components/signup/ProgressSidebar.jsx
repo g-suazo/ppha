@@ -1,7 +1,7 @@
 import { FaCheck, FaCircle } from "react-icons/fa";
 import ProgressCircle from "./ProgressCircle.jsx";
 
-const steps = [
+const defaultSteps = [
   "Account Information",
   "Website Option",
   "Active Players",
@@ -10,40 +10,55 @@ const steps = [
 
 export default function ProgressSidebar({
   activeStep,
+  cms,
   completedFields,
   completedSteps,
   percentage,
+  steps = defaultSteps,
   totalFields,
 }) {
+  const h2 = cms?.getBlocks?.("h2") || [];
+  const h5 = cms?.getBlocks?.("h5") || [];
+  const divs = cms?.getBlocks?.("div") || [];
+  const p = cms?.getBlocks?.("p") || [];
+  const getText = cms?.getText || ((value = "") => String(value));
   const currentStep = Math.min(activeStep + 1, steps.length);
 
   return (
     <aside className="signup-sidebar">
       <section className="signup-sidebar__card signup-sidebar__progress">
-        <span className="signup-sidebar__eyebrow">Application progress</span>
-        <h2>Almost there</h2>
-        <ProgressCircle percentage={percentage} />
+        <span className="signup-sidebar__eyebrow">
+          {getText(divs[0]?.content) || "Application progress"}
+        </span>
+        <h2>{getText(h2[1]?.content) || "Almost there"}</h2>
+        <ProgressCircle
+          completeLabel={getText(divs[1]?.content) || "Complete"}
+          percentage={percentage}
+        />
         <div className="signup-sidebar__metrics">
           <div>
             <strong>
               {completedFields}/{totalFields}
             </strong>
-            <span>Required fields</span>
+            <span>{getText(divs[2]?.content) || "Required fields"}</span>
           </div>
           <div>
             <strong>
               {completedSteps.length}/{steps.length}
             </strong>
-            <span>Steps completed</span>
+            <span>{getText(divs[3]?.content) || "Steps completed"}</span>
           </div>
         </div>
         <p>
-          Currently completing step {currentStep}: <strong>{steps[activeStep]}</strong>
+          {getText(p[3]?.content) || "Currently completing step"} {currentStep}:{" "}
+          <strong>{steps[activeStep]}</strong>
         </p>
       </section>
 
       <section className="signup-sidebar__card">
-        <h2 className="signup-sidebar__summary-title">Steps summary</h2>
+        <h2 className="signup-sidebar__summary-title">
+          {getText(h5[2]?.content) || "Steps summary"}
+        </h2>
         <ol className="signup-step-summary">
           {steps.map((step, index) => {
             const completed = completedSteps.includes(index);

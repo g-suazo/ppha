@@ -1,8 +1,12 @@
 @use "../theme/tokens" as *;
 
 .sportsbook-tools {
-  background: linear-gradient(145deg, rgba($bg-page-deep, .95), rgba($bg-page-deep, .95));
-  color: $text-primary;
+  .text-red {
+    color: var(--color-brand-red);
+  }
+
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-bg-page) 95%, transparent), color-mix(in srgb, var(--color-bg-page) 95%, transparent));
+  color: var(--color-text-primary);
 }
 
 .sportsbook-features {
@@ -22,17 +26,6 @@
     font-weight: 900;
     line-height: 1.2;
     position: relative;
-
-    &::after {
-      background: var(--color-brand-red-bright);
-      bottom: -0.8rem;
-      content: "";
-      height: 3px;
-      left: 50%;
-      position: absolute;
-      transform: translateX(-50%);
-      width: 4rem;
-    }
   }
 }
 
@@ -42,8 +35,8 @@
 }
 
 .feature-showcase__item {
-  background: rgba($surface-card, .72);
-  border: 1px solid $border-subtle;
+  background: color-mix(in srgb, var(--color-surface-card) 72%, transparent);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
   box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
   overflow: hidden;
@@ -55,8 +48,8 @@
 
   &:hover,
   &.is-open {
-    background: rgba($surface-raised, .76);
-    border-color: rgba($brand-red-bright, .42);
+    background: color-mix(in srgb, var(--color-surface-card) 76%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand-red-bright) 42%, transparent);
     box-shadow: 0 26px 64px rgba(0, 0, 0, .32);
   }
 
@@ -69,7 +62,7 @@
   align-items: center;
   background: transparent;
   border: 0;
-  color: $text-primary;
+  color: var(--color-text-primary);
   display: grid;
   font-size: clamp(1.05rem, 2vw, 1.45rem);
   font-weight: 900;
@@ -83,13 +76,13 @@
   width: 100%;
 
   &:focus-visible {
-    outline: 2px solid rgba($brand-red-bright, .8);
+    outline: 2px solid color-mix(in srgb, var(--color-brand-red-bright) 80%, transparent);
     outline-offset: -8px;
   }
 }
 
 .feature-showcase__line {
-  background: rgba($text-primary, .28);
+  background: color-mix(in srgb, var(--color-text-primary) 28%, transparent);
   height: 3px;
   justify-self: end;
   max-width: 100%;
@@ -99,7 +92,7 @@
   width: 3rem;
 
   .is-open & {
-    background: linear-gradient(90deg, $brand-red, $brand-red-bright);
+    background: linear-gradient(90deg, var(--color-brand-red), var(--color-brand-red-bright));
     justify-self: stretch;
     width: 100%;
   }
@@ -116,7 +109,7 @@
 }
 
 .feature-showcase__quote {
-  color: $text-primary;
+  color: var(--color-text-primary);
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
   line-height: 1.55;
@@ -124,46 +117,8 @@
 }
 
 .feature-showcase__copy p:not(.feature-showcase__quote) {
-  color: $text-secondary;
+  color: var(--color-text-secondary);
   line-height: 1.75;
-}
-
-.feature-showcase__meta {
-  align-items: center;
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.8rem;
-
-  > span {
-    align-items: center;
-    background: linear-gradient(145deg, $brand-red, $brand-red-bright);
-    border-radius: 50%;
-    color: $text-on-red;
-    display: flex;
-    flex: 0 0 3.5rem;
-    font-weight: 900;
-    height: 3.5rem;
-    justify-content: center;
-  }
-
-  strong,
-  small {
-    display: block;
-    text-transform: uppercase;
-  }
-
-  strong {
-    color: $text-primary;
-    font-size: .9rem;
-    font-weight: 900;
-  }
-
-  small {
-    color: $text-secondary;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .08em;
-  }
 }
 
 .feature-showcase__visual {
@@ -228,7 +183,7 @@
 }
 
 .section-kicker {
-  color: $brand-red-bright;
+  color: var(--color-brand-red-bright);
   text-transform: uppercase;
   letter-spacing: .12em;
   font-size: .78rem;
@@ -245,7 +200,7 @@
 
 .tools-panel-wrap {
   background:
-    linear-gradient(360deg, rgba($bg-page-deep, .99) 0%, rgba($bg-page-deep, .99) 42%, rgba($bg-page, .48) 100%),
+    linear-gradient(360deg, color-mix(in srgb, var(--color-bg-page-deep) 99%, transparent) 0%, color-mix(in srgb, var(--color-bg-page-deep) 99%, transparent) 42%, color-mix(in srgb, var(--color-bg-page) 48%, transparent) 100%),
     var(--tools-panel-bg) center top 100% / cover no-repeat;
   overflow: hidden;
   padding: clamp(3.5rem, 7vw, 6.5rem) 0;
@@ -253,8 +208,8 @@
 
   &::before {
     background:
-      radial-gradient(circle, rgba($brand-red-bright, .12) 1px, transparent 1.5px),
-      linear-gradient(120deg, transparent 30%, rgba($brand-red-bright, .05), transparent 67%);
+      radial-gradient(circle, color-mix(in srgb, var(--color-brand-red-bright) 12%, transparent) 1px, transparent 1.5px),
+      linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--color-brand-red-bright) 5%, transparent), transparent 67%);
     background-size: 30px 30px, auto;
     content: "";
     inset: 0;
@@ -267,14 +222,14 @@
     background:
       linear-gradient(
         180deg,
-        $bg-page-deep 0%,
-        rgba($bg-page-deep, .72) 5%,
+        var(--color-bg-page-deep) 0%,
+        color-mix(in srgb, var(--color-bg-page-deep) 72%, transparent) 5%,
         transparent 22%,
         transparent 78%,
-        rgba($bg-page-deep, .72) 95%,
-        $bg-page-deep 100%
+        color-mix(in srgb, var(--color-bg-page-deep) 72%, transparent) 95%,
+        var(--color-bg-page-deep) 100%
       ),
-      radial-gradient(circle at 65% 45%, transparent 12%, rgba($bg-page-deep, .3) 92%);
+      radial-gradient(circle at 65% 45%, transparent 12%, color-mix(in srgb, var(--color-bg-page-deep) 30%, transparent) 92%);
     content: "";
     inset: 0;
     pointer-events: none;
@@ -289,7 +244,7 @@
 
 .tools-command-copy {
   p {
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     font-size: 1rem;
     line-height: 1.7;
     margin: 1.35rem 0 2rem;
@@ -304,7 +259,7 @@
   text-align: left;
 
   &::before {
-    background: $brand-red-bright;
+    background: var(--color-brand-red-bright);
     content: "";
     height: 2px;
     width: 3rem;
@@ -321,7 +276,7 @@
   align-items: center;
   background: transparent;
   border: 0;
-  color: $text-primary;
+  color: var(--color-text-primary);
   display: grid;
   font-size: clamp(.94rem, 1.4vw, 1.08rem);
   font-weight: 900;
@@ -336,35 +291,35 @@
   &:hover,
   &:focus-visible,
   &.is-active {
-    color: $text-primary;
+    color: var(--color-text-primary);
     transform: translateX(.35rem);
   }
 
   &:focus-visible {
-    outline: 2px solid rgba($brand-red-bright, .8);
+    outline: 2px solid color-mix(in srgb, var(--color-brand-red-bright) 80%, transparent);
     outline-offset: .35rem;
   }
 }
 
 .tools-command-item__line {
-  background: rgba($text-primary, .24);
+  background: color-mix(in srgb, var(--color-text-primary) 24%, transparent);
   height: 3px;
   position: relative;
   transition: background .22s ease, width .22s ease;
   width: 1.55rem;
 
   .is-active & {
-    background: $brand-red-bright;
+    background: var(--color-brand-red-bright);
     width: 3rem;
   }
 }
 
 .tools-command-item__icon {
   align-items: center;
-  background: rgba($surface-raised, .76);
-  border: 1px solid $border-subtle;
+  background: color-mix(in srgb, var(--color-surface-raised) 76%, transparent);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  color: $text-secondary;
+  color: var(--color-text-secondary);
   display: inline-flex;
   height: 2.6rem;
   justify-content: center;
@@ -372,21 +327,21 @@
   width: 2.6rem;
 
   .is-active & {
-    background: rgba($brand-red, .18);
-    border-color: rgba($brand-red-bright, .48);
-    color: $brand-red-bright;
+    background: color-mix(in srgb, var(--color-brand-red) 18%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand-red-bright) 48%, transparent);
+    color: var(--color-brand-red-bright);
   }
 }
 
 .tools-command-screen {
   background:
-    linear-gradient(180deg, rgba($surface-raised, .92), rgba($surface-card, .98)),
-    linear-gradient(90deg, rgba($brand-red-bright, .12), transparent 54%);
-  border: 1px solid rgba($brand-red-bright, .2);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-raised) 92%, transparent), color-mix(in srgb, var(--color-surface-card) 98%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-brand-red-bright) 12%, transparent), transparent 54%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-red-bright) 20%, transparent);
   border-radius: 8px;
   box-shadow:
     0 32px 70px rgba(0, 0, 0, .42),
-    0 0 38px rgba($brand-red-dark, .2),
+    0 0 38px color-mix(in srgb, var(--color-brand-red-dark) 20%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, .08);
   min-height: clamp(27rem, 42vw, 33rem);
   overflow: hidden;
@@ -424,13 +379,13 @@
   z-index: 1;
 
   span {
-    background: rgba($text-primary, .18);
+    background: color-mix(in srgb, var(--color-text-primary) 18%, transparent);
     border-radius: 50%;
     height: .6rem;
     width: .6rem;
 
     &:first-child {
-      background: $brand-red-bright;
+      background: var(--color-brand-red-bright);
     }
   }
 }
@@ -444,18 +399,18 @@
   z-index: 1;
 
   strong {
-    color: $text-primary;
+    color: var(--color-text-primary);
     font-size: clamp(4rem, 12vw, 8.2rem);
     font-weight: 900;
     letter-spacing: 0;
     line-height: .8;
     text-shadow:
-      0 0 18px rgba($brand-red-bright, .36),
+      0 0 18px color-mix(in srgb, var(--color-brand-red-bright) 36%, transparent),
       0 10px 24px rgba(0, 0, 0, .34);
   }
 
   span:last-child {
-    color: $brand-red-bright;
+    color: var(--color-brand-red-bright);
     font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 900;
     padding-bottom: .6rem;
@@ -464,7 +419,7 @@
 }
 
 .tools-command-screen__eyebrow {
-  color: $text-muted;
+  color: var(--color-text-muted);
   font-size: .72rem;
   font-weight: 900;
   left: 0;
@@ -484,10 +439,10 @@
 
 .tools-command-tile {
   align-items: center;
-  background: rgba($bg-page-deep, .44);
-  border: 1px solid $border-subtle;
+  background: color-mix(in srgb, var(--color-bg-page-deep) 44%, transparent);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  color: $text-secondary;
+  color: var(--color-text-secondary);
   cursor: pointer;
   display: grid;
   gap: .5rem;
@@ -513,28 +468,28 @@
 
   &:hover,
   &:focus-visible {
-    border-color: rgba($brand-red-bright, .38);
-    color: $text-primary;
+    border-color: color-mix(in srgb, var(--color-brand-red-bright) 38%, transparent);
+    color: var(--color-text-primary);
     transform: translateY(-.2rem);
   }
 
   &:focus-visible {
-    outline: 2px solid rgba($brand-red-bright, .8);
+    outline: 2px solid color-mix(in srgb, var(--color-brand-red-bright) 80%, transparent);
     outline-offset: .25rem;
   }
 
   &.is-active {
-    background: rgba($brand-red, .18);
-    border-color: rgba($brand-red-bright, .58);
-    box-shadow: inset 0 0 24px rgba($brand-red-dark, .22);
-    color: $text-primary;
+    background: color-mix(in srgb, var(--color-brand-red) 18%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand-red-bright) 58%, transparent);
+    box-shadow: inset 0 0 24px color-mix(in srgb, var(--color-brand-red-dark) 22%, transparent);
+    color: var(--color-text-primary);
     transform: translateY(-.35rem);
   }
 }
 
 .tools-command-screen__detail {
-  background: rgba($bg-page-deep, .62);
-  border: 1px solid rgba($brand-red-bright, .18);
+  background: color-mix(in srgb, var(--color-bg-page-deep) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand-red-bright) 18%, transparent);
   border-radius: 8px;
   margin-top: 1rem;
   padding: clamp(1rem, 2vw, 1.35rem);
@@ -542,14 +497,14 @@
   z-index: 1;
 
   h4 {
-    color: $text-primary;
+    color: var(--color-text-primary);
     font-size: clamp(1.12rem, 2vw, 1.4rem);
     font-weight: 900;
     margin-bottom: .55rem;
   }
 
   p {
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     display: -webkit-box;
     font-size: .95rem;
     line-height: 1.65;
@@ -616,7 +571,7 @@
 
   &::before {
     background:
-      radial-gradient(circle, rgba($brand-red-bright, .12) 1px, transparent 1.5px);
+      radial-gradient(circle, color-mix(in srgb, var(--color-brand-red-bright) 12%, transparent) 1px, transparent 1.5px);
     background-size: 32px 32px;
     content: "";
     inset: 0;
@@ -637,7 +592,7 @@
 
 .support-strip__visual {
   background:
-    linear-gradient(180deg, rgba($bg-page-deep, .08), rgba($bg-page-deep, .58)),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page-deep) 8%, transparent), color-mix(in srgb, var(--color-bg-page-deep) 58%, transparent)),
     var(--support-strip-bg) center / cover no-repeat;
   border-radius: 8px;
   box-shadow:
@@ -650,7 +605,7 @@
 
 
 .support-strip__lead {
-  color: $text-primary;
+  color: var(--color-text-primary);
   font-size: clamp(1.08rem, 2vw, 1.35rem);
   font-weight: 700;
   line-height: 1.55;
@@ -675,13 +630,13 @@
     box-shadow .25s ease;
 
   &:hover {
-    background: rgba($surface-raised, .68);
+    background: color-mix(in srgb, var(--color-surface-raised) 68%, transparent);
     transform: translateY(-5px);
   }
 
   h4 {
-    border-bottom: 1px solid rgba($brand-red-bright, .32);
-    color: $text-primary;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brand-red-bright) 32%, transparent);
+    color: var(--color-text-primary);
     font-size: clamp(1rem, 1.5vw, 1.18rem);
     font-weight: 800;
     margin-bottom: .8rem;
@@ -689,7 +644,7 @@
   }
 
   p {
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     margin-bottom: 0;
   }
 }
@@ -701,22 +656,22 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  color: $text-on-red;
-  background: linear-gradient(135deg, $brand-red, $brand-red-bright);
+  color: var(--color-text-on-red);
+  background: linear-gradient(135deg, var(--color-brand-red), var(--color-brand-red-bright));
   font-size: 1.6rem;
 }
 
 .risk-section-wrap {
   background:
-    radial-gradient(circle at 50% 58%, rgba($brand-red-bright, .16), transparent 19rem),
-    radial-gradient(circle at 50% 58%, rgba($brand-red-dark, .18), transparent 33rem),
+    radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--color-brand-red-bright) 16%, transparent), transparent 19rem),
+    radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--color-brand-red-dark) 18%, transparent), transparent 33rem),
     #15191c;
   overflow: hidden;
   position: relative;
 
   &::before {
     background:
-      radial-gradient(circle, rgba($brand-red-bright, .13) 1px, transparent 1.5px);
+      radial-gradient(circle, color-mix(in srgb, var(--color-brand-red-bright) 13%, transparent) 1px, transparent 1.5px);
     background-size: 32px 32px;
     content: "";
     inset: 0;
@@ -731,12 +686,6 @@
   }
 }
 
-.risk-section__lead {
-  color: $text-secondary;
-  font-size: clamp(1rem, 1.7vw, 1.14rem);
-  max-width: 36rem;
-}
-
 .risk-orbit {
   min-height: clamp(34rem, 53vw, 41rem);
   max-width: 56rem;
@@ -744,7 +693,7 @@
 }
 
 .risk-orbit::before {
-  border: 1px dashed rgba($text-primary, .12);
+  border: 1px dashed color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   border-radius: 50%;
   content: "";
   height: clamp(18rem, 34vw, 25rem);
@@ -757,8 +706,8 @@
 
 .risk-orbit::after {
   background:
-    linear-gradient(-42deg, transparent 48%, rgba($brand-red-bright, .08) 49%, rgba($brand-red-bright, .08) 51%, transparent 52%),
-    linear-gradient(42deg, transparent 48%, rgba($brand-red-dark, .08) 49%, rgba($brand-red-dark, .08) 51%, transparent 52%);
+    linear-gradient(-42deg, transparent 48%, color-mix(in srgb, var(--color-brand-red-bright) 8%, transparent) 49%, color-mix(in srgb, var(--color-brand-red-bright) 8%, transparent) 51%, transparent 52%),
+    linear-gradient(42deg, transparent 48%, color-mix(in srgb, var(--color-brand-red-dark) 8%, transparent) 49%, color-mix(in srgb, var(--color-brand-red-dark) 8%, transparent) 51%, transparent 52%);
   content: "";
   height: clamp(17rem, 33vw, 24rem);
   left: 50%;
@@ -784,8 +733,8 @@
     background: conic-gradient(
       from -26deg,
       transparent 0deg,
-      rgba($brand-red-bright, .18) 18deg,
-      rgba($brand-red-bright, .04) 42deg,
+      color-mix(in srgb, var(--color-brand-red-bright) 18%, transparent) 18deg,
+      color-mix(in srgb, var(--color-brand-red-bright) 4%, transparent) 42deg,
       transparent 76deg,
       transparent 360deg
     );
@@ -797,7 +746,7 @@
 
   &::after {
     animation: riskRadarPulse 2.8s ease-out infinite;
-    border: 1px solid rgba($brand-red-bright, .34);
+    border: 1px solid color-mix(in srgb, var(--color-brand-red-bright) 34%, transparent);
     border-radius: inherit;
     content: "";
     inset: 34%;
@@ -806,7 +755,7 @@
 }
 
 .risk-orbit__ray {
-  background: linear-gradient(90deg, transparent, rgba($brand-red-bright, .28), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-brand-red-bright) 28%, transparent), transparent);
   height: 1px;
   left: 50%;
   position: absolute;
@@ -829,12 +778,12 @@
 
 .risk-orbit__core {
   align-items: center;
-  background: linear-gradient(145deg, $brand-red, $brand-red-dark);
+  background: linear-gradient(145deg, var(--color-brand-red), var(--color-brand-red-dark));
   border-radius: 50%;
   box-shadow:
-    0 0 0 1.6rem rgba($brand-red-bright, .08),
-    0 0 2.4rem rgba($brand-red-bright, .45);
-  color: $text-on-red;
+    0 0 0 1.6rem color-mix(in srgb, var(--color-brand-red-bright) 8%, transparent),
+    0 0 2.4rem color-mix(in srgb, var(--color-brand-red-bright) 45%, transparent);
+  color: var(--color-text-on-red);
   display: flex;
   font-size: clamp(2.2rem, 5vw, 3rem);
   height: clamp(6rem, 11vw, 8rem);
@@ -848,8 +797,8 @@
 }
 
 .risk-orbit-card {
-  background: rgba($surface-card, .74);
-  border: 1px solid $border-subtle;
+  background: color-mix(in srgb, var(--color-surface-card) 74%, transparent);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, .25);
   color: inherit;
@@ -870,14 +819,14 @@
   &:hover,
   &:focus-visible,
   &.is-expanded {
-    background: rgba($surface-raised, .86);
-    border-color: rgba($brand-red-bright, .34);
+    background: color-mix(in srgb, var(--color-surface-raised) 86%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand-red-bright) 34%, transparent);
     box-shadow: 0 24px 58px rgba(0, 0, 0, .34);
     transform: translateY(-.35rem);
   }
 
   &:focus-visible {
-    outline: 2px solid rgba($brand-red-bright, .8);
+    outline: 2px solid color-mix(in srgb, var(--color-brand-red-bright) 80%, transparent);
     outline-offset: .3rem;
   }
 
@@ -901,7 +850,7 @@
 
   &--2 {
     bottom: 16%;
-    left: 0;
+    left: -6%;
   }
 
   &--3 {
@@ -910,19 +859,38 @@
   }
 
   h4 {
-    color: $text-primary;
-    font-size: clamp(.95rem, 1.6vw, 1.8rem);
+    color: var(--color-text-primary);
+    font-size: clamp(.90rem, 1.2vw, 1.4rem);
     font-weight: 900;
     line-height: 1.2;
     margin: .7rem 0 .8rem;
-    text-transform: uppercase;
   }
 
   p {
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     font-size: .92rem;
     line-height: 1.45;
     margin: 0;
+  }
+
+  &__action {
+    align-items: center;
+    color: var(--color-brand-red-bright);
+    display: flex;
+    font-size: .76rem;
+    font-weight: 800;
+    gap: .45rem;
+    letter-spacing: .06em;
+    margin-top: 1rem;
+    text-transform: uppercase;
+
+    svg {
+      transition: transform .24s ease;
+    }
+  }
+
+  &.is-expanded &__action svg {
+    transform: rotate(180deg);
   }
 }
 
@@ -1040,12 +1008,104 @@
     min-height: 4.8rem;
   }
 
-  .feature-showcase__meta {
-    align-items: flex-start;
-  }
-
   .support-strip__visual {
     min-height: 16rem;
   }
 
 }
+
+// Sportsbook components are theme-neutral and consume semantic surface tokens.
+.sportsbook-tools,
+.support-strip {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+.risk-section-wrap {
+  background: linear-gradient(180deg, var(--color-bg-page), var(--color-bg-page-deep) 52%, var(--color-bg-page));
+  color: var(--color-text-primary);
+}
+
+.tools-panel-wrap {
+  background:
+    linear-gradient(180deg, var(--theme-photo-overlay-panel-strong), var(--theme-photo-overlay-panel)),
+    var(--tools-panel-bg) center / cover no-repeat;
+
+  &::after {
+    background: linear-gradient(180deg, var(--color-bg-page), transparent 18%, transparent 82%, var(--color-bg-page));
+  }
+}
+
+.tools-command-screen {
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface-card));
+  border-color: var(--brand-soft-24);
+  box-shadow: 0 1.6rem 3.6rem var(--shadow-dark);
+
+  &::after {
+    background:
+      linear-gradient(var(--theme-ink-045) 1px, transparent 1px),
+      linear-gradient(90deg, var(--theme-ink-045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+.tools-command-item,
+.tools-command-item:hover,
+.tools-command-item:focus-visible,
+.tools-command-item.is-active {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.tools-command-item,
+.tools-command-tile,
+.tools-command-screen__detail { color: var(--color-text-primary); }
+.tools-command-item__line { background: var(--theme-ink-20); }
+.tools-command-item.is-active .tools-command-item__line { background: var(--color-brand-red-bright); }
+
+.tools-command-item__icon,
+.tools-command-tile,
+.tools-command-screen__detail {
+  background: var(--color-bg-page-deep);
+  border-color: var(--color-border-subtle);
+}
+
+.feature-showcase__item,
+.tools-command-tile,
+.tools-command-screen__detail,
+.support-card,
+.risk-orbit-card {
+  background-color: color-mix(in srgb, var(--color-surface-card) 88%, transparent);
+  border-color: var(--color-border-subtle);
+}
+
+.risk-orbit-card,
+.risk-orbit-card:hover,
+.risk-orbit-card:focus-visible,
+.risk-orbit-card.is-expanded {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-subtle);
+}
+
+.feature-showcase__trigger,
+.feature-showcase__copy h3,
+.tools-command-copy h3,
+.tools-command-item h4,
+.tools-command-screen__hero h3,
+.tools-command-screen__hero strong,
+.tools-command-screen__detail h4,
+.support-strip__lead,
+.support-card h3,
+.support-card h4,
+.risk-orbit-card h3,
+.risk-orbit-card h4 { color: var(--color-text-primary); }
+
+.feature-showcase__copy p,
+.tools-command-copy p,
+.tools-command-item p,
+.tools-command-screen__eyebrow,
+.tools-command-tile,
+.tools-command-screen__detail p,
+.support-card p,
+.risk-orbit-card p { color: var(--color-text-secondary); }

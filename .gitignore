@@ -10,6 +10,10 @@ node_modules
 dist
 dist-ssr
 *.local
+ppha-ftp-deploy/
+ppha-ftp-deploy.zip
+test-results/
+playwright-report/
 
 .env
 .env.*.local

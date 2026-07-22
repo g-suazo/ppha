@@ -44,6 +44,10 @@
   &__brand {
     color: var(--color-text-primary);
 
+    img {
+      filter: var(--navbar-logo-filter);
+    }
+
     &:hover {
       color: var(--color-text-primary);
     }
@@ -92,4 +96,16 @@
       color: var(--color-text-primary);
     }
   }
+}
+
+.footer {
+  background: linear-gradient(180deg, var(--color-surface-card), var(--color-bg-page-deep));
+}
+
+.footer .btn-outline-action {
+  --bs-btn-border-color: var(--action-outline-border);
+  --bs-btn-color: var(--action-outline-text);
+  --bs-btn-hover-bg: var(--action-outline-hover-bg);
+  --bs-btn-hover-border-color: var(--action-outline-text);
+  --bs-btn-hover-color: var(--action-outline-text);
 }

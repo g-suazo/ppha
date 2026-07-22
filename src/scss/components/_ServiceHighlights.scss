@@ -4,9 +4,9 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at top right, rgba($brand-red, 0.16), transparent 34%),
-    linear-gradient(180deg, $bg-page 0%, $bg-page-deep 100%);
-  color: $text-primary;
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-brand-red) 16%, transparent), transparent 34%),
+    linear-gradient(180deg, var(--color-bg-page) 0%, var(--color-bg-page-deep) 100%);
+  color: var(--color-text-primary);
 
   .container {
     position: relative;
@@ -19,8 +19,8 @@
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
-    $surface-card;
-  box-shadow: 0 1.25rem 2.5rem $shadow-dark;
+    var(--color-surface-card);
+  box-shadow: 0 1.25rem 2.5rem var(--shadow-dark);
   transition:
     transform 0.28s ease,
     box-shadow 0.28s ease;
@@ -29,7 +29,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border: 1px solid $border-subtle;
+    border: 1px solid var(--color-border-subtle);
     border-radius: inherit;
     pointer-events: none;
   }
@@ -39,19 +39,19 @@
     box-shadow: 0 1.75rem 3.25rem rgba(0, 0, 0, 0.38);
 
     .service-card__icon {
-      background: $brand-red;
-      color: $text-on-red;
+      background: var(--color-brand-red);
+      color: var(--color-text-on-red);
       transform: scale(1.05);
     }
   }
 
   .card-title {
-    color: $text-primary;
+    color: var(--color-text-primary);
     font-size: clamp(1.25rem, 2vw, 1.55rem);
   }
 
   .card-text {
-    color: $text-secondary;
+    color: var(--color-text-secondary);
     font-size: 1rem;
     line-height: 1.75;
     margin-bottom: 0;
@@ -65,8 +65,8 @@
   border-radius: 1.2rem;
   display: grid;
   place-items: center;
-  background: rgba($brand-red, 0.14);
-  color: $brand-red-bright;
+  background: color-mix(in srgb, var(--color-brand-red) 14%, transparent);
+  color: var(--color-brand-red-bright);
   font-size: 1.5rem;
   transition:
     transform 0.28s ease,
@@ -100,26 +100,26 @@
 
 .tips-success-section {
   background:
-    linear-gradient(180deg, $bg-page-deep 0%, $bg-page 100%);
-  color: $text-primary;
+    linear-gradient(180deg, var(--color-bg-page-deep) 0%, var(--color-bg-page) 100%);
+  color: var(--color-text-primary);
   overflow: hidden;
 }
 
 .tips-feature-card {
   overflow: hidden;
   border-radius: 1.4rem;
-  background: linear-gradient(180deg, $surface-raised 0%, $surface-card 100%);
-  color: $text-primary;
-  box-shadow: 0 1.5rem 3rem $shadow-dark;
+  background: linear-gradient(180deg, var(--color-surface-raised) 0%, var(--color-surface-card) 100%);
+  color: var(--color-text-primary);
+  box-shadow: 0 1.5rem 3rem var(--shadow-dark);
 }
 
 .tips-img-area {
   position: relative;
   min-height: 360px;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba($bg-page-deep, 0.95)),
-    radial-gradient(circle at center top, rgba($brand-red-bright, 0.28), transparent 40%),
-    $bg-page-deep;
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05), color-mix(in srgb, var(--color-bg-page-deep) 95%, transparent)),
+    radial-gradient(circle at center top, color-mix(in srgb, var(--color-brand-red-bright) 28%, transparent), transparent 40%),
+    var(--color-bg-page-deep);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -141,8 +141,8 @@
   width: 6.5rem;
   height: 6.5rem;
   border-radius: 50%;
-  background: $brand-red;
-  color: $text-on-red;
+  background: var(--color-brand-red);
+  color: var(--color-text-on-red);
   display: grid;
   place-items: center;
   text-align: center;
@@ -198,41 +198,41 @@
 }
 
 .tips-card-title {
-  color: $text-primary;
+  color: var(--color-text-primary);
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 800;
   margin-bottom: 1rem;
 
   span {
-    color: $brand-red-bright;
+    color: var(--color-brand-red-bright);
   }
 }
 
 .tips-intro {
-  color: $text-secondary;
+  color: var(--color-text-secondary);
   font-size: 1rem;
   line-height: 1.6;
 }
 
 .tips-list {
   li {
-    color: $text-primary;
+    color: var(--color-text-primary);
     padding: 0.85rem 0;
-    border-bottom: 1px solid $border-subtle;
+    border-bottom: 1px solid var(--color-border-subtle);
     font-size: 1rem;
   }
 }
 
 .btn-red {
-  border: 1px solid $brand-red;
+  border: 1px solid var(--color-brand-red);
   background: transparent;
-  color: $brand-red-bright;
+  color: var(--color-brand-red-bright);
 
   &:hover,
   &:focus {
-    background: $brand-red;
-    color: $text-on-red;
-    border-color: $brand-red;
+    background: var(--color-brand-red);
+    color: var(--color-text-on-red);
+    border-color: var(--color-brand-red);
   }
 }
 
@@ -267,3 +267,29 @@
     bottom: 1rem;
   }
 }
+
+.service-highlights,
+.tips-success-section { background: var(--color-bg-page); color: var(--color-text-primary); }
+
+.service-card,
+.tips-feature-card {
+  background-color: var(--color-surface-card);
+  border-color: var(--color-border-subtle);
+  box-shadow: 0 1.1rem 2.8rem var(--shadow-dark);
+  color: var(--color-text-primary);
+}
+
+.tips-feature-card {
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface-card));
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 1.25rem 2.8rem var(--shadow-dark);
+}
+
+.tips-feature-card .card-body,
+.tips-list li { color: var(--color-text-primary); }
+.tips-list li { border-bottom-color: var(--color-border-subtle); }
+.tips-feature-card .btn-red { color: var(--color-brand-red); }
+.service-card h3,
+.tips-card-title { color: var(--color-text-primary); }
+.service-card p,
+.tips-intro { color: var(--color-text-secondary); }

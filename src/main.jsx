@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
 import ContentProvider from "./content/context/ContentProvider.jsx";
+import { registerServiceWorker } from "./registerServiceWorker.js";
 import "@fontsource/open-sans/latin-400.css";
 import "@fontsource/open-sans/latin-600.css";
 import "@fontsource/open-sans/latin-700.css";
@@ -13,21 +14,31 @@ import "./scss/index.scss";
 import Loading from "./components/common/Loading.jsx";
 import ScrollToTop from "./components/common/ScrollToTop.jsx";
 
-const Home = lazy(() => import("./pages/Home.jsx"));
-const About = lazy(() => import("./pages/About.jsx"));
-const Resources = lazy(() => import("./pages/Resources.jsx"));
-const Contact = lazy(() => import("./pages/Contact.jsx"));
-const Faq = lazy(() => import("./pages/Faq.jsx"));
-const PayPerHead = lazy(() => import("./pages/PayPerHead.jsx"));
-const SportsbookSolutions = lazy(() => import("./pages/SportsbookSolutions.jsx"));
-const CasinoSolutions = lazy(() => import("./pages/CasinoSolutions.jsx"));
-const HorseRacing = lazy(() => import("./pages/HorseRacing.jsx"));
-const Demo = lazy(() => import("./pages/Demo.jsx"));
-const GetStarted = lazy(() => import("./pages/GetStarted.jsx"));
-const TermsUse = lazy(() => import("./pages/TermsUse.jsx"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.jsx"));
-const ResponsibleGambling = lazy(() => import("./pages/ResponsibleGambling.jsx"));
-const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+const Home = lazy(() => import("./pages/Home/Home.jsx"));
+const About = lazy(() => import("./pages/About/About.jsx"));
+const Resources = lazy(() => import("./pages/Resources/Resources.jsx"));
+const Contact = lazy(() => import("./pages/Contact/Contact.jsx"));
+const Faq = lazy(() => import("./pages/FAQs/Faq.jsx"));
+const PayPerHead = lazy(() => import("./pages/PayPerHead/PayPerHead.jsx"));
+const SportsbookSolutions = lazy(() =>
+  import("./pages/SportsbookSolution/SportsbookSolutions.jsx")
+);
+const CasinoSolutions = lazy(() =>
+  import("./pages/CasinoSolutions/CasinoSolutions.jsx")
+);
+const HorseRacing = lazy(() => import("./pages/HorseRacing/HorseRacing.jsx"));
+const Demo = lazy(() => import("./pages/Demo/Demo.jsx"));
+const GetStarted = lazy(() => import("./pages/GetStarted/GetStarted.jsx"));
+const TermsUse = lazy(() => import("./pages/Terms/TermsUse.jsx"));
+const PrivacyPolicy = lazy(() =>
+  import("./pages/PrivacyPolicy/PrivacyPolicy.jsx")
+);
+const ResponsibleGambling = lazy(() =>
+  import("./pages/ResponsibleGambling/ResponsibleGambling.jsx")
+);
+const NotFound = lazy(() => import("./pages/NotFound/NotFound.jsx"));
+
+registerServiceWorker();
 
 createRoot(document.getElementById("root")).render(
   <HelmetProvider>
@@ -48,7 +59,7 @@ createRoot(document.getElementById("root")).render(
               <Route path="frequently-asked-questions" element={<Faq />} />
               <Route path="demo" element={<Demo />} />
               <Route path="contact-us" element={<Contact />} />
-              <Route path="sign" element={<GetStarted />} />
+              <Route path="get-started" element={<GetStarted />} />
               <Route path="terms-use" element={<TermsUse />} />
               <Route path="privacy-policy" element={<PrivacyPolicy />} />
               <Route path="responsible-gambling" element={<ResponsibleGambling />} />

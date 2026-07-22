@@ -131,7 +131,7 @@ export default function Sites({ cms }) {
   }, [projectCount]);
 
   return (
-    <section className="sites-section reveal-animate">
+    <section className="sites-section reveal-section reveal-animate">
       <Container>
         <SectionHeading
           eyebrow={divs[1]?.content || "Custom Website Designs"}

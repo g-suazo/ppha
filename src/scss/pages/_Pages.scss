@@ -24,29 +24,9 @@
 .demo-page {
   background-color: var(--color-bg-page);
 
-  .demo-accent-line {
-    background-color: var(--color-brand-red);
-    height: 3px;
-    margin-bottom: 1.5rem;
-    width: 60px;
-
-  }
-
   .demo-intro-block {
     margin-bottom: clamp(3rem, 6vw, 5rem);
     max-width: 940px;
-  }
-
-  .demo-intro-text {
-    color: var(--color-text-primary);
-    font-size: clamp(1rem, 2vw, 1.16rem);
-    line-height: 1.8;
-    margin: 0;
-
-    strong {
-      color: var(--color-text-primary);
-      font-weight: 900;
-    }
   }
 
   .demo-feature-panel {

@@ -71,7 +71,7 @@ export default function ContactInfo({
   }, []);
 
   return (
-    <section className="contact-info-section">
+    <section className="contact-info-section reveal-section reveal-animate">
       <SectionHeading
         eyebrow=""
         title={resolvedTitle}

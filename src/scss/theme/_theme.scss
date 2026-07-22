@@ -14,6 +14,106 @@
   --color-text-on-red: #{$text-on-red};
   --color-border-subtle: #{$border-subtle};
   --shadow-dark: #{$shadow-dark};
+  --action-outline-border: rgba(255, 255, 255, 0.24);
+  --action-outline-text: #ffffff;
+  --action-outline-hover-bg: rgba(255, 255, 255, 0.06);
+  --action-outline-active-bg: rgba(255, 255, 255, 0.1);
+  --internal-header-overlay: linear-gradient(
+    to bottom,
+    rgba(27, 24, 24, 0.3),
+    var(--internal-header-end, var(--color-bg-page-deep)) 92%
+  );
+  --internal-header-title-shadow: none;
+  --navbar-bg: transparent;
+  --navbar-bg-scrolled: rgba(31, 36, 39, 0.96);
+  --navbar-backdrop: none;
+  --navbar-border: transparent;
+  --navbar-shadow: none;
+  --navbar-shadow-scrolled: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --navbar-link: rgba(255, 255, 255, 0.78);
+  --navbar-link-hover: #ffffff;
+  --navbar-logo-filter: none;
+  --navbar-toggle-border: rgba(255, 255, 255, 0.5);
+  --navbar-toggle-filter: invert(1);
+  --navbar-outline-border: rgba(255, 255, 255, 0.24);
+  --offcanvas-bg: var(--color-bg-page-deep);
+  --offcanvas-link: rgba(255, 255, 255, 0.8);
+  --offcanvas-link-hover-bg: rgba(255, 255, 255, 0.08);
+  --offcanvas-close-filter: invert(1);
+  --theme-photo-overlay-soft: rgba(26, 31, 34, 0.78);
+  --theme-photo-overlay-strong: rgba(26, 31, 34, 0.84);
+  --theme-photo-overlay-panel: rgba(26, 31, 34, 0.9);
+  --theme-photo-overlay-panel-strong: rgba(26, 31, 34, 0.94);
+  --theme-ink-035: rgba(248, 249, 250, 0.035);
+  --theme-ink-045: rgba(248, 249, 250, 0.045);
+  --theme-ink-075: rgba(248, 249, 250, 0.075);
+  --theme-ink-16: rgba(248, 249, 250, 0.16);
+  --theme-ink-20: rgba(248, 249, 250, 0.2);
+  --theme-ink-24: rgba(248, 249, 250, 0.24);
+  --theme-ink-62: rgba(248, 249, 250, 0.62);
+  --theme-sheen: rgba(255, 255, 255, 0.04);
+  --brand-soft-08: rgba(207, 32, 39, 0.08);
+  --brand-soft-10: rgba(207, 32, 39, 0.1);
+  --brand-soft-24: rgba(207, 32, 39, 0.24);
+  --carousel-control-idle: rgba(255, 255, 255, 0.34);
+  --carousel-control-ring: rgba(255, 63, 77, 0.22);
+  --feature-hero-ghost-text: rgba(0, 0, 0, 0.18);
+  --feature-hero-ghost-shadow: none;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-bg-page: #{$light-bg-page};
+  --color-bg-page-deep: #{$light-bg-page-deep};
+  --color-surface-card: #{$light-surface-card};
+  --color-surface-raised: #{$light-surface-raised};
+  --color-text-primary: #{$light-text-primary};
+  --color-text-secondary: #{$light-text-secondary};
+  --color-text-muted: #{$light-text-muted};
+  --color-border-subtle: #{$light-border-subtle};
+  --shadow-dark: #{$light-shadow};
+  --action-outline-border: rgba(36, 40, 43, 0.34);
+  --action-outline-text: var(--color-text-primary);
+  --action-outline-hover-bg: rgba(36, 40, 43, 0.08);
+  --action-outline-active-bg: rgba(36, 40, 43, 0.12);
+  --internal-header-overlay: linear-gradient(
+    rgba(232, 229, 223, 0.78),
+    rgba(232, 229, 223, 0.84)
+  );
+  --internal-header-title-shadow: 0 0.65rem 1.8rem rgba(36, 40, 43, 0.14);
+  --navbar-bg: color-mix(in srgb, var(--color-surface-raised) 91%, transparent);
+  --navbar-bg-scrolled: color-mix(in srgb, var(--color-surface-raised) 91%, transparent);
+  --navbar-backdrop: blur(16px) saturate(1.15);
+  --navbar-border: var(--color-border-subtle);
+  --navbar-shadow: 0 0.35rem 1.4rem rgba(36, 40, 43, 0.05);
+  --navbar-shadow-scrolled: 0 0.7rem 2rem rgba(36, 40, 43, 0.08);
+  --navbar-link: var(--color-text-secondary);
+  --navbar-link-hover: var(--color-text-primary);
+  --navbar-logo-filter: brightness(0.27) contrast(1.25);
+  --navbar-toggle-border: rgba(36, 40, 43, 0.34);
+  --navbar-toggle-filter: none;
+  --navbar-outline-border: rgba(36, 40, 43, 0.3);
+  --offcanvas-bg: var(--color-surface-raised);
+  --offcanvas-link: var(--color-text-secondary);
+  --offcanvas-link-hover-bg: rgba(36, 40, 43, 0.06);
+  --offcanvas-close-filter: none;
+  --theme-photo-overlay-soft: rgba(232, 229, 223, 0.78);
+  --theme-photo-overlay-strong: rgba(232, 229, 223, 0.84);
+  --theme-photo-overlay-panel: rgba(232, 229, 223, 0.9);
+  --theme-photo-overlay-panel-strong: rgba(232, 229, 223, 0.94);
+  --theme-ink-035: rgba(36, 40, 43, 0.035);
+  --theme-ink-045: rgba(36, 40, 43, 0.045);
+  --theme-ink-075: rgba(36, 40, 43, 0.075);
+  --theme-ink-16: rgba(36, 40, 43, 0.16);
+  --theme-ink-20: rgba(36, 40, 43, 0.2);
+  --theme-ink-24: rgba(36, 40, 43, 0.24);
+  --theme-ink-62: rgba(36, 40, 43, 0.62);
+  --theme-sheen: rgba(255, 255, 255, 0.46);
+  --carousel-control-idle: rgba(36, 40, 43, 0.28);
+  --carousel-control-ring: rgba(207, 32, 39, 0.2);
+  --feature-hero-ghost-text: var(--theme-ink-075);
+  --feature-hero-ghost-shadow: 0 0.65rem 1.8rem var(--theme-ink-16);
+  color-scheme: light;
 }
 
 body {

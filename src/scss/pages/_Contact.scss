@@ -3,26 +3,6 @@
 .contact-page {
   background-color: var(--color-bg-page);
   
-  .contact-accent-line {
-    background-color: var(--color-brand-red);
-    height: 3px;
-    margin-bottom: 1.5rem;
-    width: 60px;
-  }
-
-
-  .contact-intro-text {
-    color: var(--color-text-primary);
-    font-size: clamp(1rem, 2vw, 1.16rem);
-    line-height: 1.8;
-    margin: 0 0 2.5rem;
-
-    strong {
-      color: var(--color-text-primary);
-      font-weight: 900;
-    }
-  }
-
   .contact-info-panel {
     margin: 0 auto clamp(3.5rem, 7vw, 5.5rem);
     max-width: 980px;

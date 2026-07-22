@@ -464,3 +464,27 @@
     }
   }
 }
+
+// Feature hero consumes the same tokens in both themes.
+.feature-hero {
+  background-color: var(--color-bg-page-deep);
+  background-image:
+    radial-gradient(circle at 18% 24%, var(--brand-soft-10), transparent 24rem),
+    linear-gradient(135deg, var(--theme-sheen), transparent 48%);
+
+  &::after { background: linear-gradient(90deg, var(--theme-ink-20), transparent 42%); }
+
+  &__title {
+    color: var(--color-text-primary);
+    text-shadow: 0 0.65rem 1.8rem var(--theme-ink-16);
+    &::before {
+      color: var(--feature-hero-ghost-text);
+      text-shadow: var(--feature-hero-ghost-shadow);
+    }
+  }
+
+  &__title-outline {
+    color: var(--theme-ink-035);
+    -webkit-text-stroke: 1.5px var(--theme-ink-62);
+  }
+}

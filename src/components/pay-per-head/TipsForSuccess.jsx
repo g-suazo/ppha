@@ -41,7 +41,7 @@ const groups = [
     intro:
       "Use player insights and market awareness to make confident operational decisions.",
     buttonText: "Get Started",
-    buttonTo: "/sign",
+    buttonTo: "/get-started",
     badges: [
       { icon: <MdTimeline />, label: "Player Activity" },
       { icon: <MdUpdate />, label: "Stay Informed" },
@@ -65,7 +65,7 @@ export default function TipsForSuccess({ cms }) {
   const [openPoint, setOpenPoint] = useState(null);
 
   return (
-    <section className="tips-success-section py-5">
+    <section className="tips-success-section py-5 reveal-section reveal-animate">
       <Container className="py-lg-5">
         <SectionHeading
           eyebrow="Practical Strategies"

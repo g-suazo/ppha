@@ -35,7 +35,7 @@ export default function ServiceHighlights({ cms }) {
     .filter((item) => item.title || item.text);
 
   return (
-    <section className="service-highlights py-5">
+    <section className="service-highlights py-5 reveal-section reveal-animate">
       <Container fluid className="py-lg-5">
         <SectionHeading
           eyebrow={divs[4]?.content || ""}

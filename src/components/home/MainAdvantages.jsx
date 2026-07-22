@@ -9,7 +9,7 @@ import {
   FaChartLine,
 } from "react-icons/fa";
 import SectionHeading from "../common/SectionHeading.jsx";
-import HomeVid from "../../assets/video/ppha_video_home.mp4";
+import HomeVid from "../../assets/video/ppha_video_home.webm";
 
 export default function MainAdvantages({ cms }) {
   const h2 = cms?.getBlocks?.("h2") || [];
@@ -17,6 +17,8 @@ export default function MainAdvantages({ cms }) {
   const h6 = cms?.getBlocks?.("h6") || [];
   const p = cms?.getBlocks?.("p") || [];
   const divs = cms?.getBlocks?.("div") || [];
+  const videos = cms?.getBlocks?.("video") || [];
+  const videoSrc = cms?.getMediaSrc?.(videos[0], HomeVid) || HomeVid;
 
   const defaultAdvantages = [
   {
@@ -64,7 +66,7 @@ export default function MainAdvantages({ cms }) {
     advantages.find((item) => item.title === selectedAdvantage) ?? advantages[0];
 
   return (
-    <section className="main-advantages-section reveal-animate">
+    <section className="main-advantages-section reveal-section reveal-animate">
       <SectionHeading
         eyebrow={divs[0]?.content || "Main"}
         title={h2[0]?.content || "Advantages for Bookies"}
@@ -77,7 +79,7 @@ export default function MainAdvantages({ cms }) {
           <Col xs={12} md={6} lg={4} className="order-1 order-lg-0 reveal-animate">
             <div className="main-advantages-video">
               <video autoPlay loop muted playsInline preload="metadata" className="img-fluid">
-                <source src={HomeVid} type="video/mp4" />
+                <source src={videoSrc} />
               </video>
             </div>
           </Col>
