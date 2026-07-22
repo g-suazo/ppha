@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Container } from "react-bootstrap";
 import { Outlet, useLocation } from "react-router-dom";
 import ScrollToTopButton from "./components/common/ScrollToTopButton.jsx";
+import TawkChat from "./components/layout/TawkChat.jsx";
 import useRouteReveal from "./hooks/useRouteReveal.js";
 import useSmoothScroll from "./hooks/useSmoothScroll.js";
 
@@ -22,6 +23,7 @@ function App() {
       </main>
       <Footer />
       <ScrollToTopButton />
+      <TawkChat />
     </Container>
   );
 }
