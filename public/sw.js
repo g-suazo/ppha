@@ -1,69 +1,69 @@
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_PREFIX = "ppha-pwa";
 const APP_SHELL_CACHE = `${CACHE_PREFIX}-app-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${CACHE_VERSION}`;
-const PRECACHE_URLS = [
-  "/",
-  "/offline.html",
-  "/manifest.webmanifest",
-  "/icons/icon-192x192.png",
-  "/icons/icon-512x512.png",
-];
+const IMAGE_CACHE = `${CACHE_PREFIX}-images-${CACHE_VERSION}`;
+const API_CACHE = `${CACHE_PREFIX}-api-${CACHE_VERSION}`;
+const API_HOSTS = new Set(["cmsfe3xc5.bookcdn.net:8443"]);
+const API_TIMEOUT_MS = 5000;
+const MAX_RUNTIME_IMAGES = 60;
+const PRECACHE_URLS = ["/", "/offline.html", "/manifest.webmanifest", "/icons/icon-192x192.png", "/icons/icon-512x512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precacheAppShell().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((names) => Promise.all(
-        names
-          .filter((name) => name.startsWith(CACHE_PREFIX) && ![APP_SHELL_CACHE, STATIC_CACHE].includes(name))
-          .map((name) => caches.delete(name)),
-      ))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil(caches.keys()
+    .then((names) => Promise.all(names
+      .filter((name) => name.startsWith(CACHE_PREFIX) && ![APP_SHELL_CACHE, STATIC_CACHE, IMAGE_CACHE, API_CACHE].includes(name))
+      .map((name) => caches.delete(name))))
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
+  if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.pathname.startsWith("/api/")) return;
-  if (url.origin !== self.location.origin) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith(networkFirstNavigation(request));
+  if (request.destination === "image" && (url.origin === self.location.origin || API_HOSTS.has(url.host))) {
+    event.respondWith(staleWhileRevalidateImage(request, event));
+  } else if (API_HOSTS.has(url.host)) {
+    event.respondWith(networkFirstApi(request));
+  } else if (url.origin !== self.location.origin) {
     return;
-  }
-
-  if (isCacheableStaticAsset(request, url)) {
+  } else if (request.mode === "navigate") {
+    event.respondWith(networkFirstNavigation(request));
+  } else if (isCacheableStaticAsset(request, url)) {
     event.respondWith(cacheFirstAsset(request));
   }
 });
 
 async function precacheAppShell() {
   const cache = await caches.open(APP_SHELL_CACHE);
-  await cache.addAll(PRECACHE_URLS);
+  await Promise.all(PRECACHE_URLS.map(async (url) => {
+    try {
+      await cache.add(new Request(url, { cache: "reload" }));
+    } catch {
+      // A missing optional resource must not prevent installation.
+    }
+  }));
 
   const homeResponse = await cache.match("/");
   if (!homeResponse) return;
-
-  const html = await homeResponse.text();
-  const assetUrls = getDocumentAssetUrls(html);
   const staticCache = await caches.open(STATIC_CACHE);
-  await Promise.all(assetUrls.map(async (url) => {
-    const response = await fetch(url, { cache: "reload" });
-    if (response.ok && isValidAssetResponse(response)) {
-      await staticCache.put(url, response);
+  await Promise.all(getDocumentAssetUrls(await homeResponse.text()).map(async (url) => {
+    try {
+      const response = await fetch(url, { cache: "reload" });
+      if (response.ok && isValidAssetResponse(response)) await staticCache.put(url, response);
+    } catch {
+      // Runtime caching can fill this asset later.
     }
   }));
 }
 
 async function networkFirstNavigation(request) {
   const cache = await caches.open(APP_SHELL_CACHE);
-
   try {
     const response = await fetch(request);
     if (response.ok && isHtmlResponse(response)) await cache.put(request, response.clone());
@@ -73,14 +73,63 @@ async function networkFirstNavigation(request) {
   }
 }
 
+async function networkFirstApi(request) {
+  const cache = await caches.open(API_CACHE);
+  try {
+    const response = await fetchWithTimeout(request, API_TIMEOUT_MS);
+    if (!response.ok) {
+      const cached = await cache.match(request);
+      return cached || response;
+    }
+    await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    throw error;
+  }
+}
+
+async function staleWhileRevalidateImage(request, event) {
+  const cache = await caches.open(IMAGE_CACHE);
+  const cached = await cache.match(request);
+  const update = fetch(request).then(async (response) => {
+    if ((response.ok || response.type === "opaque") && isValidAssetResponse(response)) {
+      await cache.put(request, response.clone());
+      await trimCache(cache, MAX_RUNTIME_IMAGES);
+    }
+    return response;
+  });
+
+  if (cached) {
+    event.waitUntil(update.catch(() => undefined));
+    return cached;
+  }
+  try {
+    return await update;
+  } catch {
+    return (await caches.match("/icons/icon-512x512.png")) || Response.error();
+  }
+}
+
 async function cacheFirstAsset(request) {
   const cache = await caches.open(STATIC_CACHE);
   const cached = await cache.match(request);
   if (cached) return cached;
-
   const response = await fetch(request);
   if (response.ok && isValidAssetResponse(response)) await cache.put(request, response.clone());
   return response;
+}
+
+function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timeout));
+}
+
+async function trimCache(cache, maximumEntries) {
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - maximumEntries)).map((key) => cache.delete(key)));
 }
 
 function isCacheableStaticAsset(request, url) {
@@ -101,9 +150,7 @@ function getDocumentAssetUrls(html) {
   const pattern = /\b(?:src|href)=["']([^"']+)["']/gi;
   let match;
   while ((match = pattern.exec(html))) {
-    if (match[1].startsWith("/assets/") && !/\.(?:mp4|webm|mp3|wav)(?:$|\?)/i.test(match[1])) {
-      urls.add(match[1]);
-    }
+    if (match[1].startsWith("/assets/") && !/\.(?:mp4|webm|mp3|wav)(?:$|\?)/i.test(match[1])) urls.add(match[1]);
   }
   return [...urls];
 }

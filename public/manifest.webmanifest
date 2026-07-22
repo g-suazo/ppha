@@ -5,8 +5,28 @@
   "theme_color": "#1a1f22",
   "background_color": "#1a1f22",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "start_url": "/",
   "scope": "/",
+  "id": "/",
+  "lang": "en",
+  "categories": ["business", "sports"],
+  "screenshots": [
+    {
+      "src": "/screenshots/home-wide.png",
+      "sizes": "1440x6438",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Pay Per Head Agents home page"
+    },
+    {
+      "src": "/screenshots/home-mobile.png",
+      "sizes": "390x8478",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Pay Per Head Agents mobile home page"
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
