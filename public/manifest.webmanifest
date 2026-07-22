@@ -14,14 +14,14 @@
   "screenshots": [
     {
       "src": "/screenshots/home-wide.png",
-      "sizes": "1440x6438",
+      "sizes": "1440x1000",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Pay Per Head Agents home page"
     },
     {
       "src": "/screenshots/home-mobile.png",
-      "sizes": "390x8478",
+      "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Pay Per Head Agents mobile home page"
